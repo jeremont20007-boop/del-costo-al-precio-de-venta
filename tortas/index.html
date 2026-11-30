@@ -61,6 +61,15 @@ h3{font:700 20px var(--d);margin:0 0 6px}
 .diag{background:var(--ink);color:var(--paper)}
 .diag p{color:#E8D5BC}
 .mono{font:500 13px var(--m);color:var(--muted)}
+.pags{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.pags figure{margin:0}
+.pags img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
+.pags figcaption{font:500 13px var(--m);color:var(--muted);margin-top:6px}
+.indice{margin:0;padding-left:0;list-style:none;counter-reset:cap}
+.indice li{margin:0 0 4px}
+.indice li:not(.pt){counter-increment:cap}
+.indice li:not(.pt)::before{content:counter(cap) ". ";font-weight:700}
+.indice .pt{margin:12px 0 4px;font:500 13px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--stamp)}
 details{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 10px}
 summary{font-weight:700;cursor:pointer}
 .precio{font:800 56px var(--d);margin:6px 0}
@@ -68,7 +77,7 @@ footer{padding:28px 0 90px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .barra{position:fixed;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;z-index:6}
 .barra .p{font:800 22px var(--d)}
-@media (max-width:760px){.hero .grid,.dos,.tiles{grid-template-columns:1fr}.hero img{max-width:170px}.nav .btn{display:none}.hero .btn.ghost{margin:10px 0 0!important}section{padding:40px 0}h1{font-size:36px}}
+@media (max-width:760px){.hero .grid,.dos,.tiles,.pags{grid-template-columns:1fr}.hero img{max-width:170px}.nav .btn{display:none}.hero .btn.ghost{margin:10px 0 0!important}section{padding:40px 0}h1{font-size:36px}}
 </style>
 </head>
 <body>
@@ -116,6 +125,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div class="card tile"><span class="v">$ 11.762</span>le quedan con la cuenta completa. Son $ 8.870 más en cada torta, con la misma receta y las mismas horas.</div>
     <div class="card tile"><span class="v">$ 78.000</span>es el precio que le paga su hora y deja 15 % de ganancia. Sale de una ficha, no de una regla.</div>
   </div>
+  <p style="margin-top:18px"><b>¿Y a vos, cuánto te queda por torta?</b> Esa cuenta sale de tus compras, tus horas y tus gastos; nadie más la puede hacer por vos. El libro te lleva paso a paso hasta ese número.</p>
   <p class="mono" style="margin-top:14px">Ejemplo con precios de almacén de noviembre de 2026. Tu resultado depende de tus costos.</p>
 </div></section>
 
@@ -145,6 +155,40 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <li>Ubicarte en el monotributo y saber cuánto pesa en cada torta.</li>
     <li>Armar tu mensaje de presupuesto, con seña y condiciones.</li>
   </ul>
+</div></section>
+
+<section id="por-dentro"><div class="wrap">
+  <p class="k">El libro por dentro</p>
+  <h2>39 páginas, <em>sin relleno.</em></h2>
+  <div class="dos">
+    <div>
+      <p>Este es el índice completo. Cada capítulo abre con la idea en una línea, sigue con el ejemplo resuelto y cierra con los errores frecuentes y un taller para hacer con tus números.</p>
+      <p>No trae recetas. El método sirve para cualquier producto que hagas por encargo: el libro incluye una ficha resuelta de budín de limón.</p>
+    </div>
+    <ol class="indice">
+      <li class="pt">Parte 1. Saber cuánto te cuesta</li>
+      <li>Por qué cobrás menos de lo que vale</li>
+      <li>La receta en gramos</li>
+      <li>El costo de los ingredientes</li>
+      <li>Los gastos que no se ven</li>
+      <li>Tu hora de trabajo</li>
+      <li class="pt">Parte 2. Poner el precio y cobrarlo</li>
+      <li>Del costo al precio</li>
+      <li>Cuántos pedidos necesitás</li>
+      <li>Pedidos, seña y cobro</li>
+      <li class="pt">Parte 3. Vender en regla</li>
+      <li>Monotributo y factura</li>
+      <li>Habilitación y rotulado</li>
+      <li class="pt">Parte 4. Tus fichas</li>
+      <li>La ficha de costo, lista para completar</li>
+    </ol>
+  </div>
+  <div class="pags">
+    <figure><a href="pag-03.jpg" target="_blank" rel="noopener"><img src="pag-03.jpg" width="714" height="1012" loading="lazy" alt="Página 3 del libro: el índice"></a><figcaption>Página 3 · el índice</figcaption></figure>
+    <figure><a href="pag-07.jpg" target="_blank" rel="noopener"><img src="pag-07.jpg" width="714" height="1012" loading="lazy" alt="Página 7 del libro: la cuenta de la torta de Carla"></a><figcaption>Página 7 · la cuenta de Carla</figcaption></figure>
+    <figure><a href="pag-35.jpg" target="_blank" rel="noopener"><img src="pag-35.jpg" width="714" height="1012" loading="lazy" alt="Página 35 del libro: ficha resuelta de un budín de limón"></a><figcaption>Página 35 · ficha de un budín</figcaption></figure>
+  </div>
+  <p class="mono" style="margin-top:10px">Páginas tal como están en el PDF. Tocá una para verla grande.</p>
 </div></section>
 
 <section class="diag"><div class="wrap dos" style="align-items:center">
@@ -182,6 +226,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section id="faq"><div class="wrap">
   <h2>Preguntas frecuentes</h2>
   <details><summary>¿Trae recetas?</summary><p>No. Trae la cuenta para ponerle precio a las tuyas.</p></details>
+  <details><summary>¿Sirve si no hago tortas?</summary><p>Sí. La ficha es la misma para budines, alfajores, masas o boxes de desayuno: cambian los ingredientes y las horas. El libro trae una ficha resuelta de budín de limón.</p></details>
+  <details><summary>¿No está todo esto gratis en internet?</summary><p>Hay videos gratis y buenos sobre costos. El libro te da la cuenta completa en orden, con un ejemplo resuelto de punta a punta y las fichas para completar con tus números.</p></details>
+  <details><summary>¿Cuánto tiempo me lleva?</summary><p>Se lee en una tarde. La primera ficha es la que más lleva, porque hay que pesar la receta y buscar los tickets; las siguientes usan los mismos precios. Si no querés hacer la cuenta a mano, en el checkout podés sumar la planilla.</p></details>
   <details><summary>¿Sirve si recién empiezo?</summary><p>Sí, pero está pensado para quien ya vende. Si todavía no vendés, te sirve para arrancar con el precio bien puesto.</p></details>
   <details><summary>¿Los precios del libro están actualizados?</summary><p>Los del ejemplo son precios de almacén de noviembre de 2026. El método no vence: cambiás el precio del insumo y recalculás.</p></details>
   <details><summary>Yo no sé de números. ¿Lo voy a entender?</summary><p>Se hace con una ficha y una calculadora. Cada paso tiene el ejemplo resuelto.</p></details>
