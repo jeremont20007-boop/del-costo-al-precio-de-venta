@@ -173,8 +173,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div>
     <div class="pill">Complemento opcional · <span data-video>$ 7.990</span></div>
     <h3 style="font-size:32px;margin:12px 0 8px">Videoteca de la rutina</h3>
-    <p style="color:var(--muted);margin:0 0 16px">Los 21 ejercicios animados, de 13 segundos cada uno, con los pasos y el error común en pantalla. Se ofrece al pagar el libro y se factura aparte. El libro se entiende completo sin los videos.</p>
+    <p style="color:var(--muted);margin:0 0 16px">Los 21 ejercicios animados, de 13 segundos cada uno, con los pasos y el error común en pantalla. Se compra aparte y se factura aparte. El libro se entiende completo sin los videos.</p>
     <div class="vid"><video src="muestra.mp4" width="540" height="960" autoplay muted loop playsinline preload="metadata" aria-label="Muestra de la videoteca: sentadilla búlgara animada"></video></div>
+    <a class="btn" data-buy-video href="#" style="margin-top:16px;background:transparent;border:2px solid var(--acc);color:inherit">Sumar la videoteca · <span data-video>$ 7.990</span> →</a>
   </div>
 </div></section>
 
@@ -203,7 +204,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <details><summary>¿Qué necesito para entrenar?</summary><p>Una silla firme, un escalón, una mochila con 3 a 5 kilos y una toalla o colchoneta. La rueda abdominal y la barra o estación de pared son opcionales: cada ejercicio que las usa tiene una alternativa.</p></details>
   <details><summary>Nunca entrené. ¿Me sirve?</summary><p>Sí. Las dos primeras semanas son de adaptación y cada ficha tiene una versión más fácil. Si hace mucho que no hacés actividad física o tenés alguna condición de salud, consultá antes de empezar: el libro te dice cómo.</p></details>
   <details><summary>¿Cómo lo recibo y cómo lo leo?</summary><p>Apenas se acredita el pago, recibís en tu correo el enlace al PDF y a la versión interactiva. El PDF se lee en la compu o en el celular; la interactiva se abre en el navegador. Es de uso personal.</p></details>
-  <details><summary>¿Los videos vienen con el libro?</summary><p>No. La videoteca es un complemento aparte, opcional, que se ofrece al momento de pagar y se factura por separado. El libro tiene todos los ejercicios dibujados y explicados.</p></details>
+  <details><summary>¿Los videos vienen con el libro?</summary><p>No. La videoteca es un complemento aparte y opcional: se compra con su propio botón, en la sección de la videoteca, y se factura por separado. El libro tiene todos los ejercicios dibujados y explicados.</p></details>
   <details><summary>¿Y si no me gusta?</summary><p>Tenés <span data-garantia>7</span> días de garantía de la plataforma y el derecho de revocar la compra dentro de los 10 días desde el <a href="arrepentimiento.html">botón de arrepentimiento</a>.</p></details>
   <details><summary>¿Me dan comprobante?</summary><p>Sí. El pago se procesa en Hotmart y te llega el comprobante de la compra por mail.</p></details>
 </div></section>
@@ -240,6 +241,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     destino = 'https://wa.me/' + C.leadWhatsApp + '?text=' + encodeURIComponent('Hola, quiero el libro "Entrená en los baches".'); ev = 'Lead';
     $$('[data-cta]').forEach(e => e.textContent = 'Pedirlo por WhatsApp');
   }
+  $$('[data-buy-video]').forEach(a => { if (!C.videotecaUrl) { a.hidden = true; return; } a.href = C.videotecaUrl; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track('InitiateCheckout', {content_name: 'Videoteca de la rutina', value: Number(C.precioVideoteca.replace(/\./g, ''))})); });
   $$('[data-buy]').forEach(a => { a.href = destino; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track(ev)); });
 })();
 </script>
