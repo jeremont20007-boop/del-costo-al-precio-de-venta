@@ -72,6 +72,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .barra .p{font:800 22px var(--d)}
 .hero video.gancho{width:100%;max-width:340px;justify-self:center;border-radius:14px;box-shadow:0 18px 40px rgba(23,34,25,.25);background:var(--ink)}
 /* --- ajustes clase Análisis de Funnels (Magalí, 26/11/2026) --- */
+.historia .grid{display:grid;grid-template-columns:1fr 360px;gap:34px;align-items:center}
+.vid{position:relative;max-width:360px;margin:0 auto;width:100%}
+.vid video{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 22px 50px rgba(23,34,25,.35);background:#000}
+.vid .sonido{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(181,49,47,.95);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 16px var(--s);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);white-space:nowrap}
+@media (max-width:760px){.historia .grid{grid-template-columns:1fr}}
+
 .banner{background:var(--stamp);color:#fff;text-align:center;font:700 14px/1.3 var(--s);padding:9px 14px}
 .carr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}
 .carr figure{flex:0 0 72%;max-width:300px;scroll-snap-align:center;margin:0}
@@ -109,6 +115,18 @@ mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
   </div>
   <img src="tapa.jpg" alt="Tapa del libro Me llegó un juicio de ARCA" width="640" height="1024" data-hook-tapa>
   <video class="gancho" data-hook-video muted playsinline loop preload="none" hidden width="720" height="1280"></video>
+</div></section>
+
+<section id="historia" class="historia"><div class="wrap grid">
+  <div>
+    <p class="k">Una mañana cualquiera</p>
+    <h2>Te llama el banco. <em>Mañana es día de sueldos.</em></h2>
+    <p>Así llega casi siempre un juicio de ARCA: por el banco, con la cuenta ya embargada. En el libro está qué hacer desde ese momento, paso a paso.</p>
+  </div>
+  <div class="vid">
+    <video id="v06" src="video/v06-llamada-banco.mp4" poster="video/v06-llamada-banco.jpg" muted playsinline loop preload="metadata" width="720" height="1280" aria-label="Video: un comerciante recibe la llamada del banco por un embargo de ARCA"></video>
+    <button type="button" class="sonido" data-sonido>🔊 Tocá para escuchar</button>
+  </div>
 </div></section>
 
 <section id="adentro"><div class="wrap">
@@ -289,6 +307,12 @@ mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
   }
   // conservar las UTM al ir al diagnóstico
   if (location.search) $$('a[href="diagnostico/"]').forEach(a => a.href = 'diagnostico/' + location.search);
+  // video de la historia: arranca en silencio cuando se ve; con el botón vuelve al inicio con sonido
+  const v = document.getElementById('v06'), bs = document.querySelector('[data-sonido]');
+  if (v) {
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), {threshold: .5}).observe(v);
+    bs.onclick = () => { v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; v.play().catch(() => {}); bs.remove(); track('ViewContent', {content_category: 'video-v06-sonido'}); };
+  }
   // banner de urgencia (verdadera; ver CONFIG)
   const bn = document.querySelector('[data-banner]');
   if (bn && C.banner) { bn.textContent = C.banner; bn.hidden = false; }
