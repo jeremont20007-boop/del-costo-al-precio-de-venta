@@ -111,7 +111,18 @@ function render(){
   document.getElementById("qt").textContent = `${i+1}/${P.length} · ${p.t}`;
   document.getElementById("qh").textContent = p.h;
   const box = document.getElementById("ops"); box.innerHTML = "";
-  for (const [v, txt] of p.o){ const b = document.createElement("button"); b.className = "opt"; b.textContent = txt; b.onclick = () => { R[p.k] = v; i++; i < P.length ? render() : resultado(); }; box.appendChild(b); }
+  for (const [v, txt] of p.o){ const b = document.createElement("button"); b.className = "opt"; b.textContent = txt; b.onclick = () => { R[p.k] = v; i++; i < P.length ? render() : analizar(); }; box.appendChild(b); }
+}
+// pantalla de carga antes del resultado (clase de Magalí 26/11): pasa sola, sin botón «continuar»
+function analizar(){
+  document.getElementById("prog").style.width = "100%";
+  document.getElementById("ops").innerHTML = "";
+  document.querySelector("#quiz .back").style.display = "none";
+  const qt = document.getElementById("qt"), qh = document.getElementById("qh");
+  const pasos = ["Mirando qué plazo te corre…", "Revisando tus medidas: embargo e inhibición…", "Armando tu plan de acción…"];
+  qt.textContent = "Analizando tus respuestas"; let n = 0; qh.textContent = pasos[0];
+  const t = setInterval(() => { n++; if (n < pasos.length) qh.textContent = pasos[n]; }, 900);
+  setTimeout(() => { clearInterval(t); document.querySelector("#quiz .back").style.display = ""; resultado(); }, 2800);
 }
 function atras(){ if (i > 0){ i--; render(); } else show("inicio"); }
 

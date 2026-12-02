@@ -23,7 +23,9 @@ window.CONFIG = {
   diasGarantia: "7",
   checkoutUrl: "https://juicios-fiscales.impultienda.ar/checkout/libro-kit",  // checkout de Impultienda (libro + kit como bump); vacío = reservar por WhatsApp
   leadWhatsApp: "5492995285513",
-  metaPixelId: "1944695516199310"  // píxel compartido de los libros (se distingue por content_name)
+  metaPixelId: "1944695516199310",  // píxel compartido de los libros (se distingue por content_name)
+  // banner de arriba (clase de Magalí 26/11): urgencia VERDADERA, la del plazo del juicio
+  banner: "Si te notificaron el juicio: tenés 5 días para pagar con los honorarios del fisco al mínimo"
 };
 </script>
 <style>
@@ -69,14 +71,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .barra{position:fixed;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;z-index:6}
 .barra .p{font:800 22px var(--d)}
 .hero video.gancho{width:100%;max-width:340px;justify-self:center;border-radius:14px;box-shadow:0 18px 40px rgba(23,34,25,.25);background:var(--ink)}
+/* --- ajustes clase Análisis de Funnels (Magalí, 26/11/2026) --- */
+.banner{background:var(--stamp);color:#fff;text-align:center;font:700 14px/1.3 var(--s);padding:9px 14px}
+.carr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}
+.carr figure{flex:0 0 72%;max-width:300px;scroll-snap-align:center;margin:0}
+.carr img{width:100%;height:auto;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.18);display:block}
+.carr figcaption{font:500 12px var(--m);color:var(--muted);margin-top:6px}
+.carr-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.carr-ctl button{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:6px 12px;font:600 14px var(--s);cursor:pointer}
+.deseo{background:var(--white)}
+.deseo .check li::before{background:var(--stamp);border-color:var(--stamp)}
+.deseo .check li::after{content:"✓";position:absolute;left:4px;top:-1px;color:#fff;font-weight:700}
+mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
+.sello{display:flex;gap:14px;align-items:center;margin:14px 0}
+.sello svg{flex:0 0 84px}
+.barra{transform:translateY(110%);transition:transform .25s}
+.barra.on{transform:none}
 @media (max-width:760px){.hero .grid,.dos,.tiles{grid-template-columns:1fr}.hero img{max-width:170px}.nav .btn{display:none}.hero .btn.ghost{margin:10px 0 0!important}section{padding:40px 0}h1{font-size:36px}}
 </style>
 </head>
 <body>
 
+<div class="banner" data-banner hidden></div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="./">Montenegro &amp; Asociados · Juicios fiscales</a>
-  <a class="btn sm" data-buy href="#comprar"><span data-cta>Quiero el libro</span> · <span data-precio>$ 19.990</span></a>
+  <a class="btn sm" data-buy href="#comprar"><span data-cta>Quiero el libro</span></a>
 </div></header>
 
 <section class="hero"><div class="wrap grid">
@@ -84,12 +103,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <p class="k" data-hook-k>Guía práctica de un contador matriculado</p>
     <h1 data-hook-h1>Te embargaron la cuenta. <em>La deuda con ARCA sigue creciendo.</em></h1>
     <p class="sub" data-hook-sub>Esto es lo que tenés que hacer esta semana: qué te reclaman, qué pagar primero, cómo pedir que te levanten el embargo y cuánto corresponde de honorarios. Sin pagar de más.</p>
-    <a class="btn" data-buy href="#comprar"><span data-cta>Quiero el libro</span> · <span data-precio>$ 19.990</span> →</a>
+    <a class="btn" href="#adentro">Mirá el libro por dentro →</a>
     <a class="btn ghost" href="diagnostico/" style="margin-left:6px">Diagnóstico gratis en 2 minutos</a>
     <p class="nota">PDF de 93 páginas, entrega inmediata · garantía de <span data-garantia>7</span> días</p>
   </div>
   <img src="tapa.jpg" alt="Tapa del libro Me llegó un juicio de ARCA" width="640" height="1024" data-hook-tapa>
   <video class="gancho" data-hook-video muted playsinline loop preload="none" hidden width="720" height="1280"></video>
+</div></section>
+
+<section id="adentro"><div class="wrap">
+  <p class="k">Así es por dentro</p>
+  <h2>Casos reales, modelos para copiar <em>y listas de control.</em></h2>
+  <div class="carr" data-carr>
+    <figure><img src="pag-79.jpg" width="714" height="1012" alt="Página 79: caso real de $ 50.669 de deuda y $ 592.050 de costas"><figcaption>Pág. 79 · $ 50.669 de deuda, $ 592.050 de costas</figcaption></figure>
+    <figure><img src="pag-85.jpg" width="714" height="1012" loading="lazy" alt="Página 85: lista de control al recibir un juicio de ARCA"><figcaption>Pág. 85 · lista de control al recibir el juicio</figcaption></figure>
+    <figure><img src="pag-81.jpg" width="714" height="1012" loading="lazy" alt="Página 81: modelos de comunicaciones al agente fiscal"><figcaption>Pág. 81 · modelos para comunicar el pago</figcaption></figure>
+    <figure><img src="pag-12.jpg" width="714" height="1012" loading="lazy" alt="Página 12: ARCA y Rentas comparados"><figcaption>Pág. 12 · ARCA y Rentas, lado a lado</figcaption></figure>
+    <figure><img src="pag-04.jpg" width="714" height="1012" loading="lazy" alt="Página 4: el índice"><figcaption>Pág. 4 · el índice</figcaption></figure>
+  </div>
+  <div class="carr-ctl"><button type="button" data-carr-prev aria-label="Anterior">←</button><button type="button" data-carr-play>Pausar</button><button type="button" data-carr-next aria-label="Siguiente">→</button><span class="mono">Páginas tal como están en el PDF.</span></div>
 </div></section>
 
 <section id="problema"><div class="wrap dos">
@@ -98,8 +130,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <h2>Si marcaste tres, seguí leyendo</h2>
   </div>
   <ul class="check">
-    <li>Me enteré del juicio por el banco, no por ARCA.</li>
-    <li>Pagué la deuda y el juicio sigue.</li>
+    <li><mark>Me enteré del juicio por el banco, no por ARCA.</mark></li>
+    <li><mark>Pagué la deuda y el juicio sigue.</mark></li>
     <li>No entiendo qué me reclaman ni de cuándo es.</li>
     <li>El abogado de ARCA me pide honorarios y no sé si corresponden.</li>
     <li>Se me cayó el plan de pagos y nadie me avisó.</li>
@@ -119,6 +151,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div class="card tile"><span class="v">5 años</span>puede durar una inhibición que nadie pidió levantar, aunque la deuda esté paga.</div>
   </div>
   <p class="mono" style="margin-top:14px">Res. MEcon 823/2025 · Disposición AFIP 276/2008 · Ley 17.801, art. 37. Todas enlazadas en el libro.</p>
+</div></section>
+
+<section id="deseo" class="deseo"><div class="wrap dos">
+  <div>
+    <p class="k">Cuando lo hacés en orden</p>
+    <h2>El juicio se cierra <em>y no vuelve.</em></h2>
+    <p>Sabés qué pagar, a quién avisar y qué pedir, y lo controlás vos.</p>
+  </div>
+  <ul class="check">
+    <li>La cuenta embargada vuelve a estar libre para cobrar y pagar.</li>
+    <li>Pagás los honorarios que corresponden, no los que te pidieron.</li>
+    <li>El expediente queda archivado y lo tenés por escrito.</li>
+    <li>La inhibición se levanta y podés vender el auto.</li>
+    <li>Dejás de abrir el banco con miedo cada mañana.</li>
+  </ul>
 </div></section>
 
 <section id="metodo"><div class="wrap">
@@ -162,6 +209,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="card"><p class="mono">"Casi nunca hay nada que discutir sobre la deuda. Lo que convierte un problema de cien mil pesos en uno de setecientos mil es un VEP que nadie pagó, un pago que nadie comunicó, una inhibición que nadie pidió levantar."</p></div>
 </div></section>
 
+<!-- TESTIMONIOS (Magalí: después de la oferta, capturas de chat reales, que pasen solos y se puedan pausar).
+     Vacío a propósito: hay compradores en noviembre, pero ninguna opinión pedida todavía. Solo capturas reales con permiso. -->
 <section id="comprar"><div class="wrap dos" style="align-items:center">
   <div>
     <p class="k">El libro</p>
@@ -170,6 +219,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <p>Edición 2026, 93 páginas. Lo recibís <b>en el momento</b>, apenas se acredita el pago, en un PDF de uso personal. Garantía de <span data-garantia>7</span> días.</p>
     <p><a class="btn" data-buy href="#" target="_blank" rel="noopener"><span data-cta>Comprar ahora</span> →</a></p>
     <p class="nota" data-nota>Pagás en pesos con Mercado Pago, hasta en cuotas.</p>
+    <div class="sello"><svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--stamp)"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><text x="50" y="47" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,Impact,sans-serif" font-weight="800" font-size="30">7</text><text x="50" y="64" text-anchor="middle" fill="#fff" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="11">DÍAS DE</text><text x="50" y="77" text-anchor="middle" fill="#fff" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="11">GARANTÍA</text></svg><p style="margin:0">Si en <span data-garantia>7</span> días el libro no te sirve, escribinos y te devolvemos el dinero.</p></div>
   </div>
   <div class="card">
     <h3>En el checkout vas a ver dos opciones aparte</h3>
@@ -239,6 +289,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   }
   // conservar las UTM al ir al diagnóstico
   if (location.search) $$('a[href="diagnostico/"]').forEach(a => a.href = 'diagnostico/' + location.search);
+  // banner de urgencia (verdadera; ver CONFIG)
+  const bn = document.querySelector('[data-banner]');
+  if (bn && C.banner) { bn.textContent = C.banner; bn.hidden = false; }
+  // barra de compra: aparece después de mostrar el libro por dentro
+  const barra = document.querySelector('.barra'), ancla = document.getElementById('adentro');
+  const onScroll = () => barra.classList.toggle('on', ancla && ancla.getBoundingClientRect().bottom < 0);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  // carrusel de páginas: pasa solo cada 3,5 s; se puede pausar o pasar a mano
+  const car = document.querySelector('[data-carr]');
+  if (car) {
+    let on = true; const btn = document.querySelector('[data-carr-play]');
+    const paso = d => { const w = car.firstElementChild.getBoundingClientRect().width + 14; const fin = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4; car.scrollTo({left: d > 0 && fin ? 0 : car.scrollLeft + d * w, behavior: 'smooth'}); };
+    setInterval(() => { if (on) paso(1); }, 3500);
+    btn.onclick = () => { on = !on; btn.textContent = on ? 'Pausar' : 'Reanudar'; };
+    document.querySelector('[data-carr-prev]').onclick = () => { on = false; btn.textContent = 'Reanudar'; paso(-1); };
+    document.querySelector('[data-carr-next]').onclick = () => { on = false; btn.textContent = 'Reanudar'; paso(1); };
+    car.addEventListener('touchstart', () => { on = false; btn.textContent = 'Reanudar'; }, {passive: true});
+  }
 })();
 </script>
 </body>
