@@ -1,0 +1,2172 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuánto te cuesta un empleado · libro interactivo</title><style>
+:root{--tinta:#14231D;--acento:#B5312F;--ocre:#B27612;--suave:#F4F7F1;--linea:#C6D3C0;--papel:#fffdf9;--txt:#1d1d1b}
+:root[data-tema=oscuro]{--papel:#161816;--txt:#ecebe6;--suave:#22262a;--linea:#3a4046}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--papel:#161816;--txt:#ecebe6;--suave:#22262a;--linea:#3a4046}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--txt);font:17px/1.6 Georgia,'Times New Roman',serif}
+header{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff;display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+header b{font:700 15px system-ui,sans-serif;margin-right:auto}
+header button{font:600 13px system-ui,sans-serif;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;cursor:pointer}
+header button[aria-pressed=true]{background:#fff;color:var(--tinta)}
+.barra{height:4px;background:var(--linea)}.barra i{display:block;height:4px;width:0;background:var(--acento);transition:width .3s}
+.app{display:grid;grid-template-columns:300px 1fr;max-width:1180px;margin:0 auto}
+nav{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow:auto;padding:16px;border-right:1px solid var(--linea);font:14px/1.35 system-ui,sans-serif}
+nav input{width:100%;padding:8px 10px;border:1px solid var(--linea);border-radius:8px;background:var(--papel);color:var(--txt);margin-bottom:10px}
+.ip{font-weight:700;color:var(--acento);margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+.ic{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:6px;color:inherit;text-decoration:none}
+.ic:hover,.ic.act{background:var(--suave)}.ic i{flex:0 0 12px;height:12px;margin-top:3px;border:2px solid var(--linea);border-radius:50%}
+.ic.ok i{background:var(--acento);border-color:var(--acento)}
+main{padding:24px 28px 80px;min-width:0}
+main h1{font:800 30px/1.15 system-ui,sans-serif;color:var(--tinta);border-bottom:3px solid var(--acento);padding-bottom:8px;margin-top:40px}
+:root[data-tema=oscuro] main h1{color:var(--txt)}
+main h2{font:800 24px/1.2 system-ui,sans-serif;color:var(--acento);margin-top:44px;scroll-margin-top:70px}
+main h3{font:700 18px system-ui,sans-serif;margin-top:26px}
+section{scroll-margin-top:70px}
+table{border-collapse:collapse;width:100%;font:14px/1.4 system-ui,sans-serif;margin:14px 0;display:block;overflow-x:auto}
+th{background:var(--tinta);color:#fff;text-align:left}th,td{padding:7px 9px;border:1px solid var(--linea);vertical-align:top}
+blockquote{margin:16px 0;padding:12px 16px;background:var(--suave);border-left:4px solid var(--ocre);border-radius:0 8px 8px 0}
+a{color:var(--acento)}
+.recs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.rec{border:1px solid var(--linea);border-radius:12px;padding:12px 14px;background:var(--suave);font:14px system-ui,sans-serif;display:flex;flex-direction:column;gap:8px}
+.rec audio{width:100%}.rec video{width:100%;max-height:420px;border-radius:8px;background:#000}.prox{color:#888}.btn,.leido,.h button{font:600 14px system-ui,sans-serif;background:var(--acento);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block;width:max-content}
+.leido.ok{background:var(--tinta)}.fin{margin-top:28px}
+.chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.chk input{margin-top:6px;width:17px;height:17px}.chk input:checked+span{text-decoration:line-through;opacity:.6}
+.vista{display:none}.vista.on{display:block}
+.nov{border:1px solid var(--linea);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--suave)}.nov time{font:700 12px system-ui;color:var(--acento)}.nov h3{margin:4px 0}.donde{font:13px system-ui;color:#888}
+#resumen li{margin:0 0 14px}
+.h{border:1px solid var(--linea);border-radius:14px;padding:16px 18px;margin:16px 0;background:var(--suave);font:15px/1.45 system-ui,sans-serif}
+.h h3{margin:0 0 8px}.h label{display:block;margin:10px 0 2px;font-weight:600;font-size:13px}
+.h input,.h select{width:100%;max-width:320px;padding:8px 10px;border:1px solid var(--linea);border-radius:8px;background:var(--papel);color:var(--txt);font:16px system-ui}
+.h output{display:block;margin-top:12px}.h .n{font:800 22px system-ui;color:var(--acento);font-variant-numeric:tabular-nums}.h small{color:#888;display:block;margin-top:8px}
+.h table{display:table}
+footer{font:13px system-ui;color:#888;padding:20px 28px;border-top:1px solid var(--linea)}
+@media (max-width:820px){.app{grid-template-columns:1fr}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--linea);display:none}nav.ab{display:block}.recs{grid-template-columns:1fr}main{padding:16px}}
+@media print{header,nav,.fin,.barra{display:none}.app{display:block}.vista{display:block}}
+</style></head><body>
+<header><button id="menu" aria-label="Índice">☰</button><b>Cuánto te cuesta un empleado</b>
+<button data-v="leer">Leer</button><button data-v="resumen">Resumen</button><button data-v="herramientas">Herramientas</button><button data-v="novedades">Novedades</button><button id="tema" aria-label="Cambiar tema">◐</button></header>
+<div class="barra"><i></i></div>
+<div class="app"><nav><input id="q" type="search" placeholder="Buscar en el libro" aria-label="Buscar en el libro"><div id="av" style="color:#888;margin-bottom:6px"></div><div class="ip">Introducción. Sabé cuánto te sale antes de contratar</div><a class="ic" href="#c0" data-c="c0"><i></i>La idea que ordena todo el libro</a><a class="ic" href="#c1" data-c="c1"><i></i>Cómo se usa este libro</a><a class="ic" href="#c2" data-c="c2"><i></i>Lo que este libro no es</a><div class="ip">Parte I. Los números de un sueldo</div><a class="ic" href="#c3" data-c="c3"><i></i>Capítulo 1. Los tres números de cada sueldo</a><a class="ic" href="#c4" data-c="c4"><i></i>Capítulo 2. El mapa de la nómina</a><a class="ic" href="#c5" data-c="c5"><i></i>Capítulo 3. Lo que cuesta no tenerlo en regla</a><div class="ip">Parte II. Regularizar a quien está mal registrado</div><a class="ic" href="#c6" data-c="c6"><i></i>Capítulo 4. Si se te pasó el 28/11</a><div class="ip">Parte III. El RIFL: contratar pagando menos</div><a class="ic" href="#c7" data-c="c7"><i></i>Capítulo 5. Quién califica</a><a class="ic" href="#c8" data-c="c8"><i></i>Capítulo 6. Cuánto ahorrás de verdad</a><a class="ic" href="#c9" data-c="c9"><i></i>Capítulo 7. Cómo se aplica sin perderlo</a><div class="ip">Parte IV. El FAL: la plata de la salida</div><a class="ic" href="#c10" data-c="c10"><i></i>Capítulo 8. Qué es y qué no es</a><a class="ic" href="#c11" data-c="c11"><i></i>Capítulo 9. La puesta en marcha</a><a class="ic" href="#c12" data-c="c12"><i></i>Capítulo 10. Cuánto junta y cuánto cubre</a><a class="ic" href="#c13" data-c="c13"><i></i>Capítulo 11. Cómo se usa, impuestos y contabilidad</a><div class="ip">Parte V. Sociedades, profesionales y casos especiales</div><a class="ic" href="#c14" data-c="c14"><i></i>Capítulo 12. Si sos sociedad</a><a class="ic" href="#c15" data-c="c15"><i></i>Capítulo 13. Si sos profesional o monotributista</a><a class="ic" href="#c16" data-c="c16"><i></i>Capítulo 14. Tabla de regímenes especiales</a><div class="ip">Parte VI. Casos</div><a class="ic" href="#c17" data-c="c17"><i></i>Caso 1. El recupero que no existía</a><a class="ic" href="#c18" data-c="c18"><i></i>Caso 2. «Le pago los aportes y listo»</a><div class="ip">Parte VII. El plan</div><a class="ic" href="#c19" data-c="c19"><i></i>Capítulo 15. El plan por fechas</a><a class="ic" href="#c20" data-c="c20"><i></i>Capítulo 16. Tres decisiones, no tres siglas</a><div class="ip">Anexos</div><a class="ic" href="#c21" data-c="c21"><i></i>Anexo A. Las tres siglas, lado a lado</a><a class="ic" href="#c22" data-c="c22"><i></i>Anexo B. El mapa de tu nómina</a><a class="ic" href="#c23" data-c="c23"><i></i>Anexo C. Listas de control</a><a class="ic" href="#c24" data-c="c24"><i></i>Anexo D. Qué pedirle a tu contador</a><a class="ic" href="#c25" data-c="c25"><i></i>Anexo E. Preguntas frecuentes</a><a class="ic" href="#c26" data-c="c26"><i></i>Anexo F. Glosario</a><a class="ic" href="#c27" data-c="c27"><i></i>Anexo G. El libro en una página</a><a class="ic" href="#c28" data-c="c28"><i></i>Anexo H. Fichas de repaso</a><a class="ic" href="#c29" data-c="c29"><i></i>Anexo I. Fuentes oficiales</a><a class="ic" href="#c30" data-c="c30"><i></i>Anexo J. El blanqueo (PER), que cerró el 28/11/2026</a></nav>
+<main>
+<div class="vista" id="leer"><section class="parte" id="p0"><h1>Introducción. Sabé cuánto te sale antes de contratar</h1><p>Hay una pregunta que todo dueño de negocio me hace tarde o temprano, casi siempre parado en la puerta del estudio y casi siempre con el sueldo de alguien en la cabeza: <strong>«¿Cuánto me sale, de verdad, tener a esta persona?»</strong></p>
+<p>La respuesta rápida es el sueldo. La respuesta verdadera son tres cuentas. Lo que te sale por mes, con cargas, aguinaldo, vacaciones y ART. Lo que te podés ahorrar si la contratás bien y a tiempo. Y lo que te sale el día que deja de trabajar con vos, que es el número que nadie mira hasta que llega.</p>
+<p>Este libro te da las tres antes de firmar el alta, que es el único momento en que todavía podés elegir.</p>
+<p>En 2026 la <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">Ley 27.802 de Modernización Laboral</a> cambió las tres cuentas a la vez:</p>
+<table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Qué cambió</th>
+<th>Qué te da este libro</th>
+<th>Fecha que importa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lo que pagás por mes</strong></td>
+<td>Las contribuciones dependen de quién sos y a quién contratás</td>
+<td>El costo real de un sueldo, renglón por renglón</td>
+<td>Siempre</td>
+</tr>
+<tr>
+<td><strong>Lo que te ahorrás</strong></td>
+<td><strong>RIFL:</strong> contribuciones más bajas durante 48 meses por las altas nuevas</td>
+<td>Cuánto ahorrás por persona y qué requisitos no podés fallar</td>
+<td>Altas del <strong>01/05/2026</strong> al <strong>30/04/2027</strong></td>
+</tr>
+<tr>
+<td><strong>Lo que cuesta la salida</strong></td>
+<td><strong>FAL:</strong> un fondo obligatorio que va armando la indemnización</td>
+<td>Cuánto aportás, cuánto cubre y qué trámite hacer antes</td>
+<td>Desde el <strong>01/12/2026</strong></td>
+</tr>
+</tbody>
+</table>
+<p>El RIFL y el FAL son los <strong>dos relojes</strong> de este libro. Corren por separado y cada uno castiga distinto al que se distrae: el RIFL no se recupera por los meses que presentaste mal, y el FAL te exige un trámite previo que casi nadie hizo todavía.</p>
+<p><strong>¿Y si ya tenés a alguien mal registrado?</strong> La ley trajo también un blanqueo, la Promoción del Empleo Registrado (PER), que cerró el 28/11/2026. La Parte II explica cómo se regulariza hoy, por la vía común, y por qué conviene hacerlo antes de sumar a alguien nuevo. Cómo funcionó el blanqueo, y cuánto cuesta regularizar a una persona con y sin él, quedó en el Anexo J.</p>
+<blockquote>
+<p><strong>Fecha de este libro.</strong> Está escrito en noviembre de 2026, con las normas verificadas el 01/11/2026. Si lo leés después del 28/11/2026, el PER ya cerró (salvo prórroga: verificalo). Lo demás del libro no depende de esa fecha.</p>
+</blockquote></section><section class="cap" id="c0" data-t="La idea que ordena todo el libro"><h2>La idea que ordena todo el libro</h2><p><strong>No se decide por empresa: se decide por persona.</strong> No existe «blanquear la pyme» ni «entrar al RIFL». Cada persona de tu nómina está en una situación distinta, y esa situación define qué norma le toca y cuánto te cuesta. Por eso el libro entero gira alrededor de una herramienta muy simple: <strong>el mapa de la nómina</strong>, una fila por persona y cinco preguntas. La armamos en el capítulo 2 y la completás en el Anexo B.</p><p class="fin"><button class="leido" data-c="c0">Marcar como leído</button></p></section><section class="cap" id="c1" data-t="Cómo se usa este libro"><h2>Cómo se usa este libro</h2><table>
+<thead>
+<tr>
+<th>Si necesitás...</th>
+<th>Andá a...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saber cuánto te cuesta un sueldo antes de contratar y hacer el mapa de tu nómina</td>
+<td>Parte I</td>
+</tr>
+<tr>
+<td>Contratar pagando menos, o revisar altas hechas desde mayo</td>
+<td>Parte III</td>
+</tr>
+<tr>
+<td>Prepararte para el FAL y saber cuánto va a cubrir</td>
+<td>Parte IV</td>
+</tr>
+<tr>
+<td>Saber cuánto te cuesta regularizar a alguien que tenés mal registrado</td>
+<td>Parte II</td>
+</tr>
+<tr>
+<td>Sos sociedad, profesional o tenés casos especiales</td>
+<td>Parte V</td>
+</tr>
+<tr>
+<td>Ver cómo se resolvieron casos reales</td>
+<td>Parte VI</td>
+</tr>
+<tr>
+<td>Un plan por fechas, listas de control y las fuentes</td>
+<td>Parte VII y Anexos</td>
+</tr>
+</tbody>
+</table>
+<p>Cada capítulo sigue la misma forma. Empieza con <strong>la idea en una línea</strong>, sigue la explicación, un ejemplo con números y <strong>los errores frecuentes</strong>. Casi todos cierran con un recuadro <strong>Para tu contador</strong>: si delegás todo, es lo único que tenés que imprimir.</p>
+<h3>Un ejemplo que atraviesa el libro</h3>
+<p>Para no reaprender los datos en cada capítulo, usamos siempre la misma empresa: <strong>La Meseta SRL</strong> (ficticia), una casa de repuestos con taller en Neuquén, pequeña empresa con certificado MiPyME y empleadora desde 2018. Tiene seis personas y cada una representa un problema distinto. Los números están calculados con pesos constantes de noviembre de 2026 y cierran de un capítulo al otro.</p>
+<p>Los casos de la Parte VI son otra cosa: vienen de consultas reales del estudio y están <strong>anonimizados</strong>. Sin nombres, sin CUIT, sin razón social.</p><p class="fin"><button class="leido" data-c="c1">Marcar como leído</button></p></section><section class="cap" id="c2" data-t="Lo que este libro no es"><h2>Lo que este libro no es</h2><ul>
+<li><strong>No es un manual de liquidación de sueldos.</strong> No vas a aprender a liquidar un convenio. Vas a aprender a decidir, y a controlar lo que te liquidan.</li>
+<li><strong>No es asesoramiento para tu caso.</strong> Una regularización tiene consecuencias laborales, previsionales y a veces penales. Antes de presentar nada, tu contador y tu abogado tienen que ver tu situación.</li>
+<li><strong>No es una opinión sobre la reforma.</strong> Hay planteos judiciales contra la ley. Acá te explico lo que rige y te digo cuándo algo está en discusión.</li>
+<li><strong>No es definitivo.</strong> Estas normas se reglamentaron en meses y una de las fechas ya se movió dos veces. Lo que vence está fechado. Cada norma está enlazada a su texto oficial para que puedas comprobarla.</li>
+</ul><p class="fin"><button class="leido" data-c="c2">Marcar como leído</button></p></section><section class="parte" id="p1"><h1>Parte I. Los números de un sueldo</h1><div class=recs><div class="rec"><b>🎧 Podcast de esta parte</b><span class="prox">Disponible en el área de miembros</span></div><div class="rec"><b>🎬 Video de esta parte</b><span class="prox">Disponible en el área de miembros</span></div></div></section><section class="cap" id="c3" data-t="Capítulo 1. Los tres números de cada sueldo"><h2>Capítulo 1. Los tres números de cada sueldo</h2><p><strong>En una línea:</strong> el bolsillo del empleado, el bruto del recibo y lo que sale de tu cuenta son tres importes distintos. Toda la reforma se mueve sobre el tercero.</p>
+<p>Tomemos un sueldo bruto de $ 1.000.000 en un empleador común:</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Quién lo pone</th>
+<th>Importe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sueldo bruto</td>
+<td>El recibo, antes de descuentos</td>
+<td>1.000.000</td>
+</tr>
+<tr>
+<td>Aportes del trabajador (17 %)</td>
+<td>Salen del sueldo: 11 % jubilación, 3 % PAMI, 3 % obra social</td>
+<td>– 170.000</td>
+</tr>
+<tr>
+<td><strong>Sueldo neto, «de bolsillo»</strong></td>
+<td>Lo que cobra</td>
+<td><strong>830.000</strong></td>
+</tr>
+<tr>
+<td>Contribuciones de seguridad social (18 %)</td>
+<td>Las pagás vos, además del sueldo</td>
+<td>+ 180.000</td>
+</tr>
+<tr>
+<td>Contribución a la obra social (6 %)</td>
+<td>La pagás vos</td>
+<td>+ 60.000</td>
+</tr>
+<tr>
+<td><strong>Tu costo por mes</strong></td>
+<td>Sin ART ni seguro de vida</td>
+<td><strong>1.240.000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Dos palabras que hay que separar para siempre:</p>
+<ul>
+<li><strong>Aporte:</strong> lo pone el trabajador. Sale de su sueldo.</li>
+<li><strong>Contribución:</strong> la ponés vos. Se suma al sueldo.</li>
+</ul>
+<p>El RIFL y el FAL tocan <strong>solamente las contribuciones</strong>. Por eso en ninguno de los dos cambia lo que cobra el empleado.</p>
+<h3>18 % o 20,4 %</h3>
+<p>El <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/330000-334999/333564/texact.htm">artículo 19 de la Ley 27.541</a> fija dos alícuotas:</p>
+<ul>
+<li><strong>20,4 %:</strong> empleadores cuya actividad principal es comercio o servicios y que venden más que el tope de mediana empresa tramo 2.</li>
+<li><strong>18 %:</strong> todos los demás. Incluye a casi todas las pymes, y también a las industrias grandes.</li>
+</ul>
+<p>Este libro usa el 18 % salvo que diga otra cosa.</p>
+<h3>Lo que el cuadro no muestra</h3>
+<p>El costo real es más alto que $ 1.240.000: faltan la ART, el seguro de vida obligatorio, el aguinaldo (un sueldo más por año), las vacaciones y los conceptos de convenio. Por eso en este libro, cuando sumamos un año, contamos <strong>13 sueldos</strong>, no 12.</p>
+<blockquote>
+<p><strong>Regla de bolsillo.</strong> Por cada $ 1 de neto que cobra un empleado, salen de tu cuenta alrededor de $ 1,49 (1,24 ÷ 0,83), antes de ART y seguro. Si negociás un sueldo «de bolsillo», esa es la cuenta que tenés que hacer. Es la cuenta que se saltea quien piensa que tener a alguien en negro le sale lo que le da en mano.</p>
+</blockquote>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Comparar el neto de un empleado con el costo de otro.</li>
+<li>Decir que «el RIFL baja el sueldo»: no toca el recibo.</li>
+<li>Sumar 12 sueldos en vez de 13 para calcular un ahorro anual.</li>
+</ul><p class="fin"><button class="leido" data-c="c3">Marcar como leído</button></p></section><section class="cap" id="c4" data-t="Capítulo 2. El mapa de la nómina"><h2>Capítulo 2. El mapa de la nómina</h2><p><strong>En una línea:</strong> antes de contratar a alguien nuevo o de pedir un beneficio, hacé una fila por persona y contestá cinco preguntas. Te lleva una hora y define todo lo demás.</p>
+<p>Las cinco preguntas:</p>
+<ol>
+<li><strong>¿Desde cuándo trabaja de verdad?</strong> La fecha real, no la del alta.</li>
+<li><strong>¿Cuánto cobra de verdad?</strong> Todo lo que recibe, por recibo y por fuera.</li>
+<li><strong>¿Qué figura en ARCA?</strong> Fecha de alta, modalidad y remuneración declarada en el último F.931.</li>
+<li><strong>¿Sigue trabajando hoy?</strong> Si sigue, hay que corregir el alta y la deuda. Si se fue, queda la deuda y el riesgo de un reclamo.</li>
+<li><strong>¿De dónde venía?</strong> Qué tenía registrado antes de entrar. Decide el RIFL.</li>
+</ol>
+<p>Con esas respuestas, cada persona cae en uno de estos casilleros:</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué le toca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bien registrada, entró antes del 01/05/2026</td>
+<td>Nada que corregir. Desde diciembre, FAL</td>
+</tr>
+<tr>
+<td>Sin registrar, o con fecha o sueldo mal, y sigue trabajando</td>
+<td><strong>Regularizar</strong> antes de sumar a nadie. Cuánto cuesta, en la Parte II</td>
+</tr>
+<tr>
+<td>Entró desde el 01/05/2026 y su historia califica</td>
+<td><strong>RIFL</strong></td>
+</tr>
+<tr>
+<td>Se fue y tenía algo mal</td>
+<td><strong>Regularización común</strong>, mes por mes</td>
+</tr>
+</tbody>
+</table>
+<h3>La Meseta SRL</h3>
+<p>Estas son las seis personas del ejemplo:</p>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Puesto</th>
+<th>Fecha real</th>
+<th>En ARCA</th>
+<th>De bolsillo</th>
+<th>Casillero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ana</strong></td>
+<td>Administración</td>
+<td>2018</td>
+<td>Correcto</td>
+<td>Bruto 1.200.000</td>
+<td>En regla</td>
+</tr>
+<tr>
+<td><strong>Bruno</strong></td>
+<td>Mostrador</td>
+<td>01/2025</td>
+<td>Recibo por 700.000</td>
+<td>1.000.000</td>
+<td>Regularizar, sueldo mal</td>
+</tr>
+<tr>
+<td><strong>Carla</strong></td>
+<td>Taller</td>
+<td>01/2024</td>
+<td>Sin alta</td>
+<td>900.000 en mano</td>
+<td>Regularizar, sin registrar</td>
+</tr>
+<tr>
+<td><strong>Diego</strong></td>
+<td>Reparto</td>
+<td>03/2023</td>
+<td>Alta en 03/2025</td>
+<td>Bruto 1.000.000</td>
+<td>Regularizar, fecha mal</td>
+</tr>
+<tr>
+<td><strong>Eva</strong></td>
+<td>Caja</td>
+<td>06/2026</td>
+<td>Alta común</td>
+<td>Bruto 900.000</td>
+<td>RIFL no aplicado</td>
+</tr>
+<tr>
+<td><strong>Facundo</strong></td>
+<td>Ayudante</td>
+<td>Entra 01/2027</td>
+<td>–</td>
+<td>Bruto 800.000</td>
+<td>RIFL a tiempo</td>
+</tr>
+</tbody>
+</table>
+<p>Bruno cobra $ 1.000.000: $ 581.000 netos por recibo y $ 419.000 en mano. Su bruto en blanco es de $ 700.000.</p>
+<p>Fijate que ninguna de las seis personas necesita lo mismo. Si el dueño de La Meseta hubiera preguntado «¿me conviene el RIFL?» o «¿me conviene blanquear?», la respuesta habría sido inútil. La pregunta correcta es «¿qué hago con Carla?».</p>
+<blockquote>
+<p><strong>Para tu contador.</strong> Pedile el mapa completo con esta base: último F.931 nominativo, altas y bajas de Simplificación Registral, recibos del último año y lo que pagás por fuera. Lo último lo sabés solamente vos. Si no se lo decís, el mapa sale prolijo y equivocado.</p>
+</blockquote>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Armar el mapa con los datos de ARCA. Ahí está lo declarado, y lo que buscás es la diferencia con lo real.</li>
+<li>Dejar afuera a quien «me da una mano» o «factura»: desde la ley hay una regla nueva para eso (capítulo 3), pero igual hay que mirarlo.</li>
+<li>Olvidarse de quien ya se fue en los últimos meses y tiene algo sin regularizar.</li>
+</ul><p class="fin"><button class="leido" data-c="c4">Marcar como leído</button></p></section><section class="cap" id="c5" data-t="Capítulo 3. Lo que cuesta no tenerlo en regla"><h2>Capítulo 3. Lo que cuesta no tenerlo en regla</h2><p><strong>En una línea:</strong> las multas de la Ley 24.013 ya no están, pero la deuda con la seguridad social sí, y un juicio ahora llega solo a ARCA.</p>
+<p>Mucha gente entendió «derogaron las multas» como «ya no pasa nada». Veamos qué quedó en pie.</p>
+<h3>Lo que se fue</h3>
+<p>La <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/400000-404999/401266/norma.htm">Ley 27.742</a> derogó las multas de la <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/412/texact.htm">Ley 24.013</a> (arts. 8, 9, 10 y 15) y los artículos 1 y 2 de la Ley 25.323. Eran las indemnizaciones agravadas por trabajo no registrado. Rige para las relaciones nacidas desde esa ley, y hay planteos de inconstitucionalidad con jurisprudencia dividida.</p>
+<h3>Lo que sigue en pie</h3>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Por qué te alcanza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>La deuda con la seguridad social</strong></td>
+<td>Aportes, contribuciones e intereses de cada mes, con prescripción de 10 años (ver abajo)</td>
+</tr>
+<tr>
+<td><strong>La presunción a favor del trabajador</strong></td>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm">LCT, art. 55</a>: sin registro, se presume cierto lo que él diga sobre lo que debía constar</td>
+</tr>
+<tr>
+<td><strong>El período de prueba perdido</strong></td>
+<td>LCT, art. 92 bis: sin registración no hay período de prueba, y el despido de los primeros meses se paga entero</td>
+</tr>
+<tr>
+<td><strong>Retener y no depositar</strong></td>
+<td>LCT, art. 132 bis: si descontaste aportes y no los depositaste, hay sanción mensual a favor del trabajador</td>
+</tr>
+<tr>
+<td><strong>Los certificados</strong></td>
+<td>LCT, art. 80: hay que entregarlos con los datos reales. Sin datos reales no hay certificado que sirva</td>
+</tr>
+<tr>
+<td><strong>El frente penal</strong></td>
+<td>El <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/305000-309999/305262/texact.htm">Régimen Penal Tributario</a> (Ley 27.430, Título IX) alcanza a los recursos de la seguridad social cuando se superan sus umbrales</td>
+</tr>
+</tbody>
+</table>
+<h3>Lo nuevo: el juicio avisa a ARCA</h3>
+<p>La Ley 27.802 agregó el <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">artículo 278 a la LCT</a>: cuando en un juicio se determina que el trabajador no estaba registrado, que su registro fue tardío o con sueldo menor, <strong>el juez, en la sentencia, debe remitir los antecedentes a ARCA</strong> para liquidar y cobrar lo adeudado, con multas y accesorios.</p>
+<p>Traducido: antes, el juicio laboral y la deuda con ARCA podían vivir separados. Ahora el primero alimenta al segundo.</p>
+<h3>Cuánto dura la deuda</h3>
+<p>La Ley 27.799 reescribió el <a href="https://biblioteca.arca.gob.ar/dcp/LEY_C_027799_2025_12_26">artículo 16 de la Ley 14.236</a> (art. 37 de la ley nueva). La regla sigue siendo <strong>10 años</strong>. Baja a <strong>5 años</strong> solamente si presentaste la declaración en término, regularizaste el saldo y ARCA no la impugna por una discrepancia significativa (entre otras, una diferencia del 15 % o más).</p>
+<p>Para un trabajador sin registrar no hay declaración presentada. Cuentes como cuentes, estás en los 10 años.</p>
+<h3>Una regla que ayuda, con cuidado</h3>
+<p>La ley también cambió el <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">artículo 23 de la LCT</a>: la presunción de contrato de trabajo no se aplica cuando hay contratación de obra, servicios profesionales u oficios, se emiten recibos o facturas y el pago va por sistemas bancarios. Es una mejora real para quien contrata a un profesional de verdad.</p>
+<p>No convierte en independiente a quien trabaja para vos todos los días, con tu horario y bajo tus órdenes. Lo que cae es la presunción automática; un juez todavía puede tener por probada la dependencia con otros elementos.</p>
+<blockquote>
+<p><strong>La cuenta que importa.</strong> La pregunta nunca es «¿cuánto me cuesta blanquear?». Es «¿cuánto me cuesta blanquear <strong>contra</strong> cuánto me cuesta seguir así?». Y en noviembre de 2026 esa diferencia es la más grande que vas a ver en años, como muestra el Anexo J.3.</p>
+</blockquote>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Pagarle al trabajador «los aportes» en mano en un acuerdo. No le suma un mes a su jubilación y la deuda con ARCA sigue intacta (caso 2).</li>
+<li>Creer que si el empleado no reclamó, no hay deuda. La deuda es con la seguridad social, no con él.</li>
+<li>Hacerle firmar una factura de monotributo a quien es empleado, y pensar que el artículo 23 lo arregla.</li>
+</ul><p class="fin"><button class="leido" data-c="c5">Marcar como leído</button></p></section><section class="parte" id="p2"><h1>Parte II. Regularizar a quien está mal registrado</h1><blockquote>
+<p><strong>Por qué está esta parte.</strong> El blanqueo de la Ley 27.802 (PER) cerró el 28/11/2026; a la revisión del 01/12/2026 no encontramos una prórroga publicada (verificalo). Lo que sigue abierto es la regularización común, y es lo que explica este capítulo. Cómo funcionó el PER, y la cuenta de La Meseta con y sin blanqueo, están en el Anexo J.</p>
+</blockquote><div class=recs><div class="rec"><b>🎧 Podcast de esta parte</b><span class="prox">Disponible en el área de miembros</span></div><div class="rec"><b>🎬 Video de esta parte</b><span class="prox">Disponible en el área de miembros</span></div></div></section><section class="cap" id="c6" data-t="Capítulo 4. Si se te pasó el 28/11"><h2>Capítulo 4. Si se te pasó el 28/11</h2><p><strong>En una línea:</strong> la regularización común sigue abierta siempre. Es más cara, pero sigue siendo mejor que no hacer nada.</p>
+<p>Si el PER cerró, si la persona ya no trabaja con vos o si entró después del 05/03/2026, el camino es el de siempre:</p>
+<ol>
+<li><strong>Simplificación Registral:</strong> alta o rectificación de la fecha real, y baja si corresponde.</li>
+<li><strong>F.931</strong> originales o rectificativas de cada mes, con la remuneración real.</li>
+<li><strong>Pagar capital e intereses resarcitorios,</strong> al contado o con un plan vigente en Mis Facilidades.</li>
+</ol>
+<p>Para el trabajador, esos meses cuentan completos, sobre el sueldo real. Esa es la diferencia a su favor frente al PER.</p>
+<h3>Los aportes viejos</h3>
+<p>No se le pueden descontar al trabajador meses que ya cobró. En la práctica, los aportes atrasados los asume el empleador. Si hay un acuerdo con él, tiene que quedar escrito y revisado por su abogado.</p>
+<h3>Si hay juicio o acuerdo</h3>
+<p>Un acuerdo prolijo separa dos cosas: la <strong>regularización</strong>, con compromiso de alta, F.931 y constancias dentro de un plazo, y la <strong>suma conciliatoria</strong> por los demás rubros. Los aportes se depositan en ARCA, no se le pagan al trabajador en mano.</p>
+<blockquote>
+<p><strong>Para tu contador.</strong> Si un cliente llega después del cierre, el trabajo es mes por mes: base, aportes, contribuciones, ART, seguro de vida e intereses. Mostrale también qué habría pasado con el PER, para que la próxima vez no espere. Y verificá si hubo prórroga o un régimen nuevo: este tipo de plazos a veces se mueve.</p>
+</blockquote>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Quedarse quieto porque «ya fue». La deuda sigue sumando intereses.</li>
+<li>Dar el alta desde hoy, ocultando el pasado: con la presunción del artículo 55 y la remisión del artículo 278, es la peor combinación.</li>
+</ul><p class="fin"><button class="leido" data-c="c6">Marcar como leído</button></p></section><section class="parte" id="p3"><h1>Parte III. El RIFL: contratar pagando menos</h1><div class=recs><div class="rec"><b>🎧 Podcast de esta parte</b><span class="prox">Disponible en el área de miembros</span></div><div class="rec"><b>🎬 Video de esta parte</b><span class="prox">Disponible en el área de miembros</span></div></div></section><section class="cap" id="c7" data-t="Capítulo 5. Quién califica"><h2>Capítulo 5. Quién califica</h2><p><strong>En una línea:</strong> por cada alta nueva entre el 01/05/2026 y el 30/04/2027 cuyo trabajador califique, pagás 5 % de contribuciones en lugar de 18 % o 20,4 %, durante 48 meses.</p>
+<p>El <strong>Régimen de Incentivo a la Formalización Laboral</strong> está en el <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">Título XX de la Ley 27.802</a> (arts. 156 a 164), el <a href="https://biblioteca.arca.gob.ar/dcp/DEC_C_000315_2026_04_30">Decreto 315/2026</a> y la <a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/341630/20260506">Resolución General ARCA 5844/2026</a>. ARCA publicó además una tanda de <a href="https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=5899">preguntas frecuentes</a> en septiembre de 2026 que aclara casi todo lo dudoso.</p>
+<h3>Qué trabajador califica</h3>
+<p>Alcanza con <strong>una</strong> de estas cuatro condiciones (art. 157):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Condición</th>
+<th>Cómo leerla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>No tenía relación laboral registrada al 10/12/2025</td>
+<td>Se mira esa fecha puntual</td>
+</tr>
+<tr>
+<td>b</td>
+<td>Estuvo desempleado los 6 meses previos al mes de alta</td>
+<td>Antecedentes en Argentina, según ARCA</td>
+</tr>
+<tr>
+<td>c</td>
+<td>Estuvo inscripto en el Monotributo</td>
+<td>Con la precisión del Decreto 315, abajo</td>
+</tr>
+<tr>
+<td>d</td>
+<td>Su último empleo fue en el sector público</td>
+<td>Nacional, provincial, municipal o de CABA</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Atención con el monotributista.</strong> El <a href="https://biblioteca.arca.gob.ar/dcp/DEC_C_000315_2026_04_30">Decreto 315, art. 3</a> acota el inciso c: se refiere a quien estuvo adherido antes del mes de alta <strong>y además</strong> no tenía relación registrada en el sector privado al 10/12/2025, o no trabajó en relación de dependencia privada en los 6 meses anteriores. Un monotributista que al mismo tiempo tenía otro empleo registrado no califica solo por tener monotributo.</p>
+</blockquote>
+<h3>Qué empleador califica</h3>
+<p>Todos los del sector privado con régimen general, LCT, construcción (Ley 22.250) y trabajo agrario. Salvo:</p>
+<table>
+<thead>
+<tr>
+<th>Quién</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inscriptos en el <strong>REPSAL</strong></td>
+<td>Excluidos mientras sigan en el registro (art. 160)</td>
+</tr>
+<tr>
+<td>Casas particulares</td>
+<td>ARCA: no alcanza a la Ley 26.844</td>
+</tr>
+<tr>
+<td>Instituciones de enseñanza privada</td>
+<td>ARCA: no habilitadas</td>
+</tr>
+<tr>
+<td>Quien hace <strong>uso abusivo</strong></td>
+<td>Sustituir personal, o cesar como empleador y crear otra figura (art. 160)</td>
+</tr>
+</tbody>
+</table>
+<h3>El tope del 80 % para empleadores nuevos</h3>
+<p>Quien adquirió el carácter de <strong>empleador</strong> desde el 10/12/2025, inclusive, puede incluir hasta el <strong>80 % de su nómina</strong> (art. 158; Decreto 315, art. 2). No alcanza a quien ya era empleador antes.</p>
+<p>Dos cosas que se confunden:</p>
+<ul>
+<li><strong>Importa la fecha como empleador</strong> (impuesto 301), no la fecha de inscripción como contribuyente. Una SRL de 2019 que toma su primer empleado en 2026 tiene el tope.</li>
+<li><strong>Con un solo empleado, consultá antes:</strong> el 80 % de uno no llega a una persona entera, y ARCA no aclaró cómo se redondea; contesta solo que depende de la fecha de alta como empleador. Con dos entra uno; con cinco, cuatro. Hasta que haya una respuesta oficial, no des por hecho el beneficio para tu primer empleado.</li>
+</ul>
+<h3>Lo que no entra</h3>
+<ul>
+<li><strong>Empleados que ya tenías</strong> antes del 01/05/2026.</li>
+<li><strong>Quien fue empleado tuyo</strong> y vuelve dentro de los 12 meses de la desvinculación, cualquiera haya sido la causa (art. 160).</li>
+<li><strong>Las alícuotas adicionales</strong> de regímenes especiales: en construcción, por ejemplo, la contribución adicional sigue.</li>
+<li><strong>La obra social, la ART y el seguro de vida:</strong> el RIFL no los toca.</li>
+</ul>
+<h3>Preguntas que ARCA ya contestó</h3>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Puedo aplicarlo a un extranjero?</td>
+<td>Sí, la norma no distingue</td>
+</tr>
+<tr>
+<td>¿Y a un jubilado?</td>
+<td>Sí, si cumple alguna condición</td>
+</tr>
+<tr>
+<td>¿A plazo fijo o eventual?</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>¿A jornada parcial?</td>
+<td>Sí (RG 5844, art. 6)</td>
+</tr>
+<tr>
+<td>¿Se pierde el período de prueba?</td>
+<td>No</td>
+</tr>
+<tr>
+<td>¿La pasantía cuenta como empleo registrado?</td>
+<td>No, si cumplió el régimen</td>
+</tr>
+<tr>
+<td>Si el empleado cobra otros ingresos después, ¿lo pierdo?</td>
+<td>No (Decreto 315, art. 4)</td>
+</tr>
+</tbody>
+</table>
+<p>Un punto para el candidato: si tiene planes o programas de empleo o de asistencia del Ministerio de Capital Humano, los sigue cobrando hasta un año desde la registración, si cumple sus requisitos (art. 164).</p>
+<h3>Cómo controlar antes de contratar</h3>
+<p>ARCA indica la consulta pública <strong>Aportes en línea</strong>, sin clave fiscal, que muestra el último año del CUIL. También podés pedirle al postulante la constancia con su clave. Hasta diciembre de 2026, ese último año todavía incluye el 10/12/2025; después, pedí la constancia completa.</p>
+<p>Archivá esa consulta en el legajo. Es tu respaldo si ARCA pregunta por qué aplicaste el beneficio.</p>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Mirar solamente el inciso a y perder a quien califica por b o d.</li>
+<li>Creer que «monotributista» alcanza siempre.</li>
+<li>Dar por hecho que una empresa vieja no tiene tope, sin mirar desde cuándo es empleadora.</li>
+</ul><p class="fin"><button class="leido" data-c="c7">Marcar como leído</button></p></section><section class="cap" id="c8" data-t="Capítulo 6. Cuánto ahorrás de verdad"><h2>Capítulo 6. Cuánto ahorrás de verdad</h2><p><strong>En una línea:</strong> 13 puntos hasta noviembre de 2026, 10,5 puntos desde diciembre. Sobre 48 meses son 5,46 sueldos de ahorro por persona, no 6,24.</p>
+<p>El <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">artículo 159</a> deja 2 % para SIPA, Fondo de Empleo y Asignaciones, y 3 % para PAMI. Total, 5 %.</p>
+<h3>Por qué el ahorro baja en diciembre</h3>
+<p>Con el FAL (Parte IV), al empleado común su 18 % se abre en 15,5 % + 2,5 %: pagás lo mismo. Al empleado RIFL, en cambio, el 2,5 % <strong>se suma</strong> al 5 % (art. 76; Decreto 315, art. 8).</p>
+<table>
+<thead>
+<tr>
+<th>Sobre un bruto de $ 1.000.000</th>
+<th>Empleado común</th>
+<th>Empleado RIFL</th>
+<th>Ahorro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hasta noviembre de 2026</td>
+<td>180.000</td>
+<td>50.000</td>
+<td><strong>130.000</strong></td>
+</tr>
+<tr>
+<td>Desde diciembre de 2026, MiPyME</td>
+<td>155.000 + 25.000 FAL</td>
+<td>50.000 + 25.000 FAL</td>
+<td><strong>105.000</strong></td>
+</tr>
+<tr>
+<td>Desde diciembre, grande (20,4 %)</td>
+<td>194.000 + 10.000 FAL</td>
+<td>50.000 + 10.000 FAL</td>
+<td><strong>144.000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Los dos depositan lo mismo en su fondo. El ahorro real por persona es esa diferencia.</p>
+<h3>En los 48 meses</h3>
+<p>Para un alta desde diciembre, con 52 sueldos en 48 meses (48 + 4 de aguinaldo) y siempre el mismo bruto:</p>
+<table>
+<thead>
+<tr>
+<th>Bruto</th>
+<th>Ahorro por mes</th>
+<th>Ahorro en 48 meses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>800.000</td>
+<td>84.000</td>
+<td><strong>4.368.000</strong></td>
+</tr>
+<tr>
+<td>900.000</td>
+<td>94.500</td>
+<td><strong>4.914.000</strong></td>
+</tr>
+<tr>
+<td>1.000.000</td>
+<td>105.000</td>
+<td><strong>5.460.000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Son cuentas a pesos constantes, sin ART ni seguro de vida. El ahorro crece con los aumentos de sueldo.</p>
+<h3>Facundo y Eva</h3>
+<p><strong>Facundo</strong> entra en enero de 2027 con $ 800.000. Lo revisan antes del alta: estuvo desempleado desde abril de 2026. Califica por el inciso b. La Meseta ahorra <strong>$ 84.000 por mes y $ 4.368.000 en 48 meses</strong>. Le costó una consulta y un código bien cargado.</p>
+<p><strong>Eva</strong> entró en junio de 2026. Venía del monotributo, sin empleo registrado al 10/12/2025. Calificaba. Pero la dieron de alta en modalidad común y los F.931 de junio a octubre salieron sin RIFL. Perdió <strong>$ 585.000</strong> (13 % de $ 900.000 por 5 meses), que no se recuperan. El capítulo siguiente explica qué se puede hacer de acá en adelante.</p>
+<h3>No confundas ahorro con beneficio</h3>
+<p>El RIFL es una baja de un costo, no plata que entra. Su valor real se ve en la decisión de contratar: si dudabas entre tomar a alguien o no, el costo mensual de esa persona es 8,5 % menor con el mismo sueldo, antes de ART y seguro.</p>
+<blockquote>
+<p><strong>Ojo con el ahorro de 4 años.</strong> Si alguien te lo vende como $ 6,24 millones por empleado a un millón de sueldo, esa cuenta es de 48 meses a 13 puntos y sin aguinaldo, y no toma el FAL. La cuenta de arriba es la que corresponde desde diciembre.</p>
+</blockquote><p class="fin"><button class="leido" data-c="c8">Marcar como leído</button></p></section><section class="cap" id="c9" data-t="Capítulo 7. Cómo se aplica sin perderlo"><h2>Capítulo 7. Cómo se aplica sin perderlo</h2><p><strong>En una línea:</strong> código 710 en el alta y código 710 en cada F.931 original. Si te lo olvidás, ese mes no vuelve.</p>
+<h3>Los dos pasos</h3>
+<ol>
+<li><strong>Simplificación Registral:</strong> registrar a cada trabajador con el código <strong>710 – Régimen de Incentivo para la Formalización Laboral – Ley 27.802</strong> (RG 5844, art. 4).</li>
+<li><strong>Declaración en línea (F.931):</strong> informar la 710 en el perfil del trabajador, en la declaración <strong>original</strong> de cada período (RG 5844, art. 6). La <a href="https://www.afip.gob.ar/declaracionenlinea/ayuda/documentos/Guia-DEL-RIFL.pdf">guía de ARCA</a> muestra dónde está el desplegable. Si usás Libro de Sueldos Digital, seguí la <a href="https://www.afip.gob.ar/LibrodeSueldosDigital/documentos/nuevos/Guia-LSD-RIFL.pdf">Guía 56</a>.</li>
+</ol>
+<p>El beneficio se aplica desde el período en que empieza la relación y por <strong>47 períodos más</strong>, mientras la relación siga vigente (RG 5844, art. 5).</p>
+<h3>La regla que más plata hizo perder</h3>
+<blockquote>
+<p><strong>La 710 solo vale en la instancia original.</strong> ARCA lo dijo sin vueltas: si no la informaste en la original, el aplicativo no permite rectificarla, aunque el alta tenga el código. Y el <a href="https://biblioteca.arca.gob.ar/dcp/DEC_C_000315_2026_04_30">Decreto 315, art. 10</a> impide el goce retroactivo por los períodos en que no se aplicó. No hay saldo a favor que reclamar.</p>
+</blockquote>
+<h3>Si contrataste desde mayo y no lo aplicaste</h3>
+<p>Separá dos cosas:</p>
+<ul>
+<li><strong>Lo presentado:</strong> perdido.</li>
+<li><strong>Lo que viene:</strong> ARCA admite modificar el código de modalidad en un alta ya registrada. Si el trabajador califica, ese cambio y el próximo F.931 original con la 710 permitirían pagar menos desde ese mes.</li>
+</ul>
+<p>ARCA no dice expresamente que el beneficio pueda empezar tarde. El <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">artículo 162</a> habla de ejercer la opción «a partir del inicio» de la relación, y su consecuencia expresa es que no hay uso retroactivo. Por eso cada caso se evalúa antes de aplicarlo, y se deja constancia del criterio. Además, los 48 meses se cuentan desde el alta: lo no aplicado no se agrega al final.</p>
+<p>Para las altas hechas entre el 01/05/2026 y la vigencia de la RG 5844 (06/05/2026), su <a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/341630/20260506">artículo 10</a> permitió expresamente rectificar el alta para habilitar el código.</p>
+<h3>Cómo se pierde lo que ya tenías</h3>
+<p>El beneficio <strong>decae</strong> si incumplís las obligaciones del régimen o caés en una exclusión (arts. 160 y 161). Tenés que presentar rectificativas y pagar la diferencia, con intereses y multas (RG 5844, art. 8).</p>
+<p>Las tres formas típicas:</p>
+<ul>
+<li>Te publican en el <strong>REPSAL</strong>.</li>
+<li><strong>Despedís a alguien y tomás a otro</strong> para abaratar el puesto. El uso abusivo incluye producir sustituciones de personal «bajo cualquier figura».</li>
+<li><strong>Cerrás y abrís otra sociedad</strong> con la misma actividad y la misma gente.</li>
+</ul>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Cargar la 710 en el alta y confiar en que el F.931 la toma solo. Revisá el perfil de cada trabajador.</li>
+<li>Actualizar el sistema de sueldos y que la modalidad vuelva a la común.</li>
+<li>Aplicar RIFL sin archivar el control previo.</li>
+<li>Reemplazar a un empleado viejo por uno RIFL pensando en el ahorro: puede costarte el beneficio de toda la nómina incluida, con intereses.</li>
+</ul>
+<blockquote>
+<p><strong>Para tu contador.</strong> Control mensual antes de cerrar el F.931: lista de trabajadores con 710, lista de altas del mes, y cruce contra la consulta previa. Empleadores desde el 10/12/2025: cálculo del tope del 80 % cada vez que cambia la nómina. Lleven el vencimiento de los 48 meses de cada persona: cuando termina, vuelve la alícuota general, y ese salto no tiene que sorprender a nadie.</p>
+</blockquote><p class="fin"><button class="leido" data-c="c9">Marcar como leído</button></p></section><section class="parte" id="p4"><h1>Parte IV. El FAL: la plata de la salida</h1><div class=recs><div class="rec"><b>🎧 Podcast de esta parte</b><span class="prox">Disponible en el área de miembros</span></div><div class="rec"><b>🎬 Video de esta parte</b><span class="prox">Disponible en el área de miembros</span></div></div></section><section class="cap" id="c10" data-t="Capítulo 8. Qué es y qué no es"><h2>Capítulo 8. Qué es y qué no es</h2><p><strong>En una línea:</strong> el FAL es una cuenta a tu nombre donde separás todos los meses una parte de las contribuciones. Ayuda a pagar indemnizaciones, pero no las reemplaza ni las achica.</p>
+<p>El <strong>Fondo de Asistencia Laboral</strong> está en el <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">Título II de la Ley 27.802</a> (arts. 58 a 77), el <a href="https://biblioteca.arca.gob.ar/dcp/DEC_C_000408_2026_05_29">Decreto 408/2026</a>, la <a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/348365/20261001">Resolución General ARCA 5907/2026</a> y las normas de la Comisión Nacional de Valores. Su inicio se movió dos veces. El <a href="https://biblioteca.afip.gob.ar/dcp/DEC_C_001228_2026_10_19">Decreto 1228/2026</a> lo dejó en el <strong>01/12/2026</strong> y amplió la carencia a 12 períodos, y <a href="https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=5983">ARCA adecuó su norma con la RG 5915/2026</a>.</p>
+<h3>Las diez ideas que tenés que llevarte</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Idea</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Es obligatorio</strong> para el sector privado</td>
+<td>Ley, art. 60</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>2,5 %</strong> MiPyME y sin fines de lucro, <strong>1 %</strong> resto. El Poder Ejecutivo puede subirlo a 3 % y 1,5 %</td>
+<td>Ley, art. 60; RG 5907, art. 8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Se calcula sobre la <strong>base de contribuciones al SIPA</strong>, por lo que incluye el aguinaldo</td>
+<td>Ley, art. 60</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>En el régimen general no es un costo extra:</strong> se detrae de tus contribuciones</td>
+<td>Ley, art. 76</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Con RIFL sí se suma</strong> al 5 %</td>
+<td>Decreto 315, art. 8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>La cuenta es <strong>tuya</strong>, no de cada trabajador, inembargable</td>
+<td>Ley, arts. 59, 62 y 74</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Solo sirve para pagos de <strong>extinción</strong> del contrato</td>
+<td>Ley, art. 58</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>12 períodos de carencia</strong> desde la primera integración</td>
+<td>Decreto 408, art. 15</td>
+</tr>
+<tr>
+<td>9</td>
+<td>El trabajador tiene que estar registrado desde <strong>12 meses antes</strong></td>
+<td>Ley, art. 58</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>La responsabilidad sigue siendo tuya</strong></td>
+<td>Ley, arts. 64 y 68</td>
+</tr>
+</tbody>
+</table>
+<h3>Qué cubre</h3>
+<p>Los pagos de los artículos 95, 212 (párrafos 2 a 4), 232, 233, 241, 245, 246, 247, 248, 250 y 254 de la LCT, y las indemnizaciones de preaviso, integración y despido de los estatutos profesionales, incluido el régimen agrario.</p>
+<p>Es decir: preaviso, integración del mes, despido, despido indirecto, extinción por acuerdo, por fuerza mayor y por muerte, entre otros. No están en la lista los sueldos, las vacaciones ni el aguinaldo proporcionales.</p>
+<h3>Quién está afuera</h3>
+<p>La construcción (Ley 22.250), el personal de casas particulares (Ley 26.844) y el sector público. Los que no aportan al FAL, tampoco tienen su detracción.</p>
+<h3>Lo que no es</h3>
+<ul>
+<li><strong>No es plata del empleado.</strong> La cuenta no se individualiza por trabajador.</li>
+<li><strong>No es un seguro.</strong> Cubre lo que hay en tu cuenta y nada más. Si no alcanza, ponés vos (art. 64).</li>
+<li><strong>No es un gasto perdido.</strong> Queda en tu cuenta. Si cesás, disolvés o quebrás, lo que queda vuelve a vos, salvo que el juez de la quiebra disponga otra cosa (art. 72).</li>
+<li><strong>No cambia la indemnización.</strong> La ley lo dice textualmente: el régimen no modifica, sustituye ni altera el régimen indemnizatorio (art. 58).</li>
+</ul>
+<h3>El FAL y la mala registración</h3>
+<p>La cuenta solo paga por relaciones registradas, y si la registración es deficiente, cubre <strong>únicamente lo que corresponde a los datos registrados</strong> (art. 64; Decreto 408, art. 13). Si le pagás a Bruno $ 1.000.000 y figura por $ 700.000, el fondo no paga sobre la diferencia.</p>
+<p>Ese es un argumento más para regularizar: el FAL premia la registración correcta. Y no cubre nunca a quien no está registrado.</p><p class="fin"><button class="leido" data-c="c10">Marcar como leído</button></p></section><section class="cap" id="c11" data-t="Capítulo 9. La puesta en marcha"><h2>Capítulo 9. La puesta en marcha</h2><p><strong>En una línea:</strong> antes de la primera contribución tenés que hacer cuatro trámites que no se hacen solos. Si no los hacés, pagás igual, pero la plata queda sin imputar.</p>
+<h3>Paso 1. Revisá tu condición</h3>
+<p>Para el 2,5 % necesitás <strong>Certificado MiPyME vigente en el período devengado</strong> y estar caracterizado en Sistema Registral (RG 5907, art. 2). Sin certificado, sos «resto de los empleadores» y va el 1 %.</p>
+<p>Eso no aumenta lo que pagás: es lo que separás de tus propias contribuciones. Con un 1 % juntás menos para la salida, y el resto queda como contribución común.</p>
+<h3>Paso 2. Declará si sos sector privado</h3>
+<p>Todos los empleadores tienen que entrar a <strong>Simplificación Registral</strong> y declarar su condición de sector privado o público, antes de presentar la declaración jurada del período devengado diciembre de 2026 (RG 5907, art. 4, con la adecuación de la RG 5915).</p>
+<h3>Paso 3. Abrí tu cuenta y conseguí el ID FAL</h3>
+<p>Elegís una <strong>Entidad Habilitada</strong> por la CNV y uno de sus vehículos (fondo común o fideicomiso financiero), y convenís la apertura de la cuenta. La CNV reglamentó las entidades y los vehículos del FAL con las RG 1161/2026 y 1167/2026, y publica el listado de entidades habilitadas en su sitio (<a href="https://www.cnv.gob.ar/">cnv.gob.ar</a>). La entidad te asigna el <strong>ID FAL</strong> (Decreto 408, art. 8). No podés elegir una entidad en la que tengas participación, directa o indirecta (art. 62).</p>
+<p>Comparalas por lo que importa: comisión (tope legal del 1 %, art. 71), política de inversión y facilidad de operar. Después podés cambiarte: hay portabilidad (Decreto 408, art. 14).</p>
+<h3>Paso 4. Validá el ID FAL en ARCA</h3>
+<p>En Simplificación Registral confirmás entidad, vehículo y CBU que ARCA recibe de la CNV (RG 5907, art. 6). ARCA recibe esos archivos <strong>una vez por mes</strong> (art. 5), así que un alta de último momento puede no llegar a tiempo. Abrí la cuenta con margen.</p>
+<h3>Si no informás el ID FAL</h3>
+<p>El Decreto 408, art. 9, es claro:</p>
+<ol>
+<li>ARCA imputa los aportes y contribuciones a la seguridad social.</li>
+<li>No deriva nada al FAL.</li>
+<li>Retiene la contribución sin imputar hasta que informes un ID válido.</li>
+<li>Un mes después del vencimiento, la CNV te <strong>asigna de oficio</strong> un vehículo.</li>
+</ol>
+<p>Y puede haber sanción por deberes formales. Además, esa plata no se puede compensar con otras deudas (art. 10).</p>
+<h3>El calendario del primer pago</h3>
+<table>
+<thead>
+<tr>
+<th>Período</th>
+<th>Se presenta</th>
+<th>Qué cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noviembre 2026</td>
+<td>Diciembre 2026</td>
+<td><strong>Sin FAL</strong>, pero con la <strong>versión 48</strong> de Declaración en línea, obligatoria desde el 01/12</td>
+</tr>
+<tr>
+<td>Diciembre 2026</td>
+<td>Enero 2027</td>
+<td><strong>Primer FAL.</strong> Incluye el aguinaldo de diciembre en la base</td>
+</tr>
+<tr>
+<td>Enero 2027 en adelante</td>
+<td>Mes siguiente</td>
+<td>FAL todos los meses, código 266-019-019</td>
+</tr>
+</tbody>
+</table>
+<p>Se paga con el mismo F.931 y en el mismo vencimiento. El pago fuera de término lleva intereses (RG 5907, art. 10). Las declaraciones de períodos viejos que presentes desde el 01/12 también van por versión 48.</p>
+<h3>Cómo se ve en tu liquidación</h3>
+<p>El sistema lo calcula solo y lo muestra aparte en «Resultado del cálculo». Detrae el FAL de las contribuciones a PAMI, Fondo de Empleo, SIPA y Asignaciones en la misma proporción (Decreto 408, art. 24; RG 5907, art. 9). Si tu sueldo no lleva los conceptos correctos, lo vas a ver en la diferencia con el total de la declaración.</p>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Creer que como «no aumenta el costo» no hay nada que hacer.</li>
+<li>Vencer el certificado MiPyME en medio del año y pasar al 1 % sin notarlo.</li>
+<li>Dejar la elección de la entidad para enero.</li>
+<li>Sumar el FAL a las contribuciones en el presupuesto de un empleado común: es parte del 18 %, no se agrega.</li>
+</ul>
+<blockquote>
+<p><strong>Para tu contador.</strong> Listá la cartera por condición (MiPyME con certificado, sin certificado, excluidos), fecha de vencimiento del certificado y estado del ID FAL. Avisá a los clientes en noviembre, no en enero. Las referencias operativas del <a href="https://www.arca.gob.ar/fal/">micrositio de ARCA</a> y las de la CNV se actualizan: volvé a mirarlas antes de cerrar diciembre.</p>
+</blockquote><p class="fin"><button class="leido" data-c="c11">Marcar como leído</button></p></section><section class="cap" id="c12" data-t="Capítulo 10. Cuánto junta y cuánto cubre"><h2>Capítulo 10. Cuánto junta y cuánto cubre</h2><p><strong>En una línea:</strong> al 2,5 %, el fondo junta un tercio de sueldo por año. La antigüedad genera un sueldo entero por año. Hacé la cuenta y vas a ver que la previsión sigue siendo tuya.</p>
+<h3>La proporción que nadie dice</h3>
+<p>Por cada trabajador, en un año:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>MiPyME (2,5 %)</th>
+<th>Grande (1 %)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lo que junta el FAL (13 sueldos)</td>
+<td>0,325 sueldos</td>
+<td>0,13 sueldos</td>
+</tr>
+<tr>
+<td>Lo que genera la antigüedad</td>
+<td>1 sueldo</td>
+<td>1 sueldo</td>
+</tr>
+<tr>
+<td>Años de FAL para cubrir un año de antigüedad</td>
+<td><strong>3,08</strong></td>
+<td><strong>7,69</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Antes de rendimientos y de comisión. Como la cuenta es común, en una empresa con baja rotación el fondo de todos ayuda a pagar la salida de uno.</p>
+<h3>La Meseta</h3>
+<p>Con Bruno, Carla y Diego regularizados y Facundo adentro, la nómina de La Meseta suma $ 6.189.156 por mes:</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Importe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FAL por mes (2,5 %)</td>
+<td>154.729</td>
+</tr>
+<tr>
+<td>FAL en 12 períodos, con 13 sueldos</td>
+<td><strong>2.011.476</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abril de 2028:</strong> La Meseta despide sin causa a Diego, con 5 años de antigüedad real y un sueldo de $ 1.000.000. Cumplió la carencia y tiene más de 12 meses registrado.</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Importe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Indemnización por antigüedad (5 sueldos)</td>
+<td>5.000.000</td>
+</tr>
+<tr>
+<td>Preaviso (2 meses)</td>
+<td>2.000.000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>7.000.000</strong></td>
+</tr>
+<tr>
+<td>Lo que hay en el FAL, primeros 12 períodos</td>
+<td>2.011.476</td>
+</tr>
+<tr>
+<td><strong>Lo que pone de su bolsillo</strong></td>
+<td><strong>4.988.524</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Dejamos afuera los meses posteriores, los rendimientos y la comisión, para no inflar el fondo. También dejamos afuera la integración del mes, el aguinaldo y las vacaciones proporcionales. Y fijate qué pasa si en abril de 2028 hay un segundo despido: el fondo ya está vacío.</p>
+<h3>Cuándo se puede usar</h3>
+<p>Con el primer pago en enero de 2027, los 12 períodos completos y consecutivos llevan a que el fondo no responda por ninguna extinción <strong>antes de 2028</strong>. El reloj corre por empleador, desde que ARCA registra su primera contribución: quien empieza a pagar tarde o de forma interrumpida, empieza a contar después.</p>
+<p>Durante 2027 toda indemnización sale completa de tu caja, aunque ya estés depositando.</p>
+<h3>La base de la indemnización también cambió</h3>
+<p>Para calcular lo que vas a pagar, usá el <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">artículo 245 vigente</a>: un mes de sueldo por año o fracción mayor a tres meses, sobre la mejor remuneración mensual, normal y habitual del último año. Quedan afuera los conceptos no mensuales, como aguinaldo, vacaciones y premios no mensuales. Sigue el tope de tres veces el promedio del convenio, con piso del 67 %.</p>
+<h3>Si tu fondo está de sobra</h3>
+<p>Si el saldo cubre los porcentajes de contingencia que fije la reglamentación, podés pedir suspender las contribuciones (art. 66; Decreto 408, art. 16). Mientras tanto no se aplica la reducción: vuelve el 18 % completo a la seguridad social (art. 167). No es un ahorro, es otra manera de pagar lo mismo.</p>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Presupuestar una baja contando con el fondo antes de 2028.</li>
+<li>Creer que el FAL de Carla es para la salida de Carla. La cuenta es una sola.</li>
+<li>Calcular lo disponible sin descontar la comisión.</li>
+</ul><p class="fin"><button class="leido" data-c="c12">Marcar como leído</button></p></section><section class="cap" id="c13" data-t="Capítulo 11. Cómo se usa, impuestos y contabilidad"><h2>Capítulo 11. Cómo se usa, impuestos y contabilidad</h2><p><strong>En una línea:</strong> lo decidís vos en cada caso, se pide con una declaración jurada y el pago va directo a la cuenta del trabajador en cinco días hábiles.</p>
+<h3>Paso a paso</h3>
+<ol>
+<li><strong>Se determina la obligación:</strong> despido, acuerdo del art. 241, sentencia.</li>
+<li><strong>Elegís si usar el fondo.</strong> Podés usarlo total o parcialmente, o no usarlo (art. 64).</li>
+<li><strong>Presentás la declaración jurada</strong> en la entidad, en forma electrónica (art. 69; Decreto 408, art. 17), con CUIT y domicilio, nombre y CUIL del trabajador, su cuenta bancaria, fecha y causa de extinción con copia del acto, detalle de la liquidación y monto.</li>
+<li><strong>La entidad valida</strong> la cuenta del trabajador, que esté registrado y que la declaración esté completa.</li>
+<li><strong>Transfiere en 5 días hábiles,</strong> a la cuenta del trabajador, y notifica a la Secretaría de Trabajo.</li>
+</ol>
+<p>La exactitud del cálculo es <strong>responsabilidad exclusiva del empleador</strong>. La entidad no revisa tu liquidación.</p>
+<h3>Multas por mal uso</h3>
+<p>Quien usa los fondos para otra cosa, elige una entidad vinculada o contraviene el régimen tiene una multa de <strong>hasta el doble de lo ingresado al FAL, más el rendimiento</strong> (art. 75). La aplica la Secretaría de Trabajo (Decreto 408, art. 23).</p>
+<h3>Impuestos</h3>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Tratamiento</th>
+<th>Norma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rendimientos del fondo</td>
+<td>Exentos de Ganancias para el empleador</td>
+<td>Ley, art. 67</td>
+</tr>
+<tr>
+<td>Contribuciones al FAL</td>
+<td><strong>Deducibles</strong> en Ganancias</td>
+<td>Decreto 408, art. 19</td>
+</tr>
+<tr>
+<td>Pago de indemnización <strong>con</strong> fondos del FAL</td>
+<td><strong>No deducible</strong>, porque ya dedujiste la contribución</td>
+<td>Decreto 408, art. 19</td>
+</tr>
+<tr>
+<td>Pago de indemnización <strong>directo</strong></td>
+<td>Deducible, según las normas generales</td>
+<td>Ley, art. 67</td>
+</tr>
+<tr>
+<td>Remanente que vuelve al empleador</td>
+<td><strong>Gravado</strong> en Ganancias</td>
+<td>Decreto 408, art. 19</td>
+</tr>
+<tr>
+<td>Lo que cobra el trabajador</td>
+<td>El mismo trato que la indemnización que sustituye</td>
+<td>Ley, art. 67</td>
+</tr>
+<tr>
+<td>Conceptos del régimen, salvo la comisión</td>
+<td>No gravados en IVA</td>
+<td>Ley, art. 67</td>
+</tr>
+<tr>
+<td>Débitos y créditos</td>
+<td>Hay exención reglamentaria</td>
+<td>Decreto 408, art. 25</td>
+</tr>
+</tbody>
+</table>
+<h3>En el balance</h3>
+<p>Fijate lo que implica: la contribución se deduce en Ganancias, pero la plata sigue siendo tuya, en un patrimonio de afectación. Contablemente no es lo mismo un gasto que un activo restringido.</p>
+<blockquote>
+<p><strong>Para tu contador.</strong> Definí el tratamiento contable con tu auditor: reconocimiento del saldo de la cuenta como activo de disponibilidad restringida, el pasivo por indemnizaciones que corresponda y la diferencia temporaria en Ganancias. La norma no lo resuelve; hasta que haya pronunciamiento profesional, dejá el criterio escrito en una nota y aplicalo igual todos los años.</p>
+</blockquote><p class="fin"><button class="leido" data-c="c13">Marcar como leído</button></p></section><section class="parte" id="p5"><h1>Parte V. Sociedades, profesionales y casos especiales</h1><div class=recs><div class="rec"><b>🎧 Podcast de esta parte</b><span class="prox">Disponible en el área de miembros</span></div><div class="rec"><b>🎬 Video de esta parte</b><span class="prox">Disponible en el área de miembros</span></div></div></section><section class="cap" id="c14" data-t="Capítulo 12. Si sos sociedad"><h2>Capítulo 12. Si sos sociedad</h2><p><strong>En una línea:</strong> la sociedad es la empleadora, pero el trabajo mal registrado puede subir hasta los socios y administradores. Y armar una sociedad nueva no reinicia nada.</p>
+<h3>Quién responde</h3>
+<p>La <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25553/texact.htm">Ley 19.550</a> trae tres vías que los abogados de trabajadores usan cuando hay relación mal registrada: la inoponibilidad de la personalidad (art. 54, tercer párrafo) y la responsabilidad de los administradores (arts. 59, 157 y 274). No es automático y los tribunales discuten el alcance, pero es un riesgo personal: no te lo tomes como un tema «de la sociedad».</p>
+<p>Esto lo tiene que mirar tu abogado. Lo que el contador sí puede mostrar, con las actas y los balances, es desde cuándo se decidió regularizar.</p>
+<h3>Socios que trabajan</h3>
+<p>No todo socio que trabaja es empleado, y tampoco es que nunca lo sea. El <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">artículo 27 de la LCT</a> considera dependiente al socio que presta a la sociedad toda su actividad en forma personal y habitual, sujeto a instrucciones concretas, y exceptúa a las sociedades de familia entre integrantes del grupo familiar primario. El gerente de una SRL y el socio minoritario que atiende el mostrador son situaciones distintas.</p>
+<h3>El grupo de empresas</h3>
+<p>El <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">artículo 31 de la LCT</a> ahora dice que las empresas de un conjunto económico responden solidariamente <strong>únicamente cuando hayan mediado maniobras fraudulentas</strong>. Es una regla más estrecha, pero no protege a quien mueve empleados entre sociedades para evitar cargas.</p>
+<p>Para el RIFL y el FAL, ojo con tres movimientos:</p>
+<table>
+<thead>
+<tr>
+<th>Movimiento</th>
+<th>Qué pasa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pasar empleados a una sociedad nueva</td>
+<td>No son altas nuevas de verdad. Riesgo de uso abusivo (art. 160) y de perder el beneficio con intereses</td>
+</tr>
+<tr>
+<td>Cerrar una y abrir otra con la misma gente</td>
+<td>Es exactamente el ejemplo de uso abusivo de la ley</td>
+</tr>
+<tr>
+<td>Reorganización real o venta del negocio</td>
+<td>La cuenta FAL se transfiere con el establecimiento (art. 73; Decreto 408, art. 22)</td>
+</tr>
+</tbody>
+</table>
+<h3>Tercerizar</h3>
+<p>El <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">artículo 30 de la LCT</a> te exime de responsabilidad si, al contratar servicios de tu actividad normal y específica, controlás lo que enumera: CUIL de cada trabajador, constancia de pago a la seguridad social, de remuneraciones, cuenta a nombre del trabajador y ART con endoso a tu favor. Si no lo pedís, respondés solidariamente. Es una lista corta que vale la pena llevar todos los meses.</p>
+<h3>Lista para el directorio o la gerencia</h3>
+<ul>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Mapa de la nómina actualizado y aprobado</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Regularización decidida por persona, con los números</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Certificado MiPyME vigente</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Control mensual de 710</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Entidad FAL elegida y ID validado</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Previsión por indemnizaciones revisada</span></label></li>
+</ul><p class="fin"><button class="leido" data-c="c14">Marcar como leído</button></p></section><section class="cap" id="c15" data-t="Capítulo 13. Si sos profesional o monotributista"><h2>Capítulo 13. Si sos profesional o monotributista</h2><p><strong>En una línea:</strong> las reglas son las mismas para un estudio con una secretaria que para una fábrica, y las trampas son otras.</p>
+<ul>
+<li><strong>Tu primer empleado.</strong> Si te inscribís como empleador desde el 10/12/2025, tenés el tope del 80 %. Con un solo empleado, ARCA no aclaró si hay cupo: antes de contratar al primero, hacé la cuenta sin RIFL.</li>
+<li><strong>Monotributista empleador.</strong> Podés tener empleados según tu categoría. El FAL también te alcanza. Si querés el 2,5 %, necesitás certificado MiPyME; sin él, 1 %.</li>
+<li><strong>El colaborador que factura.</strong> El artículo 23 te ayuda si es un colaborador real, con recibos o facturas y pago bancario. No si trabaja todo el mes, en tu lugar, con tus horarios y sin otros clientes.</li>
+<li><strong>Si sos el contador o el abogado de la empresa.</strong> Tu mejor trabajo es el mapa de la nómina de tus clientes, antes de cada alta nueva. Es un trabajo fuera de abono y se justifica con el número del Anexo J.3.</li>
+</ul><p class="fin"><button class="leido" data-c="c15">Marcar como leído</button></p></section><section class="cap" id="c16" data-t="Capítulo 14. Tabla de regímenes especiales"><h2>Capítulo 14. Tabla de regímenes especiales</h2><p><strong>En una línea:</strong> el alcance cambia según el régimen. Esta tabla evita el error más caro: dar por hecho que algo aplica.</p>
+<table>
+<thead>
+<tr>
+<th>Régimen</th>
+<th>PER (cerró el 28/11/2026)</th>
+<th>RIFL</th>
+<th>FAL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LCT general</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Trabajo agrario, Ley 26.727</td>
+<td>Sí, sector privado</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Construcción, Ley 22.250</td>
+<td>Sí, sector privado</td>
+<td>Sí, sin contribución adicional</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/210000-214999/210489/norma.htm">Casas particulares, Ley 26.844</a></td>
+<td><strong>No confirmado</strong></td>
+<td><strong>No</strong></td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>Enseñanza privada</td>
+<td>Según forma y régimen</td>
+<td><strong>No</strong> (ABC de ARCA)</td>
+<td>Verificar</td>
+</tr>
+<tr>
+<td>Entidades sin fines de lucro</td>
+<td>Sí, 90 %</td>
+<td>Sí, si es empleador privado</td>
+<td>Sí, 2,5 % si cumple</td>
+</tr>
+<tr>
+<td>Sector público</td>
+<td><strong>No</strong></td>
+<td><strong>No</strong></td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>Pasantías</td>
+<td>No es relación laboral</td>
+<td>No es relación laboral</td>
+<td>No aplica</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Vigente a 11/2026.</strong> Lo marcado como «no confirmado» o «verificar» es exactamente eso. Antes de decidir, mirá el micrositio de <a href="https://www.afip.gob.ar/modernizacionlaboral/">Modernización Laboral de ARCA</a>.</p>
+</blockquote><p class="fin"><button class="leido" data-c="c16">Marcar como leído</button></p></section><section class="parte" id="p6"><h1>Parte VI. Casos</h1><p>Estos casos salen de consultas reales del estudio. Están anonimizados: sin nombres, CUIT ni datos que permitan identificar a nadie, y con detalles cambiados cuando hizo falta. El ejemplo de La Meseta es otra cosa: es ficticio y está armado para que los números cierren.</p><div class=recs><div class="rec"><b>🎧 Podcast de esta parte</b><span class="prox">Disponible en el área de miembros</span></div><div class="rec"><b>🎬 Video de esta parte</b><span class="prox">Disponible en el área de miembros</span></div></div></section><section class="cap" id="c17" data-t="Caso 1. El recupero que no existía"><h2>Caso 1. El recupero que no existía</h2><p><strong>La situación.</strong> Un distribuidor de la región pasó en 2026 a responsable inscripto y tuvo varios empleados durante el año. Le hicimos un control de sueldos y F.931 y, con el material de ese momento, le informamos un recupero del RIFL por los meses presentados sin el beneficio.</p>
+<p><strong>Qué pasó.</strong> Al revisar con las preguntas frecuentes de ARCA, aparecieron dos problemas:</p>
+<ol>
+<li>La modalidad 710 no entra en una rectificativa. El recupero no existía.</li>
+<li>Era empleador desde después del 10/12/2025, con tope del 80 %. Con una nómina de uno en el momento analizado, el cupo no estaba claro, y la cuenta se hizo sin RIFL.</li>
+</ol>
+<p><strong>Cómo se resolvió.</strong> Se rehízo el informe, sin recupero, y se agregó el FAL.</p>
+<p><strong>Qué aprendimos.</strong></p>
+<ul>
+<li>El primer control de un beneficio nuevo es la fecha <strong>como empleador</strong>, no como contribuyente.</li>
+<li>Un número lindo en un informe es la promesa más cara que puede hacer un contador. Antes de decir «recuperás», hay que comprobar que el sistema te deja.</li>
+<li>Si te equivocaste, se corrige y se dice.</li>
+</ul><p class="fin"><button class="leido" data-c="c17">Marcar como leído</button></p></section><section class="cap" id="c18" data-t="Caso 2. «Le pago los aportes y listo»"><h2>Caso 2. «Le pago los aportes y listo»</h2><p><strong>La situación.</strong> Una colega abogada consultó por un acuerdo con una trabajadora de casas particulares, con 12 horas semanales desde marzo de 2022 y alta recién en septiembre de 2026. Se proponía que el empleador le pagara a ella «el monto aproximado de los aportes».</p>
+<p><strong>Por qué no sirve.</strong></p>
+<ul>
+<li>A la jubilación solo cuentan los aportes depositados en el CUIL. La plata en mano no le suma un mes.</li>
+<li>La deuda con la seguridad social no se cancela pagándole al trabajador.</li>
+<li>Un acuerdo que reconoce la relación y no la regulariza deja al empleador expuesto: si el asunto llega a sentencia, el juez remite a ARCA (art. 278 LCT).</li>
+</ul>
+<p><strong>Qué se propuso.</strong> Separar dos cosas en el acuerdo:</p>
+<ol>
+<li><strong>La regularización:</strong> rectificar la fecha real en el Registro de Casas Particulares y pagar las cuotas fijas de cada mes según horas.</li>
+<li><strong>La suma conciliatoria</strong> por los demás rubros.</li>
+</ol>
+<p><strong>El punto abierto.</strong> El personal de casas particulares no declara por F.931, y la guía del PER hablaba solo de F.931 y códigos 704 a 706. Por eso se trabajó por la vía común, sin contar con el régimen.</p>
+<p><strong>Qué aprendimos.</strong> «Compra de aportes» quiere decir tres cosas distintas: un empleador que regulariza, una persona que busca moratoria previsional, y un autónomo que debe sus cuotas. Antes de contestar, hay que saber cuál de los tres tenés enfrente.</p><p class="fin"><button class="leido" data-c="c18">Marcar como leído</button></p></section><section class="parte" id="p7"><h1>Parte VII. El plan</h1><div class=recs><div class="rec"><b>🎧 Podcast de esta parte</b><span class="prox">Disponible en el área de miembros</span></div><div class="rec"><b>🎬 Video de esta parte</b><span class="prox">Disponible en el área de miembros</span></div></div></section><section class="cap" id="c19" data-t="Capítulo 15. El plan por fechas"><h2>Capítulo 15. El plan por fechas</h2><p><strong>En una línea:</strong> dos relojes, un solo calendario. Primero se ordena lo que hay, después se suma gente.</p>
+<table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Qué hacer</th>
+<th>Capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Esta semana</strong></td>
+<td>Mapa de la nómina. Certificado MiPyME</td>
+<td>2 y 9</td>
+</tr>
+<tr>
+<td><strong>Antes de la próxima alta</strong></td>
+<td>Costo real del puesto, con y sin RIFL</td>
+<td>1 y 5</td>
+</tr>
+<tr>
+<td><strong>Antes de la próxima alta</strong></td>
+<td>Regularizar a quien esté mal registrado: número por persona y vía común (o PER, si hubo prórroga)</td>
+<td>4 y Anexo J</td>
+</tr>
+<tr>
+<td>Noviembre y diciembre</td>
+<td>Elegir entidad, abrir cuenta FAL, ID validado</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>01/12</strong></td>
+<td>Rige el FAL. Versión 48 de Declaración en línea</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Diciembre</td>
+<td>F.931 de noviembre, con versión 48 y sin FAL. Declarar sector privado</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>Enero de 2027</strong></td>
+<td>F.931 de diciembre, con primer FAL</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>Cada alta</strong> hasta el 30/04/2027</td>
+<td>Control previo y 710 en el alta</td>
+<td>5 y 7</td>
+</tr>
+<tr>
+<td><strong>Cada mes</strong></td>
+<td>710 en el F.931 original</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>30/04/2027</strong></td>
+<td>Última alta con RIFL</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Desde 2028</strong></td>
+<td>El FAL puede empezar a responder</td>
+<td>10</td>
+</tr>
+</tbody>
+</table><p class="fin"><button class="leido" data-c="c19">Marcar como leído</button></p></section><section class="cap" id="c20" data-t="Capítulo 16. Tres decisiones, no tres siglas"><h2>Capítulo 16. Tres decisiones, no tres siglas</h2><p>Si te quedás con una sola idea, que sea esta: <strong>nadie te va a preguntar si entendiste la ley. Te van a preguntar qué hiciste con cada persona.</strong></p>
+<ul>
+<li><strong>Lo que debés</strong> se resuelve una vez y se terminó. Este noviembre, más barato que nunca.</li>
+<li><strong>Lo que pagás</strong> se decide en cada contratación, y un código olvidado cuesta 13 puntos.</li>
+<li><strong>Lo que te espera en la salida</strong> se prepara de a poco. El FAL te ayuda, y la previsión sigue siendo tuya.</li>
+</ul>
+<p>Hacé el mapa. Es la hora mejor pagada del año.</p><p class="fin"><button class="leido" data-c="c20">Marcar como leído</button></p></section><section class="parte" id="p8"><h1>Anexos</h1></section><section class="cap" id="c21" data-t="Anexo A. Las tres siglas, lado a lado"><h2>Anexo A. Las tres siglas, lado a lado</h2><p>El PER queda en el cuadro como referencia: cerró el 28/11/2026, salvo prórroga.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>PER</th>
+<th>RIFL</th>
+<th>FAL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué toca</td>
+<td>La deuda</td>
+<td>La entrada</td>
+<td>La salida</td>
+</tr>
+<tr>
+<td>Es</td>
+<td>Optativo</td>
+<td>Optativo</td>
+<td><strong>Obligatorio</strong></td>
+</tr>
+<tr>
+<td>Fecha</td>
+<td>Hasta 28/11/2026</td>
+<td>Altas 01/05/2026 a 30/04/2027</td>
+<td>Desde 01/12/2026</td>
+</tr>
+<tr>
+<td>A quién</td>
+<td>Relaciones hasta 05/03/2026, vigentes</td>
+<td>Altas nuevas que califican</td>
+<td>Todas las privadas, salvo exclusiones</td>
+</tr>
+<tr>
+<td>Beneficio</td>
+<td>Quita de 70 % a 90 %, 50 % más al contado</td>
+<td>5 % por 48 meses</td>
+<td>Fondo propio</td>
+</tr>
+<tr>
+<td>Código</td>
+<td>704, 705, 706, 181000</td>
+<td>710</td>
+<td>266-019-019</td>
+</tr>
+<tr>
+<td>Trámite</td>
+<td>Simplificación Registral, F.931, Mis Facilidades</td>
+<td>Simplificación Registral, F.931 original</td>
+<td>Entidad, ID FAL, Simplificación Registral</td>
+</tr>
+<tr>
+<td>Cambia el neto</td>
+<td>No necesariamente</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table><p class="fin"><button class="leido" data-c="c21">Marcar como leído</button></p></section><section class="cap" id="c22" data-t="Anexo B. El mapa de tu nómina"><h2>Anexo B. El mapa de tu nómina</h2><p>Copiá este cuadro, una fila por persona. Las columnas son las cinco preguntas del capítulo 2.</p>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Fecha real</th>
+<th>Bolsillo real</th>
+<th>En ARCA</th>
+<th>¿Vigente?</th>
+<th>¿De dónde venía?</th>
+<th>Casillero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table><p class="fin"><button class="leido" data-c="c22">Marcar como leído</button></p></section><section class="cap" id="c23" data-t="Anexo C. Listas de control"><h2>Anexo C. Listas de control</h2><h3>Antes de regularizar a alguien</h3>
+<ul>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Verifiqué si el PER tuvo prórroga y si la relación entra (empezó hasta el 05/03/2026, sigue vigente, no se regularizó por la Ley 27.742)</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Certificado MiPyME vigente</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Caracterización correcta en Sistema Registral</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Sé la fecha y el sueldo reales de cada mes</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Hablé con el trabajador</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Calculé la deuda y el costo mensual nuevo</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Mi abogado revisó los riesgos</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Tengo fondos para el contado o para el plan de pagos</span></label></li>
+</ul>
+<h3>Antes de cada alta</h3>
+<ul>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Consulté Aportes en línea y archivé la constancia</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Califica por a, b, c o d</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>No fue empleado mío en los últimos 12 meses</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>No reemplaza a otro empleado</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Si soy empleador desde el 10/12/2025, entra en el 80 %</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Código 710 en el alta</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>710 en el F.931 original</span></label></li>
+</ul>
+<h3>Antes del primer FAL</h3>
+<ul>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Certificado MiPyME vigente en diciembre</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Declaré sector privado</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Elegí entidad y vehículo</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Tengo el ID FAL</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Lo validé en Simplificación Registral</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Sistema de sueldos actualizado a versión 48</span></label></li>
+<li><label class="chk"><input type="checkbox" data-chk> <span>Presupuesto con FAL sumado en los RIFL</span></label></li>
+</ul><p class="fin"><button class="leido" data-c="c23">Marcar como leído</button></p></section><section class="cap" id="c24" data-t="Anexo D. Qué pedirle a tu contador"><h2>Anexo D. Qué pedirle a tu contador</h2><ol>
+<li>El mapa de la nómina, con el F.931 nominativo al lado.</li>
+<li>Tu condición: alícuota, certificado, fecha como empleador.</li>
+<li>El cuadro de deuda por persona, por la vía común (y con PER, si hubo prórroga).</li>
+<li>Control de 710 mes a mes.</li>
+<li>El estado de tu ID FAL.</li>
+<li>La previsión por indemnizaciones de tu nómina.</li>
+</ol><p class="fin"><button class="leido" data-c="c24">Marcar como leído</button></p></section><section class="cap" id="c25" data-t="Anexo E. Preguntas frecuentes"><h2>Anexo E. Preguntas frecuentes</h2><p><strong>¿El empleado cobra menos con el RIFL o el FAL?</strong> No. Tocan solo contribuciones.</p>
+<p><strong>¿Puedo pasar al RIFL a un empleado que ya tenía?</strong> No. Solo altas nuevas desde el 01/05/2026.</p>
+<p><strong>Contraté en julio y no lo apliqué.</strong> Perdiste los meses presentados. Para adelante, se evalúa.</p>
+<p><strong>Soy empleador desde 2026, ¿tengo RIFL?</strong> Sí, hasta el 80 % de la nómina.</p>
+<p><strong>¿Puedo blanquear a alguien que entró en abril de 2026?</strong> No por PER, que cubría relaciones iniciadas hasta el 05/03/2026 y cerró el 28/11/2026. Regularización común. Si además cumple requisitos, mirá el RIFL solo para altas desde mayo.</p>
+<p><strong>¿Blanquear me expone a un juicio?</strong> Reconocés fecha y sueldo reales. Pero no blanquear no te protege: la presunción del art. 55 corre igual.</p>
+<p><strong>¿Puedo blanquear solo a algunos?</strong> La norma habla de relaciones, una por una, pero no lo dice expresamente. Para salir del REPSAL hay que regularizar a todos los publicados. Consultalo antes de dejar a alguien afuera.</p>
+<p><strong>¿El FAL es plata del empleado?</strong> No, es una cuenta tuya.</p>
+<p><strong>¿Si tengo el FAL no pago indemnización?</strong> La pagás igual. El fondo aporta lo que tiene.</p>
+<p><strong>¿Puedo retirar la plata del FAL?</strong> Solo para sus fines. Vuelve a vos al cesar, disolverte, quebrar, quedarte seis meses sin empleados o con autorización, y entonces está gravada.</p>
+<p><strong>¿Qué pasa si no abro la cuenta?</strong> Pagás igual, ARCA retiene y la CNV te asigna un vehículo de oficio, sin perjuicio de sanciones.</p>
+<p><strong>¿La reforma puede caerse?</strong> Hay causas judiciales. La suspensión cautelar que afectó a parte de la ley en marzo de 2026 quedó sin efecto, y en mayo de 2026 la Corte rechazó el per saltum del Gobierno sin entrar al fondo. En noviembre de 2026 aplicó el artículo 55 de la ley para actualizar juicios sin sentencia firme, sin pronunciarse sobre su constitucionalidad. Al cerrar esta edición, la constitucionalidad de fondo de la reforma seguía sin resolverse.</p><p class="fin"><button class="leido" data-c="c25">Marcar como leído</button></p></section><section class="cap" id="c26" data-t="Anexo F. Glosario"><h2>Anexo F. Glosario</h2><ul>
+<li><strong>Aporte:</strong> lo que sale del sueldo del trabajador.</li>
+<li><strong>Carencia:</strong> los períodos en que el FAL no responde.</li>
+<li><strong>Condonación:</strong> lo que el Estado te perdona de la deuda.</li>
+<li><strong>Contribución:</strong> lo que paga el empleador sobre el sueldo.</li>
+<li><strong>Deficientemente registrada:</strong> con fecha posterior a la real o sueldo menor.</li>
+<li><strong>Decaimiento:</strong> pérdida del beneficio, con pago de lo no ingresado.</li>
+<li><strong>Entidad Habilitada:</strong> quien administra el fondo, autorizada por la CNV.</li>
+<li><strong>F.931:</strong> la declaración jurada mensual de seguridad social.</li>
+<li><strong>ID FAL:</strong> el identificador de tu cuenta del fondo.</li>
+<li><strong>MiPyME:</strong> empresa con certificado vigente de la Secretaría competente.</li>
+<li><strong>REPSAL:</strong> Registro Público de Empleadores con Sanciones Laborales.</li>
+<li><strong>Simplificación Registral:</strong> servicio de ARCA para altas y bajas.</li>
+<li><strong>SMVM:</strong> Salario Mínimo Vital y Móvil.</li>
+<li><strong>VEP:</strong> Volante Electrónico de Pago.</li>
+</ul><p class="fin"><button class="leido" data-c="c26">Marcar como leído</button></p></section><section class="cap" id="c27" data-t="Anexo G. El libro en una página"><h2>Anexo G. El libro en una página</h2><p>Un mapa para volver rápido a cada tema. Leelo de arriba hacia abajo: es el orden en que conviene decidir.</p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Respuesta corta</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>¿Cuánto me sale una persona?</strong></td>
+<td>Tres números: bolsillo, bruto y lo que sale de tu cuenta. Con un bruto de $ 1.000.000 salen de tu cuenta $ 1.240.000 por mes, más ART y seguro: $ 1,49 por cada $ 1 de bolsillo</td>
+<td>Cap. 1</td>
+</tr>
+<tr>
+<td><strong>¿Cómo está mi nómina hoy?</strong></td>
+<td>Una fila por persona y cinco preguntas. Te lleva una hora</td>
+<td>Cap. 2, Anexo B</td>
+</tr>
+<tr>
+<td><strong>¿Qué arriesgo si alguien está mal registrado?</strong></td>
+<td>Ya no hay multas de la Ley 24.013, pero la deuda sigue y un juicio le avisa a ARCA</td>
+<td>Cap. 3</td>
+</tr>
+<tr>
+<td><strong>¿Cómo lo regularizo?</strong></td>
+<td>Por la vía común, con el número de cada persona al lado. El PER cerró el 28/11/2026</td>
+<td>Cap. 4 y Anexo J</td>
+</tr>
+<tr>
+<td><strong>¿Me conviene contratar con el RIFL?</strong></td>
+<td>5 % de contribuciones en lugar de 18 % o 20,4 %, por 48 meses, para altas del 01/05/2026 al 30/04/2027 que califiquen</td>
+<td>Caps. 5 y 6</td>
+</tr>
+<tr>
+<td><strong>¿Cómo no perderlo?</strong></td>
+<td>Código 710 en el alta y en cada F.931 original</td>
+<td>Cap. 7</td>
+</tr>
+<tr>
+<td><strong>¿Qué es el FAL?</strong></td>
+<td>Una cuenta tuya, obligatoria desde el 01/12/2026, que ayuda a pagar indemnizaciones pero no las reemplaza</td>
+<td>Caps. 8 a 11</td>
+</tr>
+<tr>
+<td><strong>¿Cuánto cubre?</strong></td>
+<td>Al 2,5 %, un tercio de sueldo por año contra un sueldo entero de antigüedad. La previsión sigue siendo tuya</td>
+<td>Cap. 10</td>
+</tr>
+<tr>
+<td><strong>¿Y si soy sociedad o profesional?</strong></td>
+<td>Mismas reglas, otras trampas: responsabilidad de socios, socio que trabaja, primer empleado</td>
+<td>Caps. 12 y 13</td>
+</tr>
+<tr>
+<td><strong>¿Aplica a mi régimen?</strong></td>
+<td>Mirá la tabla antes de dar nada por hecho</td>
+<td>Cap. 14</td>
+</tr>
+<tr>
+<td><strong>¿En qué orden hago todo?</strong></td>
+<td>Primero ordenás lo que hay, después sumás gente</td>
+<td>Caps. 15 y 16</td>
+</tr>
+</tbody>
+</table><p class="fin"><button class="leido" data-c="c27">Marcar como leído</button></p></section><section class="cap" id="c28" data-t="Anexo H. Fichas de repaso"><h2>Anexo H. Fichas de repaso</h2><p>Tapá la columna de la derecha y contestá. Si fallás una, volvé al capítulo.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pregunta</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>¿Cuáles son los tres números de un sueldo?</td>
+<td>El bolsillo, el bruto del recibo y lo que sale de tu cuenta <em>(cap. 1)</em></td>
+</tr>
+<tr>
+<td>2</td>
+<td>¿Sobre cuál de los tres se mueve la reforma?</td>
+<td>Sobre lo que sale de tu cuenta: las contribuciones <em>(cap. 1)</em></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Con un bruto de $ 1.000.000, ¿cuánto sale de tu cuenta por mes, sin ART?</td>
+<td>$ 1.240.000: bruto, 18 % de contribuciones y 6 % de obra social <em>(cap. 1)</em></td>
+</tr>
+<tr>
+<td>4</td>
+<td>¿Cuántos sueldos pagás por año?</td>
+<td>13, contando el aguinaldo <em>(cap. 1)</em></td>
+</tr>
+<tr>
+<td>5</td>
+<td>¿Cuánto tarda el mapa de la nómina?</td>
+<td>Una hora: una fila por persona y cinco preguntas <em>(cap. 2)</em></td>
+</tr>
+<tr>
+<td>6</td>
+<td>¿Siguen las multas de la Ley 24.013?</td>
+<td>No, las derogó la Ley 27.742. La deuda con la seguridad social sigue <em>(cap. 3)</em></td>
+</tr>
+<tr>
+<td>7</td>
+<td>¿Qué cambió con los juicios laborales?</td>
+<td>El juicio ahora le llega solo a ARCA <em>(cap. 3)</em></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Si se te pasó el PER, ¿qué queda?</td>
+<td>La regularización común, que sigue abierta siempre <em>(cap. 4)</em></td>
+</tr>
+<tr>
+<td>9</td>
+<td>¿Qué se paga de contribuciones con el RIFL?</td>
+<td>5 %, en lugar de 18 % o 20,4 %, durante 48 meses <em>(cap. 5)</em></td>
+</tr>
+<tr>
+<td>10</td>
+<td>¿Qué altas entran en el RIFL?</td>
+<td>Las nuevas del 01/05/2026 al 30/04/2027 cuyo trabajador califique <em>(cap. 5)</em></td>
+</tr>
+<tr>
+<td>11</td>
+<td>¿Puedo pasar al RIFL a alguien que ya tenía?</td>
+<td>No. Ni a quien fue tu empleado en los últimos 12 meses <em>(cap. 5)</em></td>
+</tr>
+<tr>
+<td>12</td>
+<td>¿Cuántos puntos ahorrás desde diciembre de 2026?</td>
+<td>10,5, porque al 5 % del RIFL se suma el FAL <em>(cap. 6)</em></td>
+</tr>
+<tr>
+<td>13</td>
+<td>¿Cuánto es el ahorro en 48 meses?</td>
+<td>5,46 sueldos por persona, no 6,24 <em>(cap. 6)</em></td>
+</tr>
+<tr>
+<td>14</td>
+<td>¿Dónde va el código 710?</td>
+<td>En el alta y en cada F.931 original <em>(cap. 7)</em></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Si me olvido el 710 un mes, ¿lo recupero con una rectificativa?</td>
+<td>No. Ese mes no vuelve <em>(cap. 7)</em></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Si soy empleador desde el 10/12/2025, ¿qué límite tengo?</td>
+<td>El RIFL cubre hasta el 80 % de la nómina <em>(cap. 5)</em></td>
+</tr>
+<tr>
+<td>17</td>
+<td>¿De quién es la plata del FAL?</td>
+<td>Tuya. No es del empleado <em>(cap. 8)</em></td>
+</tr>
+<tr>
+<td>18</td>
+<td>¿Con el FAL dejo de pagar la indemnización?</td>
+<td>No. La pagás igual; el fondo aporta lo que tiene <em>(cap. 8)</em></td>
+</tr>
+<tr>
+<td>19</td>
+<td>¿Cuánto es el FAL?</td>
+<td>2,5 % con certificado MiPyME, 1 % sin él <em>(cap. 8)</em></td>
+</tr>
+<tr>
+<td>20</td>
+<td>¿Qué pasa si no abro la cuenta del FAL?</td>
+<td>Pagás igual, la plata queda sin imputar y la CNV te asigna un vehículo de oficio <em>(cap. 9)</em></td>
+</tr>
+<tr>
+<td>21</td>
+<td>¿Cuánto junta el FAL por año, al 2,5 %?</td>
+<td>Un tercio de sueldo. La antigüedad genera uno entero <em>(cap. 10)</em></td>
+</tr>
+<tr>
+<td>22</td>
+<td>¿En cuánto tiempo llega el pago del FAL al trabajador?</td>
+<td>Cinco días hábiles, directo a su cuenta <em>(cap. 11)</em></td>
+</tr>
+<tr>
+<td>23</td>
+<td>¿Armar una sociedad nueva reinicia el RIFL?</td>
+<td>No. Pasar empleados a otra sociedad es uso abusivo <em>(cap. 12)</em></td>
+</tr>
+<tr>
+<td>24</td>
+<td>¿Casas particulares tiene RIFL o FAL?</td>
+<td>No tiene ninguno de los dos <em>(cap. 14)</em></td>
+</tr>
+<tr>
+<td>25</td>
+<td>¿Cuál es el orden correcto?</td>
+<td>Primero se ordena lo que hay, después se suma gente <em>(cap. 15)</em></td>
+</tr>
+</tbody>
+</table><p class="fin"><button class="leido" data-c="c28">Marcar como leído</button></p></section><section class="cap" id="c29" data-t="Anexo I. Fuentes oficiales"><h2>Anexo I. Fuentes oficiales</h2><p>Verificadas el 01/11/2026. Si alguna cambió, el texto vigente manda sobre este libro.</p>
+<table>
+<thead>
+<tr>
+<th>Norma o servicio</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">Ley 27.802</a></td>
+<td>FAL, RIFL, PER, cambios en la LCT</td>
+</tr>
+<tr>
+<td><a href="https://biblioteca.arca.gob.ar/dcp/DEC_C_000315_2026_04_30">Decreto 315/2026</a></td>
+<td>Reglamenta el RIFL</td>
+</tr>
+<tr>
+<td><a href="https://biblioteca.arca.gob.ar/dcp/DEC_C_000408_2026_05_29">Decreto 408/2026</a></td>
+<td>Reglamenta el FAL</td>
+</tr>
+<tr>
+<td><a href="https://biblioteca.arca.gob.ar/dcp/DEC_C_000409_2026_05_29">Decreto 409/2026</a></td>
+<td>Reglamenta el PER</td>
+</tr>
+<tr>
+<td><a href="https://biblioteca.afip.gob.ar/dcp/DEC_C_001228_2026_10_19">Decreto 1228/2026</a></td>
+<td>Prórroga del FAL y carencia de 12 períodos</td>
+</tr>
+<tr>
+<td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/341630/20260506">RG ARCA 5844/2026</a></td>
+<td>Procedimiento del RIFL</td>
+</tr>
+<tr>
+<td><a href="https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=5757">RG ARCA 5862/2026 (novedad de ARCA)</a></td>
+<td>Procedimiento del PER</td>
+</tr>
+<tr>
+<td><a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/348365/20261001">RG ARCA 5907/2026</a></td>
+<td>Procedimiento del FAL</td>
+</tr>
+<tr>
+<td><a href="https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=5983">RG ARCA 5915/2026 (novedad de ARCA)</a></td>
+<td>Adecúa la RG 5907</td>
+</tr>
+<tr>
+<td><a href="https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=5899">ABC de ARCA sobre RIFL</a></td>
+<td>Preguntas frecuentes, 17/09/2026</td>
+</tr>
+<tr>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm">Ley 20.744, LCT</a></td>
+<td>Contrato de trabajo</td>
+</tr>
+<tr>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/330000-334999/333564/texact.htm">Ley 27.541</a></td>
+<td>Art. 19, alícuotas</td>
+</tr>
+<tr>
+<td><a href="https://biblioteca.arca.gob.ar/dcp/LEY_C_027799_2025_12_26">Ley 27.799</a></td>
+<td>Art. 37, prescripción previsional</td>
+</tr>
+<tr>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/400000-404999/401266/norma.htm">Ley 27.742</a></td>
+<td>Derogación de multas, régimen anterior</td>
+</tr>
+<tr>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/412/texact.htm">Ley 24.013</a></td>
+<td>Empleo</td>
+</tr>
+<tr>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/639/texact.htm">Ley 24.241</a></td>
+<td>Sistema previsional</td>
+</tr>
+<tr>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/305000-309999/305262/texact.htm">Ley 27.430</a></td>
+<td>Régimen Penal Tributario</td>
+</tr>
+<tr>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25553/texact.htm">Ley 19.550</a></td>
+<td>Sociedades</td>
+</tr>
+<tr>
+<td><a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/210000-214999/210489/norma.htm">Ley 26.844</a></td>
+<td>Casas particulares</td>
+</tr>
+<tr>
+<td><a href="https://www.argentina.gob.ar/normativa/nacional/norma-414413/texto">Resolución 823/2025 del Ministerio de Economía</a></td>
+<td>Tasas de interés</td>
+</tr>
+<tr>
+<td><a href="https://www.afip.gob.ar/modernizacionlaboral/">Modernización Laboral, ARCA</a></td>
+<td>Micrositio de RIFL y PER</td>
+</tr>
+<tr>
+<td><a href="https://www.afip.gob.ar/modernizacionlaboral/RIFL/procedimiento.asp">RIFL, procedimiento</a></td>
+<td>Paso a paso oficial</td>
+</tr>
+<tr>
+<td><a href="https://www.afip.gob.ar/declaracionenlinea/ayuda/documentos/Guia-DEL-RIFL.pdf">Guía RIFL en Declaración en línea</a></td>
+<td>Dónde va la 710</td>
+</tr>
+<tr>
+<td><a href="https://www.afip.gob.ar/LibrodeSueldosDigital/documentos/nuevos/Guia-LSD-RIFL.pdf">Guía 56, Libro de Sueldos Digital</a></td>
+<td>RIFL en LSD</td>
+</tr>
+<tr>
+<td><a href="https://www.arca.gob.ar/fal/">FAL, ARCA</a></td>
+<td>Micrositio del fondo</td>
+</tr>
+<tr>
+<td><a href="https://www.afip.gob.ar/misfacilidades/">Mis Facilidades</a></td>
+<td>Planes</td>
+</tr>
+<tr>
+<td><a href="https://www.argentina.gob.ar/servicio/registrar-una-pyme">Registrar una PyME</a></td>
+<td>Certificado MiPyME</td>
+</tr>
+</tbody>
+</table><p class="fin"><button class="leido" data-c="c29">Marcar como leído</button></p></section><section class="cap" id="c30" data-t="Anexo J. El blanqueo (PER), que cerró el 28/11/2026"><h2>Anexo J. El blanqueo (PER), que cerró el 28/11/2026</h2><blockquote>
+<p><strong>Por qué quedó este anexo.</strong> La Promoción del Empleo Registrado cerró el 28/11/2026. A la revisión del 01/12/2026 no encontramos una prórroga publicada: verificalo en ARCA antes de actuar. El texto se conserva como se escribió, con el régimen abierto, por dos razones: muestra con números cuánto cuesta tener a alguien mal registrado (la cuenta de La Meseta, en J.3) y sirve de referencia para quien adhirió a tiempo. Hasta la edición v1.0 eran los capítulos 4 a 7.</p>
+</blockquote>
+<h3>J.1. Quién entra y quién no</h3>
+<p><strong>En una línea:</strong> entran las relaciones del sector privado iniciadas hasta el 05/03/2026 que sigan vigentes el día que adherís. Si la persona ya se fue, no entra.</p>
+<p>Lo que la gente llama «blanqueo laboral» es la <strong>Promoción del Empleo Registrado</strong>: <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">Título XXII de la Ley 27.802</a> (arts. 168 a 176), reglamentado por el <a href="https://biblioteca.arca.gob.ar/dcp/DEC_C_000409_2026_05_29">Decreto 409/2026</a> y la <a href="https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=5757">Resolución General ARCA 5862/2026</a>.</p>
+<p><strong>Los tres problemas que cubre</strong></p>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Ejemplo en La Meseta</th>
+<th>Definición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sin registrar</strong></td>
+<td>Carla</td>
+<td>No está inscripta en los períodos a regularizar</td>
+</tr>
+<tr>
+<td><strong>Fecha de inicio posterior a la real</strong></td>
+<td>Diego</td>
+<td>Alta en 03/2025, empezó en 03/2023</td>
+</tr>
+<tr>
+<td><strong>Sueldo menor al real</strong></td>
+<td>Bruno</td>
+<td>Recibo por menos de lo que cobra</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Las cuatro condiciones</strong></p>
+<ol>
+<li><strong>Empleador del sector privado.</strong> El sector público está excluido.</li>
+<li><strong>Relación iniciada hasta el 05/03/2026, inclusive.</strong></li>
+<li><strong>Relación vigente a la fecha de adhesión.</strong> Quien renunció, fue despedido o se jubiló antes de adherir queda afuera.</li>
+<li><strong>No haber regularizado ya a esa misma persona</strong> por el régimen de la Ley 27.742. La traba es por empleado, no por empresa.</li>
+</ol>
+<p>También entran las relaciones <strong>constatadas en actas de inspección</strong> notificadas y no canceladas, aun si están discutidas en sede administrativa o judicial. En ese caso hay que allanarse y desistir, renunciando a la repetición y asumiendo las costas (art. 173).</p>
+<p><strong>La fecha que hay que grabarse</strong></p>
+<p>Según la <a href="https://servicioscf.afip.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=5757">RG 5862, art. 1</a>, la regularización tiene que hacerse <strong>hasta el 28/11/2026, inclusive</strong>, y alcanza a las obligaciones devengadas hasta octubre de 2026.</p>
+<p>Ese día es <strong>sábado</strong>. En la práctica, tu último día hábil es el <strong>viernes 27/11</strong>, y no te conviene llegar hasta ahí.</p>
+<blockquote>
+<p><strong>Para tu contador.</strong> Antes del cruce, confirmen la caracterización en Sistema Registral: 272 micro, 274 pequeña, 351 y 352 mediana tramos 1 y 2. De esos códigos depende el porcentaje y es lo primero que falla.</p>
+</blockquote>
+<p><strong>Casos dudosos</strong></p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué pasa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entró el 10/03/2026 sin alta</td>
+<td>Fuera del PER, regularización común</td>
+</tr>
+<tr>
+<td>Entró en 2022, se fue en septiembre de 2026</td>
+<td>Fuera del PER por no estar vigente</td>
+</tr>
+<tr>
+<td>Ya la regularizaste por Ley 27.742</td>
+<td>Fuera del PER por esa persona</td>
+</tr>
+<tr>
+<td>Personal de casas particulares</td>
+<td><strong>No confirmado.</strong> La guía de ARCA habla de F.931, y este personal no declara por F.931. Consultá antes de contar con el régimen</td>
+</tr>
+<tr>
+<td>Te hicieron un juicio y ya hay acta</td>
+<td>Puede entrar, allanándote</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Errores frecuentes</strong></p>
+<ul>
+<li>Mirar la fecha de alta en vez de la real para ver si entra. Lo que importa es cuándo se inició la relación.</li>
+<li>Despedir primero y regularizar después. Se pierde el régimen.</li>
+<li>Pensar que se adhiere «la empresa». La RG habla de relaciones, una por una; no dice expresamente si podés dejar a alguien afuera. Para la baja del REPSAL sí hay que regularizar a la totalidad de los trabajadores publicados. Si pensás regularizar solo a algunos, consultalo antes.</li>
+</ul>
+<h3>J.2. Qué se perdona y qué no</h3>
+<p><strong>En una línea:</strong> se perdona del 70 % al 90 % de la deuda de seguridad social, más el 100 % de algunos conceptos. Lo que le debés al trabajador no se perdona.</p>
+<p><strong>Los porcentajes</strong></p>
+<p>El <a href="https://biblioteca.arca.gob.ar/dcp/DEC_C_000409_2026_05_29">Decreto 409/2026, art. 4</a> fija la condonación de capital e intereses de la deuda de aportes y contribuciones:</p>
+<table>
+<thead>
+<tr>
+<th>Empleador</th>
+<th>Se perdona</th>
+<th>Saldo</th>
+<th>Sobre el saldo, si pagás al contado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Micro, pequeñas y entidades sin fines de lucro</td>
+<td><strong>90 %</strong></td>
+<td>10 %</td>
+<td>Se reduce 50 %: pagás 5 %</td>
+</tr>
+<tr>
+<td>Medianas tramos 1 y 2</td>
+<td><strong>80 %</strong></td>
+<td>20 %</td>
+<td>Se reduce 50 %: pagás 10 %</td>
+</tr>
+<tr>
+<td>Demás empleadores</td>
+<td><strong>70 %</strong></td>
+<td>30 %</td>
+<td>Se reduce 50 %: pagás 15 %</td>
+</tr>
+</tbody>
+</table>
+<p>Se perdona además el <strong>100 %</strong> de lo que corresponde al Sistema Nacional del Seguro de Salud (Ley 23.661), a la ART y al Seguro Colectivo de Vida Obligatorio. El sistema hace la cuenta solo (RG 5862, art. 4).</p>
+<blockquote>
+<p><strong>Advertencia que vale millones.</strong> Para el 90 % o el 80 % necesitás el <strong>Certificado MiPyME vigente a la fecha de adhesión</strong>. Sin certificado sos «demás empleadores» y te perdonan el 70 %. Las entidades sin fines de lucro no necesitan certificado, pero sí una de las formas jurídicas registradas que lista la RG. Revisá el tuyo hoy, antes de cualquier otra cosa.</p>
+</blockquote>
+<p><strong>Los otros efectos</strong></p>
+<p>Según el <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">artículo 169 de la ley</a> y el Decreto 409:</p>
+<ul>
+<li><strong>Penal:</strong> se extingue la acción penal del artículo 16 del Régimen Penal Tributario, si no hay sentencia firme a la fecha de adhesión y las imputaciones se vinculan con las obligaciones incluidas.</li>
+<li><strong>Sanciones:</strong> se condonan infracciones, multas y sanciones de las leyes que enumera, firmes o no, si están impagas al último día del mes de la solicitud.</li>
+<li><strong>REPSAL:</strong> baja del registro por infracciones cometidas o constatadas hasta el 06/03/2026, si regularizás a todos los trabajadores por los que estás publicado y pagás la multa si corresponde.</li>
+<li><strong>Sin ajustes de oficio:</strong> ARCA y las instituciones de la seguridad social se abstienen de determinar deuda, labrar actas y formular ajustes impositivos por las mismas causas y períodos (art. 175).</li>
+</ul>
+<p><strong>Lo que el trabajador recibe: 60 meses, y con letra chica</strong></p>
+<p>El <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/420000-424999/423680/norma.htm">artículo 170</a> le da derecho a computar <strong>hasta 60 meses</strong> de servicios con aportes, o los que se regularicen si son menos:</p>
+<ul>
+<li>Se calculan sobre el <strong>Salario Mínimo Vital y Móvil</strong>, o sobre la remuneración declarada si es mayor.</li>
+<li>Sirven <strong>solamente</strong> para reunir los años de la Prestación Básica Universal, para la pensión por invalidez o fallecimiento y para la prestación por desempleo.</li>
+<li><strong>No cuentan</strong> para la prestación compensatoria ni para la adicional por permanencia.</li>
+</ul>
+<p>Por eso conviene decírselo de frente al trabajador: el blanqueo le suma años, no le mejora el monto como un aporte común.</p>
+<p><strong>Lo que no se perdona</strong></p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diferencias de sueldo, aguinaldo y vacaciones adeudadas</td>
+<td>Son deudas con el trabajador. El PER no libera esos reclamos</td>
+</tr>
+<tr>
+<td>Contribuciones por alícuotas adicionales de regímenes especiales</td>
+<td>El Decreto 409, art. 3, las deja afuera</td>
+</tr>
+<tr>
+<td>Cuotas sindicales y aportes de convenio</td>
+<td>No están entre los destinos del artículo 169</td>
+</tr>
+<tr>
+<td>La antigüedad real</td>
+<td>Queda reconocida, y con ella la indemnización futura</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>La contracara que nadie te cuenta.</strong> Regularizar es poner en un papel oficial la fecha y el sueldo reales. Es exactamente lo que hay que hacer, pero tiene un efecto: desde ese día, la antigüedad de Diego cuenta desde 2023 también para su indemnización. Si hoy tenés una relación tensa con esa persona, hablalo con tu abogado antes de presentar.</p>
+</blockquote>
+<p><strong>Errores frecuentes</strong></p>
+<ul>
+<li>Calcular con el 90 % sin haber mirado el certificado.</li>
+<li>Prometerle al trabajador que recupera todos los años, sobre su sueldo real.</li>
+<li>Suponer que el PER cierra también los reclamos laborales.</li>
+</ul>
+<h3>J.3. La cuenta de La Meseta</h3>
+<p><strong>En una línea:</strong> con certificado MiPyME y pago al contado, una deuda de $ 23,6 millones se cancela con $ 1,2 millones. Sin certificado y en cuotas, la misma deuda cuesta $ 8,4 millones.</p>
+<p>Hagamos la cuenta de los tres casos, con estos supuestos, que están a la vista para que los cambies por los tuyos:</p>
+<ul>
+<li>Base histórica promedio, a pesos constantes: Carla $ 620.000 por 34 meses; Diego $ 480.000 por 24 meses; Bruno $ 220.000 de diferencia por 22 meses.</li>
+<li>13 sueldos por año y 41 % de cargas (17 % aportes + 18 % contribuciones + 6 % obra social).</li>
+<li>Intereses simples del 2,75 % mensual sobre la antigüedad promedio de cada deuda. Es una simplificación: la <a href="https://www.argentina.gob.ar/normativa/nacional/norma-414413/texto">tasa resarcitoria</a> cambió varias veces.</li>
+<li>No sumamos ART ni seguro de vida, porque se condonan al 100 %, ni separamos la parte del Seguro de Salud, que también. El saldo real sería algo menor.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Capital</th>
+<th>Intereses</th>
+<th>Deuda total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carla</td>
+<td>9.363.033</td>
+<td>4.505.960</td>
+<td>13.868.993</td>
+</tr>
+<tr>
+<td>Diego</td>
+<td>5.116.800</td>
+<td>1.758.900</td>
+<td>6.875.700</td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>2.149.767</td>
+<td>679.864</td>
+<td>2.829.630</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>16.629.600</strong></td>
+<td><strong>6.944.724</strong></td>
+<td><strong>23.574.324</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Las salidas posibles</strong></p>
+<table>
+<thead>
+<tr>
+<th>Camino</th>
+<th>Qué pagás</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regularización común</td>
+<td><strong>23.574.324</strong>, más intereses que siguen corriendo</td>
+</tr>
+<tr>
+<td>PER, sin certificado (70 %), plan a 36 cuotas</td>
+<td>353.615 + 36 cuotas de 223.156 = <strong>8.387.245</strong></td>
+</tr>
+<tr>
+<td>PER, con certificado (90 %), plan</td>
+<td>70.723 + alrededor de 62 cuotas de 50.000 = <strong>unos 3.170.000</strong></td>
+</tr>
+<tr>
+<td>PER, con certificado (90 %), contado</td>
+<td><strong>1.178.716</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Tres conclusiones:</p>
+<ol>
+<li><strong>El certificado MiPyME vale más de $ 5 millones</strong> en este ejemplo: la distancia entre los dos planes.</li>
+<li><strong>El plan no llega a las 72 cuotas.</strong> Con 72 la cuota sería de $ 44.706, menos que el mínimo de $ 50.000 de la RG 5862. Con el mínimo, el plan se acorta a unas 62.</li>
+<li><strong>El contado es menos de la mitad que el plan</strong>, a pesar de que el plan tiene un interés bajo del 1 % mensual. Si podés juntar la plata, juntala.</li>
+</ol>
+<p><strong>El otro número: lo que cuesta de acá en adelante</strong></p>
+<p>La deuda es por única vez. El costo que queda es el mensual, y es el que decide si el negocio aguanta. Si La Meseta quiere mantener el bolsillo de Carla y Bruno:</p>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Hoy sale de la caja</th>
+<th>Con todo en blanco</th>
+<th>Aumento por mes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carla</td>
+<td>900.000</td>
+<td>1.344.578</td>
+<td><strong>444.578</strong></td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>1.287.000</td>
+<td>1.493.976</td>
+<td><strong>206.976</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>651.554</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Diego no cambia: ya declara su sueldo real. Los brutos que mantienen el neto son $ 1.084.337 para Carla y $ 1.204.819 para Bruno.</p>
+<p>Otra opción es mantener el bruto y bajar el neto. Con un bruto de $ 900.000, Carla cobraría $ 747.000. Es una negociación con ella y, sobre todo, un límite: el bruto tiene que respetar el básico del convenio. Una rebaja del neto suele terminar en renuncia o en reclamo.</p>
+<blockquote>
+<p><strong>El número honesto de La Meseta.</strong> Blanquear cuesta $ 1,2 millones de una vez y $ 651.554 por mes para siempre. No blanquear cuesta la deuda de $ 23,6 millones, que sigue creciendo, y la exposición del capítulo 3. Si el negocio no soporta $ 651.554 por mes, el problema no es el blanqueo: es que el precio de venta nunca incluyó el costo real del personal.</p>
+</blockquote>
+<p><strong>Errores frecuentes</strong></p>
+<ul>
+<li>Comparar solamente la deuda y olvidarse del aumento mensual.</li>
+<li>Tomar el plan más largo por reflejo, sin mirar la cuota mínima.</li>
+<li>Regularizar a uno y dejar a otro en la misma situación: la presunción, las actas y el conflicto interno siguen ahí.</li>
+</ul>
+<h3>J.4. El paso a paso, hasta el 28/11</h3>
+<p><strong>En una línea:</strong> son cinco pasos, y el orden importa. Primero el certificado, después los registros, después las declaraciones y al final la plata.</p>
+<p><strong>Paso 1. Certificado y caracterización</strong></p>
+<ul>
+<li>Certificado MiPyME vigente en <a href="https://www.argentina.gob.ar/servicio/registrar-una-pyme">el registro</a>.</li>
+<li>Caracterización correcta en Sistema Registral, opción consulta, datos registrales, caracterizaciones.</li>
+</ul>
+<p><strong>Paso 2. Registrar la relación</strong></p>
+<p>Sin alta o con fecha mal (Carla y Diego), en <strong>Simplificación Registral</strong>, con el código que corresponda:</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Modalidad</th>
+<th>Quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>704</strong></td>
+<td>Regularización personal no registrado, art. 169</td>
+<td>Micro, pequeñas y entidades sin fines de lucro</td>
+</tr>
+<tr>
+<td><strong>705</strong></td>
+<td>Ídem</td>
+<td>Medianas tramos 1 y 2</td>
+</tr>
+<tr>
+<td><strong>706</strong></td>
+<td>Ídem</td>
+<td>Demás empleadores</td>
+</tr>
+</tbody>
+</table>
+<p>Con sueldo mal (Bruno), no se toca el alta. Se informa la diferencia en <strong>Declaración en Línea</strong>, campo «Rectificativa remuneración» de los datos complementarios, o por la liquidación con el concepto <strong>181000 – Rectificativa por remuneración Ley 27.802</strong>.</p>
+<p><strong>Paso 3. Declaraciones juradas</strong></p>
+<p>Presentar las declaraciones, originales o rectificativas, de cada período que se regulariza, vencidas hasta el último día del mes en que presentás la solicitud. Y además incorporar a los trabajadores y los sueldos reales en la declaración del período en que adherís y las siguientes. El sistema calcula solo el porcentaje de condonación (RG 5862, arts. 3 y 4).</p>
+<p>Para períodos anteriores a febrero de 2007 hay que usar el aplicativo SICOSS.</p>
+<p><strong>Paso 4. Cancelar el saldo</strong></p>
+<p>Entrás con clave fiscal a <a href="https://www.afip.gob.ar/misfacilidades/">Mis Facilidades</a>, opción <strong>«Ley 27.802 – Régimen de Regularización Promoción del Empleo Registrado»</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Empleador</th>
+<th>Cuotas máximas</th>
+<th>Pago a cuenta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Micro, pequeñas, sin fines de lucro</td>
+<td>72</td>
+<td>3 %</td>
+</tr>
+<tr>
+<td>Medianas tramos 1 y 2</td>
+<td>48</td>
+<td>4 %</td>
+</tr>
+<tr>
+<td>Demás</td>
+<td>36</td>
+<td>5 %</td>
+</tr>
+</tbody>
+</table>
+<p>Para todos: <strong>1 % mensual</strong> de interés, cuota mínima de $ 50.000 y pago a cuenta mínimo de $ 50.000. Sin límite de cantidad de planes dentro del período.</p>
+<p>Al contado, el mismo sistema consolida la deuda y genera un <strong>VEP que vale hasta las 24 horas del día en que lo generás</strong> y que se paga solamente por transferencia electrónica. Verificá con tiempo el límite diario de tu banco.</p>
+<p><strong>Paso 5. Después de adherir</strong></p>
+<ul>
+<li><strong>Cuidar el plan.</strong> Caduca de pleno derecho por <strong>dos cuotas impagas</strong>, consecutivas o alternadas, a los 60 días del vencimiento de la segunda, o por una cuota a los 60 días del vencimiento de la última. Si caduca, <strong>perdés los beneficios</strong> y ARCA puede ir por el total (RG 5862, arts. 14 y 15).</li>
+<li><strong>Guardar los papeles:</strong> constancia de alta, F.931 presentados, acuse del plan o VEP pagado.</li>
+<li><strong>Corregir el legajo interno:</strong> recibos, libro de sueldos y fecha de ingreso que usás para antigüedad y vacaciones.</li>
+</ul>
+<blockquote>
+<p><strong>El margen que tenés.</strong> Si te equivocás en el plan, podés pedir la <strong>anulación hasta el 20/11/2026</strong> por Presentaciones Digitales, trámite «Planes de Pago – Anulaciones, cancelaciones anticipadas totales y otras» (RG 5862, art. 13). Presentar el plan antes de esa fecha te deja corregir. Presentarlo el 27/11 te deja sin red.</p>
+</blockquote>
+<p><strong>Un calendario realista</strong></p>
+<table>
+<thead>
+<tr>
+<th>Hasta</th>
+<th>Qué tiene que estar hecho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05/11</td>
+<td>Mapa de la nómina y certificado MiPyME</td>
+</tr>
+<tr>
+<td>10/11</td>
+<td>Números por persona, y decisión</td>
+</tr>
+<tr>
+<td>14/11</td>
+<td>Altas y rectificaciones en Simplificación Registral</td>
+</tr>
+<tr>
+<td>18/11</td>
+<td>Declaraciones juradas y plan presentado, o contado</td>
+</tr>
+<tr>
+<td>20/11</td>
+<td>Último día para anular un plan con error</td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>Viernes, último día hábil</td>
+</tr>
+<tr>
+<td>28/11</td>
+<td>Cierre del régimen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Errores frecuentes</strong></p>
+<ul>
+<li>Hacer el alta con modalidad común en vez de 704, 705 o 706.</li>
+<li>Presentar el plan sin pagar el pago a cuenta. La deuda se consolida el día en que se cancela ese pago.</li>
+<li>Dejar de pagar una cuota «porque el mes está flojo». Dos cuotas pueden hacerte perder todo el régimen.</li>
+</ul><p class="fin"><button class="leido" data-c="c30">Marcar como leído</button></p></section></div>
+<div class="vista" id="resumen"><h1>El libro en una línea por capítulo</h1><ol><li><a href="#c3" data-ir="c3"><b>Capítulo 1. Los tres números de cada sueldo</b></a><br>el bolsillo del empleado, el bruto del recibo y lo que sale de tu cuenta son tres importes distintos. Toda la reforma se mueve sobre el tercero.</li><li><a href="#c4" data-ir="c4"><b>Capítulo 2. El mapa de la nómina</b></a><br>antes de contratar a alguien nuevo o de pedir un beneficio, hacé una fila por persona y contestá cinco preguntas. Te lleva una hora y define todo lo demás.</li><li><a href="#c5" data-ir="c5"><b>Capítulo 3. Lo que cuesta no tenerlo en regla</b></a><br>las multas de la Ley 24.013 ya no están, pero la deuda con la seguridad social sí, y un juicio ahora llega solo a ARCA.</li><li><a href="#c6" data-ir="c6"><b>Capítulo 4. Si se te pasó el 28/11</b></a><br>la regularización común sigue abierta siempre. Es más cara, pero sigue siendo mejor que no hacer nada.</li><li><a href="#c7" data-ir="c7"><b>Capítulo 5. Quién califica</b></a><br>por cada alta nueva entre el 01/05/2026 y el 30/04/2027 cuyo trabajador califique, pagás 5 % de contribuciones en lugar de 18 % o 20,4 %, durante 48 meses.</li><li><a href="#c8" data-ir="c8"><b>Capítulo 6. Cuánto ahorrás de verdad</b></a><br>13 puntos hasta noviembre de 2026, 10,5 puntos desde diciembre. Sobre 48 meses son 5,46 sueldos de ahorro por persona, no 6,24.</li><li><a href="#c9" data-ir="c9"><b>Capítulo 7. Cómo se aplica sin perderlo</b></a><br>código 710 en el alta y código 710 en cada F.931 original. Si te lo olvidás, ese mes no vuelve.</li><li><a href="#c10" data-ir="c10"><b>Capítulo 8. Qué es y qué no es</b></a><br>el FAL es una cuenta a tu nombre donde separás todos los meses una parte de las contribuciones. Ayuda a pagar indemnizaciones, pero no las reemplaza ni las achica.</li><li><a href="#c11" data-ir="c11"><b>Capítulo 9. La puesta en marcha</b></a><br>antes de la primera contribución tenés que hacer cuatro trámites que no se hacen solos. Si no los hacés, pagás igual, pero la plata queda sin imputar.</li><li><a href="#c12" data-ir="c12"><b>Capítulo 10. Cuánto junta y cuánto cubre</b></a><br>al 2,5 %, el fondo junta un tercio de sueldo por año. La antigüedad genera un sueldo entero por año. Hacé la cuenta y vas a ver que la previsión sigue siendo tuya.</li><li><a href="#c13" data-ir="c13"><b>Capítulo 11. Cómo se usa, impuestos y contabilidad</b></a><br>lo decidís vos en cada caso, se pide con una declaración jurada y el pago va directo a la cuenta del trabajador en cinco días hábiles.</li><li><a href="#c14" data-ir="c14"><b>Capítulo 12. Si sos sociedad</b></a><br>la sociedad es la empleadora, pero el trabajo mal registrado puede subir hasta los socios y administradores. Y armar una sociedad nueva no reinicia nada.</li><li><a href="#c15" data-ir="c15"><b>Capítulo 13. Si sos profesional o monotributista</b></a><br>las reglas son las mismas para un estudio con una secretaria que para una fábrica, y las trampas son otras.</li><li><a href="#c16" data-ir="c16"><b>Capítulo 14. Tabla de regímenes especiales</b></a><br>el alcance cambia según el régimen. Esta tabla evita el error más caro: dar por hecho que algo aplica.</li><li><a href="#c19" data-ir="c19"><b>Capítulo 15. El plan por fechas</b></a><br>dos relojes, un solo calendario. Primero se ordena lo que hay, después se suma gente.</li><li><a href="#c30" data-ir="c30"><b>Anexo J. El blanqueo (PER), que cerró el 28/11/2026</b></a><br>entran las relaciones del sector privado iniciadas hasta el 05/03/2026 que sigan vigentes el día que adherís. Si la persona ya se fue, no entra.</li></ol></div>
+<div class="vista" id="herramientas"><h1>Herramientas</h1><p>Tres cuentas del libro, con tus números. Son las fórmulas de los capítulos 1, 6 y 10: no incluyen ART, seguro de vida, aportes de convenio ni adicionales, que dependen de tu actividad.</p>
+
+<div class="h" id="h-costo">
+  <h3>1. Cuánto te cuesta un sueldo</h3>
+  <label for="c-bruto">Sueldo bruto mensual ($)</label><input id="c-bruto" type="number" min="0" step="1000" value="1000000" data-g>
+  <label for="c-ali">Contribuciones patronales</label>
+  <select id="c-ali" data-g><option value="18">18 % (mayoría de las pymes)</option><option value="20.4">20,4 % (servicios y comercio grandes)</option></select>
+  <output>
+    <table><tbody>
+      <tr><td>Aportes del empleado (17 %)</td><td id="c-ap"></td></tr>
+      <tr><td>Neto que cobra</td><td id="c-neto"></td></tr>
+      <tr><td>Contribuciones patronales</td><td id="c-co"></td></tr>
+      <tr><td>Obra social a tu cargo (6 %)</td><td id="c-os"></td></tr>
+      <tr><td><b>Costo mensual</b></td><td class="n" id="c-costo"></td></tr>
+      <tr><td>Por cada peso de neto pagás</td><td id="c-peso"></td></tr>
+      <tr><td>Costo anual (13 sueldos)</td><td id="c-anual"></td></tr>
+    </tbody></table>
+  </output>
+  <small>Capítulo 1. Sin RIFL.</small>
+</div>
+
+<div class="h" id="h-rifl">
+  <h3>2. Cuánto ahorrás con el RIFL</h3>
+  <label for="r-bruto">Sueldo bruto mensual ($)</label><input id="r-bruto" type="number" min="0" step="1000" value="1000000" data-g>
+  <label for="r-ali">Contribuciones que pagarías sin RIFL</label>
+  <select id="r-ali" data-g><option value="18">18 %</option><option value="20.4">20,4 %</option></select>
+  <label for="r-fal">Aporte al FAL</label>
+  <select id="r-fal" data-g><option value="2.5">2,5 % (MiPyME)</option><option value="1">1 % (resto)</option><option value="0">Sin FAL (hasta noviembre de 2026)</option></select>
+  <output>
+    <table><tbody>
+      <tr><td>Con RIFL pagás 5 % en lugar de</td><td id="r-de"></td></tr>
+      <tr><td>Ahorro neto del FAL, en puntos</td><td id="r-pts"></td></tr>
+      <tr><td><b>Ahorro por mes</b></td><td class="n" id="r-mes"></td></tr>
+      <tr><td>Ahorro en 48 meses (52 sueldos)</td><td id="r-tot"></td></tr>
+    </tbody></table>
+  </output>
+  <small>Capítulo 6. Vale para altas que cumplen los requisitos del régimen; el empleador nuevo tiene un tope del 80 % de la nómina.</small>
+</div>
+
+<div class="h" id="h-fal">
+  <h3>3. Cuánto junta el FAL</h3>
+  <label for="f-bruto">Sueldo bruto mensual ($)</label><input id="f-bruto" type="number" min="0" step="1000" value="1000000" data-g>
+  <label for="f-fal">Aporte al FAL</label>
+  <select id="f-fal" data-g><option value="2.5">2,5 % (MiPyME)</option><option value="1">1 % (resto)</option></select>
+  <label for="f-anios">Años de antigüedad</label><input id="f-anios" type="number" min="1" max="40" step="1" value="5" data-g>
+  <output>
+    <table><tbody>
+      <tr><td>Juntado en el FAL (sin rendimientos)</td><td id="f-junta"></td></tr>
+      <tr><td>Indemnización por antigüedad (un sueldo por año)</td><td id="f-ind"></td></tr>
+      <tr><td><b>Lo que falta cubrir</b></td><td class="n" id="f-falta"></td></tr>
+      <tr><td>El FAL cubre</td><td id="f-pct"></td></tr>
+    </tbody></table>
+  </output>
+  <small>Capítulo 10. Cuenta a sueldo constante, sin tope del art. 245, preaviso ni integración del mes.</small>
+</div>
+
+<script>
+(function(){
+  function $(i){return document.getElementById(i)}
+  function v(i){return parseFloat($(i).value)||0}
+  function p(n){return '$ '+Math.round(n).toLocaleString('es-AR')}
+  function pc(n){return n.toLocaleString('es-AR',{maximumFractionDigits:2})+' %'}
+  function calc(){
+    var b=v('c-bruto'),a=v('c-ali'),ap=b*.17,co=b*a/100,os=b*.06,neto=b-ap,costo=b+co+os;
+    $('c-ap').textContent=p(ap);$('c-neto').textContent=p(neto);$('c-co').textContent=p(co);$('c-os').textContent=p(os);
+    $('c-costo').textContent=p(costo);$('c-peso').textContent=neto?'$ '+(costo/neto).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
+    $('c-anual').textContent=p(costo*13);
+    var rb=v('r-bruto'),ra=v('r-ali'),rf=v('r-fal'),pts=ra-5-rf,mes=rb*pts/100;
+    $('r-de').textContent=pc(ra);$('r-pts').textContent=pts.toLocaleString('es-AR',{maximumFractionDigits:2});
+    $('r-mes').textContent=p(mes);$('r-tot').textContent=p(mes*52);
+    var fb=v('f-bruto'),ff=v('f-fal'),an=v('f-anios'),j=fb*ff/100*13*an,ind=fb*an;
+    $('f-junta').textContent=p(j);$('f-ind').textContent=p(ind);$('f-falta').textContent=p(Math.max(ind-j,0));$('f-pct').textContent=ind?pc(j/ind*100):'';
+  }
+  document.querySelectorAll('[data-g]').forEach(function(e){e.addEventListener('input',calc)});calc();
+})();
+</script>
+</div>
+<div class="vista" id="novedades"><h1>Novedades</h1><p>Última revisión del libro: <b>01/12/2026</b>.</p><article class="nov"><time>01/12/2026</time><h3>Cerró el blanqueo (PER): pasó al Anexo J</h3><p>El plazo de adhesión a la Promoción del Empleo Registrado cerró el 28/11/2026. A la fecha de esta revisión no encontramos una prórroga publicada: verificalo en ARCA antes de actuar. Los que eran los capítulos 4 a 7 pasaron al Anexo J como referencia, y los capítulos se renumeraron: la regularización común, que sigue abierta, es ahora el capítulo 4; el RIFL empieza en el 5 y el FAL en el 8.</p><p class="donde">Dónde: Parte II (capítulo 4) y Anexo J</p></article></div>
+</main></div>
+<footer>Jeremías Emanuel Montenegro · Contador Público Nacional (UNCo) · C.P.C.E.N. T° XII F° 069 · Edición interactiva, revisión 01/12/2026. Uso personal del suscriptor. Tu avance se guarda solo en este navegador.</footer>
+<script>
+(function(){
+var K='lv_cuanto_te_cuesta_un_empleado', S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function g(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+S.l=S.l||{};S.c=S.c||{};
+var caps=[].slice.call(document.querySelectorAll('.cap'));
+function pinta(){var n=0;caps.forEach(function(c){var ok=!!S.l[c.id];if(ok)n++;
+  var a=document.querySelector('.ic[data-c="'+c.id+'"]');if(a)a.classList.toggle('ok',ok);
+  var b=c.querySelector('.leido');b.classList.toggle('ok',ok);b.textContent=ok?'Leído ✓ (desmarcar)':'Marcar como leído'});
+  document.querySelector('.barra i').style.width=(caps.length?n/caps.length*100:0)+'%';
+  document.getElementById('av').textContent=n+' de '+caps.length+' capítulos'}
+document.addEventListener('click',function(e){var t=e.target;
+  if(t.classList.contains('leido')){S.l[t.dataset.c]=!S.l[t.dataset.c];g();pinta()}
+  if(t.dataset.v){ver(t.dataset.v)}
+  var ir=t.closest&&t.closest('[data-ir]');if(ir){ver('leer')}
+  if(t.id==='menu'){document.querySelector('nav').classList.toggle('ab')}
+  if(t.id==='tema'){var r=document.documentElement,o=r.dataset.tema==='oscuro'||(!r.dataset.tema&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.tema=o?'claro':'oscuro';S.t=r.dataset.tema;g()}
+  if(t.classList.contains('ic')){document.querySelector('nav').classList.remove('ab');ver('leer')}});
+function ver(v){document.querySelectorAll('.vista').forEach(function(x){x.classList.toggle('on',x.id===v)});
+  document.querySelectorAll('header [data-v]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});S.v=v;g()}
+var chks=[].slice.call(document.querySelectorAll('[data-chk]'));
+chks.forEach(function(c,i){c.checked=!!S.c[i];c.addEventListener('change',function(){S.c[i]=c.checked;g()})});
+document.getElementById('q').addEventListener('input',function(){var q=this.value.toLowerCase();
+  document.querySelectorAll('.ic').forEach(function(a){var c=document.getElementById(a.dataset.c);
+    a.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>=0)?'':'none'})});
+if(S.t)document.documentElement.dataset.tema=S.t;
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+  document.querySelectorAll('.ic.act').forEach(function(a){a.classList.remove('act')});var a=document.querySelector('.ic[data-c="'+e.target.id+'"]');if(a)a.classList.add('act')}})},{rootMargin:'-20% 0px -70% 0px'});
+  caps.forEach(function(c){io.observe(c)})}
+ver(location.hash?'leer':(S.v||'leer'));pinta();
+})();
+</script></body></html>
