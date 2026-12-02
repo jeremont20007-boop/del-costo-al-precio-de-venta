@@ -11,5 +11,5 @@ window.CONFIG = {
   checkoutComboUrl: "",           // ídem para el combo
   leadWhatsApp: "5492995285513",
   contactoEmail: "",
-  metaPixelId: ""                 // píxel propio de Rutina de los baches (no usar el de los libros del estudio)
+  metaPixelId: "1848395193071729" // píxel propio «Rutina de los baches» (creado 02/12/2026, cuenta publicitaria 224191047)
 };
