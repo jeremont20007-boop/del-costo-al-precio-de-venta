@@ -4,8 +4,8 @@ window.CONFIG = {
   precioPesos: "14.990",          // libro, exento
   precioVideoteca: "7.990",       // complemento gravado, se ofrece en el checkout
   diasGarantia: "7",
-  checkoutUrl: "",                // vacío = el botón pide el libro por WhatsApp; poner la URL de Impultienda cuando exista la tienda
-  hotmartUrl: "",                 // segunda etapa (solo PDF)
+  checkoutUrl: "https://pay.hotmart.com/X108758948G",   // Hotmart, producto 9128463; vacío = el botón pide el libro por WhatsApp
+  hotmartUrl: "https://pay.hotmart.com/X108758948G",
   leadWhatsApp: "5492995285513",
   contactoEmail: "",
   metaPixelId: ""                 // píxel propio de Rutina de los baches (no usar el de los libros del estudio)
