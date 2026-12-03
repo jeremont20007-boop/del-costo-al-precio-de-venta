@@ -179,6 +179,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </div>
 </div></section>
 
+<section data-app-block hidden style="background:var(--white)"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center">
+  <div>
+    <div class="pill">Producto aparte · suscripción · <span data-app>$ 4.990</span> por mes</div>
+    <h3 style="font-size:32px;margin:12px 0 8px">App Rutina de los baches</h3>
+    <p style="color:var(--muted);margin:0 0 12px">La rutina en el celular: te dice qué bloque toca hoy, te guía con temporizador y voz, te avisa cuando se te va la atención y lleva tu progreso de las 8 semanas. Funciona sin conexión y se instala como una app.</p>
+    <p style="color:var(--muted);margin:0 0 16px"><b>7 días gratis</b>, después <span data-app>$ 4.990</span> por mes. La cancelás cuando quieras desde Hotmart. Se paga y se factura aparte del libro, y el libro se usa completo sin la app.</p>
+    <a class="btn" data-buy-app href="#" style="background:transparent;border:2px solid var(--acc);color:inherit">Probar la app 7 días gratis →</a>
+  </div>
+  <div style="text-align:center"><img src="app-captura.jpg" width="390" height="600" loading="lazy" alt="Pantalla Hoy de la app: semana 3 de 8 con los bloques del día" style="max-width:280px;width:100%;height:auto;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25)"></div>
+</div></section>
+
 <section><div class="wrap">
   <div class="eyebrow">Para quién es</div>
   <h2 style="margin-top:10px">Si pasás el día sentado, es para vos</h2>
@@ -242,6 +253,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     $$('[data-cta]').forEach(e => e.textContent = 'Pedirlo por WhatsApp');
   }
   $$('[data-buy-video]').forEach(a => { if (!C.videotecaUrl) { a.hidden = true; return; } a.href = C.videotecaUrl; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track('InitiateCheckout', {content_name: 'Videoteca de la rutina', value: Number(C.precioVideoteca.replace(/\./g, ''))})); });
+  $$('[data-app]').forEach(e => e.textContent = '$ ' + (C.precioApp || ''));
+  if (C.appUrl) $$('[data-app-block]').forEach(s => s.hidden = false);
+  $$('[data-buy-app]').forEach(a => { a.href = C.appUrl || '#'; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track('InitiateCheckout', {content_name: 'App Rutina de los baches', value: Number((C.precioApp || '0').replace(/\./g, ''))})); });
   $$('[data-buy]').forEach(a => { a.href = destino; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track(ev)); });
 })();
 </script>
