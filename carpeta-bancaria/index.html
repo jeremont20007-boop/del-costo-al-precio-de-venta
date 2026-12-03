@@ -69,6 +69,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .barra{position:fixed;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;z-index:6}
 .barra .p{font:800 22px var(--d)}
 @media (max-width:760px){.hero .grid,.dos,.tiles{grid-template-columns:1fr}.hero img{max-width:170px}.nav .btn{display:none}.hero .btn.ghost{margin:10px 0 0!important}section{padding:40px 0}h1{font-size:36px}}
+.carr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}
+.carr figure{flex:0 0 72%;max-width:300px;scroll-snap-align:center;margin:0}
+.carr img{width:100%;height:auto;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.18);display:block}
+.carr figcaption{font:500 12px var(--m);color:var(--muted);margin-top:6px}
+.carr-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.carr-ctl button{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:6px 12px;font:600 14px var(--s);cursor:pointer}
+.deseo{background:var(--white)}
+.deseo .check li::before{background:var(--stamp);border-color:var(--stamp)}
+.deseo .check li::after{content:"✓";position:absolute;left:4px;top:-1px;color:#fff;font-weight:700}
+mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
+.sello{display:flex;gap:14px;align-items:center;margin:14px 0}
+.sello svg{flex:0 0 84px}
+.repaso .card h3{margin-top:0}.repaso .antes{border-left:4px solid var(--stamp)}.repaso .despues{border-left:4px solid var(--ochre)}
 </style>
 </head>
 <body>
@@ -89,15 +102,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <img src="tapa.jpg" alt="Tapa del libro La carpeta bancaria que el banco aprueba" width="640" height="1024">
 </div></section>
 
+<section id="adentro"><div class="wrap">
+  <p class="k">Así es por dentro</p>
+  <h2>Cuadros, casos reales <em>y el paso a paso.</em></h2>
+  <div class="carr" data-carr>
+    <figure><img src="pag-18.jpg" width="714" height="1012" alt="Página 18: qué mira el analista en cada informe del BCRA"><figcaption>Pág. 18 · qué mira el analista en cada informe</figcaption></figure>
+    <figure><img src="pag-30.jpg" width="714" height="1012" loading="lazy" alt="Página 30: el estado de resultados como lo lee el banco"><figcaption>Pág. 30 · tu estado de resultados, como lo lee el banco</figcaption></figure>
+    <figure><img src="pag-05.jpg" width="714" height="1012" loading="lazy" alt="Página 5: el caso real con el que arranca el libro"><figcaption>Pág. 5 · $ 12,2 M en los libros, $ 20,3 M en el formulario</figcaption></figure>
+    <figure><img src="pag-16.jpg" width="714" height="1012" loading="lazy" alt="Página 16: la Central de Deudores del BCRA"><figcaption>Pág. 16 · la Central de Deudores, paso a paso</figcaption></figure>
+    <figure><img src="pag-57.jpg" width="714" height="1012" loading="lazy" alt="Página 57: herramientas y errores frecuentes"><figcaption>Pág. 57 · herramientas y errores frecuentes</figcaption></figure>
+  </div>
+  <div class="carr-ctl"><button type="button" data-carr-prev aria-label="Anterior">←</button><button type="button" data-carr-play>Pausar</button><button type="button" data-carr-next aria-label="Siguiente">→</button><span class="mono">Páginas tal como están en el PDF.</span></div>
+</div></section>
+
 <section id="problema"><div class="wrap dos">
   <div>
     <p class="k">¿Te suena?</p>
     <h2>Si marcaste tres, seguí leyendo</h2>
   </div>
   <ul class="check">
-    <li>Vendo bien, pero el banco me baja el cupo o me pide "más papeles".</li>
+    <li><mark>Vendo bien, pero el banco me baja el cupo o me pide "más papeles".</mark></li>
     <li>No sé qué dice de mí el BCRA ni en qué situación estoy.</li>
-    <li>Mis ventas del balance no coinciden con las del IVA y no sé explicarlo.</li>
+    <li><mark>Mis ventas del balance no coinciden con las del IVA y no sé explicarlo.</mark></li>
     <li>La deuda que informo no es la misma que muestra el banco.</li>
     <li>Cada año armo la carpeta de cero y siempre falta algo.</li>
     <li>No sé cuánto puedo pagar de cuota antes de pedir un préstamo.</li>
@@ -116,6 +142,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div class="card tile"><span class="v">1 a 5</span>las situaciones del BCRA. Con la 1 se abre casi cualquier crédito; de la 3 en adelante, casi ninguno.</div>
   </div>
   <p class="mono" style="margin-top:14px">BCRA, Clasificación de deudores · Ley 25.730 · Ley 24.467. Todas enlazadas en el libro.</p>
+</div></section>
+
+<section id="deseo" class="deseo"><div class="wrap dos">
+  <div>
+    <p class="k">Cuando la carpeta está en orden</p>
+    <h2>El banco te dice que sí <em>y vos sabés por qué.</em></h2>
+    <p>Llegás con los números cruzados, sabés qué te van a preguntar y tenés la respuesta.</p>
+  </div>
+  <ul class="check">
+    <li>Sabés en qué situación te tiene el BCRA antes de entrar al banco.</li>
+    <li>Las ventas del balance, del IVA y del formulario cuentan la misma historia.</li>
+    <li>Pedís la cuota que podés pagar, no la que te ofrecen.</li>
+    <li>La carpeta del año que viene se arma en una tarde, no en un mes.</li>
+    <li>Dejás de esperar el llamado del oficial con miedo a que falte algo.</li>
+  </ul>
 </div></section>
 
 <section id="metodo"><div class="wrap">
@@ -162,6 +203,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="card"><p class="mono">"Casi nunca el problema está en el formulario. Está en los papeles que lo alimentan, y el banco los tiene todos."</p></div>
 </div></section>
 
+<section id="repaso" class="repaso"><div class="wrap">
+  <p class="k">Antes de decidir</p>
+  <h2>Dos caminos para el próximo pedido de crédito</h2>
+  <div class="dos">
+    <div class="card antes"><h3>Si seguís como hasta ahora</h3><ul><li>armás la carpeta de cero y algo falta;</li><li>el banco ve una cifra en los libros y otra en el BCRA, y te baja el cupo;</li><li>pedís una cuota que después no podés pagar.</li></ul></div>
+    <div class="card despues"><h3>Con el método del libro</h3><ul><li>los papeles coinciden antes de que el analista los mire;</li><li>sabés tu capacidad de pago y qué garantía ofrecer;</li><li>la carpeta queda armada para el año que viene.</li></ul></div>
+  </div>
+</div></section>
+
 <section id="comprar"><div class="wrap dos" style="align-items:center">
   <div>
     <p class="k">El libro</p>
@@ -170,6 +220,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <p>Edición 2026, 131 páginas. Lo recibís <b>en el momento</b>, apenas se acredita el pago, en un PDF de uso personal. Garantía de <span data-garantia>7</span> días.</p>
     <p><a class="btn" data-buy href="#" target="_blank" rel="noopener"><span data-cta>Comprar ahora</span> →</a></p>
     <p class="nota" data-nota>Pagás en pesos con Mercado Pago, hasta en cuotas.</p>
+    <div class="sello"><svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--stamp)"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><text x="50" y="47" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,Impact,sans-serif" font-weight="800" font-size="30">7</text><text x="50" y="64" text-anchor="middle" fill="#fff" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="11">DÍAS DE</text><text x="50" y="77" text-anchor="middle" fill="#fff" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="11">GARANTÍA</text></svg><p style="margin:0">Si en <span data-garantia>7</span> días el libro no te sirve, escribinos y te devolvemos el dinero.</p></div>
   </div>
   <div class="card">
     <h3>En el checkout vas a ver una opción aparte</h3>
@@ -225,6 +276,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     if (a.getAttribute('href') === '#comprar') { a.addEventListener('click', () => track('InitiateCheckout', {destino: 'seccion'})); return; }
     a.href = destino; a.addEventListener('click', () => track(ev));
   });
+  // carrusel de páginas (clase de Magalí): pasa solo cada 3,5 s; se puede pausar o pasar a mano
+  const car = document.querySelector('[data-carr]');
+  if (car) {
+    let on = true; const btn = document.querySelector('[data-carr-play]');
+    const paso = d => { const w = car.firstElementChild.getBoundingClientRect().width + 14; const fin = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4; car.scrollTo({left: d > 0 && fin ? 0 : car.scrollLeft + d * w, behavior: 'smooth'}); };
+    setInterval(() => { if (on) paso(1); }, 3500);
+    btn.onclick = () => { on = !on; btn.textContent = on ? 'Pausar' : 'Reanudar'; };
+    document.querySelector('[data-carr-prev]').onclick = () => { on = false; btn.textContent = 'Reanudar'; paso(-1); };
+    document.querySelector('[data-carr-next]').onclick = () => { on = false; btn.textContent = 'Reanudar'; paso(1); };
+    car.addEventListener('touchstart', () => { on = false; btn.textContent = 'Reanudar'; }, {passive: true});
+  }
 })();
 </script>
 </body>
