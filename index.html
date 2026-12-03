@@ -158,6 +158,22 @@ footer a{color:var(--ink2)}
   .calc input[type=range]{height:44px}
   video{width:auto;max-width:100%;max-height:68vh;margin-inline:auto}
 }
+.carr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;margin-top:22px}
+.carr figure{flex:0 0 72%;max-width:300px;scroll-snap-align:center;margin:0}
+.carr img{width:100%;height:auto;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.5);display:block}
+.carr figcaption{font:500 12px var(--m);color:var(--ink3);margin-top:6px}
+.carr-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:12px var(--m);color:var(--ink3)}
+.carr-ctl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 14px var(--s);cursor:pointer}
+.dolor{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--ink2)}
+.dolor li{padding-left:28px;position:relative}
+.dolor li::before{content:"✕";position:absolute;left:0;color:var(--coral);font-family:var(--m)}
+.deseo-l li::before{content:"✓";color:var(--fluo)}
+mark{background:rgba(255,107,107,.18);color:var(--ink);padding:0 3px;border-radius:3px}
+.repaso .dos{align-items:stretch}.repaso .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.repaso .card h3{margin-bottom:8px}.repaso .antes{border-left:4px solid var(--coral)}.repaso .despues{border-left:4px solid var(--fluo)}
+.repaso ul{margin:0;padding-left:18px;color:var(--ink2)}
+.sello{display:flex;gap:14px;align-items:center;justify-content:center;margin:16px auto 0;max-width:460px;text-align:left}
+.sello svg{flex:0 0 84px}.sello p{margin:0;font-size:14.5px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -204,6 +220,24 @@ footer a{color:var(--ink2)}
   </div>
 </div></section>
 
+<section id="adentro"><div class="wrap">
+  <div class="eyebrow">Así es por dentro</div>
+  <h2 style="margin-top:10px">Tablas, calculadoras <em>y tu plan de 30 días.</em></h2>
+  <div class="carr" data-carr>
+    <figure><img src="paginas/pag-06.jpg" width="714" height="1011" alt="Página 6: tabla de markup contra margen real"><figcaption>Pág. 6 · markup contra margen real, en una tabla</figcaption></figure>
+    <figure><img src="paginas/pag-11.jpg" width="714" height="1011" loading="lazy" alt="Página 11: gráfico del punto de equilibrio"><figcaption>Pág. 11 · tu punto de equilibrio, en un gráfico</figcaption></figure>
+    <figure><img src="paginas/pag-26.jpg" width="714" height="1011" loading="lazy" alt="Página 26: tablero de control del emprendedor"><figcaption>Pág. 26 · el tablero de control de cada mes</figcaption></figure>
+    <figure><img src="paginas/pag-23.jpg" width="714" height="1011" loading="lazy" alt="Página 23: cartel de la caja con la meta diaria"><figcaption>Pág. 23 · el cartel de la caja con tu meta del día</figcaption></figure>
+    <figure><img src="paginas/pag-36.jpg" width="714" height="1011" loading="lazy" alt="Página 36: plan de acción de 30 días"><figcaption>Pág. 36 · el plan de 30 días, tarea por tarea</figcaption></figure>
+  </div>
+  <div class="carr-ctl"><button type="button" data-carr-prev aria-label="Anterior">←</button><button type="button" data-carr-play>Pausar</button><button type="button" data-carr-next aria-label="Siguiente">→</button><span>Páginas tal como están en el PDF.</span></div>
+</div></section>
+
+<section id="te-suena"><div class="wrap dos">
+  <div><div class="eyebrow">¿Te suena?</div><h2 style="margin-top:10px">Si marcaste dos, <em>el problema es el precio</em></h2></div>
+  <ul class="dolor"><li><mark>Vendés todo el día y a fin de mes no queda plata.</mark></li><li><mark>Le ponés un porcentaje «a ojo» y no sabés cuánto ganás.</mark></li><li>Reponés mercadería y no te alcanza para el alquiler.</li><li>No sabés cuánto tenés que vender por día para cubrir los gastos.</li><li>Subís los precios cuando sube el proveedor, pero siempre llegás tarde.</li><li>No sabés qué productos te dejan plata y cuáles te la comen.</li></ul>
+</div></section>
+
 <section id="ticket"><div class="wrap dos">
   <div class="reveal">
     <div class="eyebrow">Un ejemplo real</div>
@@ -221,6 +255,11 @@ footer a{color:var(--ink2)}
     <div class="l"><span>Margen objetivo sobre la venta</span><b>30 %</b></div>
     <div class="l tot"><span>Precio de venta calculado</span><b>$ 5.360</b></div>
   </div>
+</div></section>
+
+<section id="deseo"><div class="wrap dos">
+  <div><div class="eyebrow">Cuando tenés tus 4 números</div><h2 style="margin-top:10px">Ponés el precio <em>y sabés lo que ganás.</em></h2><p class="muted">Cada mañana sabés cuánto tenés que vender y cada producto deja lo que tiene que dejar.</p></div>
+  <ul class="dolor deseo-l"><li>El margen real de cada producto, no el que creías.</li><li>Tu meta del día escrita al lado de la caja.</li><li>Precios que se actualizan con una cuenta, no con el miedo.</li><li>Plata para reponer y para pagar el alquiler a fin de mes.</li><li>Dejás de trabajar mucho para ganar poco.</li></ul>
 </div></section>
 
 <section id="aprender"><div class="wrap">
@@ -290,6 +329,15 @@ footer a{color:var(--ink2)}
   <div class="partes" id="testimoniosGrid"></div>
 </div></section>
 
+<section id="repaso" class="repaso"><div class="wrap">
+  <div class="eyebrow">Antes de decidir</div>
+  <h2 style="margin-top:10px">Dos caminos desde el próximo aumento</h2>
+  <div class="dos" style="margin-top:22px">
+    <div class="card antes"><h3>Si seguís poniendo precios a ojo</h3><ul><li>le ponés 40 % y ganás 28,6 %;</li><li>vendés mucho y te quedás sin plata para reponer;</li><li>no sabés cuánto vender por día para cubrir los gastos.</li></ul></div>
+    <div class="card despues"><h3>Con el Método de los 4 Números</h3><ul><li>calculás el precio que deja el margen que buscás;</li><li>conocés tu punto de equilibrio mensual y diario;</li><li>cada mes lo controlás en tu tablero.</li></ul></div>
+  </div>
+</div></section>
+
 <section id="comprar"><div class="wrap">
   <div style="text-align:center"><div class="eyebrow reveal">Precio de lanzamiento</div><h2 class="reveal" style="margin-top:10px">Todo el método, <em>por lo que cuesta un almuerzo</em></h2></div>
   <div class="oferta reveal">
@@ -298,7 +346,8 @@ footer a{color:var(--ink2)}
     <ul class="valor"><li>Libro PDF de 40 páginas, 14 capítulos <b>✓</b></li><li>Versión interactiva con 20 calculadoras <b>✓</b></li><li>Plan de 30 días y plantillas <b>✓</b></li><li>Cartel de la caja con tu meta diaria <b>✓</b></li><li>Actualizaciones gratis por 12 meses <b>✓</b></li></ul>
     <div class="garantias"><span>Pago único</span><span>Acceso inmediato</span><span>7 días de garantía</span></div>
     <div class="botones"><a class="btn" data-buy="principal" href="#" target="_blank" rel="noopener">Comprar ahora →</a><a class="btn ghost" data-buy="hotmart" href="#" target="_blank" rel="noopener">Pago desde el exterior (Hotmart)</a></div>
-    <p class="urgencia" style="margin-bottom:0">PDF de 40 páginas + versión interactiva con 20 calculadoras. Si en <span data-garantia>7</span> días no te sirve, te devolvemos el dinero.</p>
+    <p class="urgencia" style="margin-bottom:0">PDF de 40 páginas + versión interactiva con 20 calculadoras.</p>
+    <div class="sello"><svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--fluo)"/><circle cx="50" cy="50" r="38" fill="none" stroke="#062015" stroke-width="2" stroke-dasharray="3 3"/><text x="50" y="47" text-anchor="middle" fill="#062015" font-family="Georgia,serif" font-weight="900" font-size="30">7</text><text x="50" y="64" text-anchor="middle" fill="#062015" font-family="sans-serif" font-weight="700" font-size="11">DÍAS DE</text><text x="50" y="77" text-anchor="middle" fill="#062015" font-family="sans-serif" font-weight="700" font-size="11">GARANTÍA</text></svg><p>Si en <span data-garantia>7</span> días el libro no te sirve, escribinos y te devolvemos el dinero.</p></div>
     <p class="urgencia" id="mpLinea" hidden>Pagás con Mercado Pago: tarjeta de crédito, débito o dinero en cuenta.</p>
   </div>
 </div></section>
@@ -404,6 +453,17 @@ const CONFIG = window.CONFIG;
   // aparición al hacer scroll (desde estado visible si no hay IntersectionObserver)
   const rev = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}); rev.forEach(e => io.observe(e)); setTimeout(() => rev.forEach(e => e.classList.add('in')), 2500); } else rev.forEach(e => e.classList.add('in'));
+  // carrusel de páginas (clase de Magalí): pasa solo cada 3,5 s; se puede pausar o pasar a mano
+  const car = document.querySelector('[data-carr]');
+  if (car) {
+    let on = true; const btn = document.querySelector('[data-carr-play]');
+    const paso = d => { const w = car.firstElementChild.getBoundingClientRect().width + 14; const fin = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4; car.scrollTo({left: d > 0 && fin ? 0 : car.scrollLeft + d * w, behavior: 'smooth'}); };
+    setInterval(() => { if (on) paso(1); }, 3500);
+    btn.onclick = () => { on = !on; btn.textContent = on ? 'Pausar' : 'Reanudar'; };
+    document.querySelector('[data-carr-prev]').onclick = () => { on = false; btn.textContent = 'Reanudar'; paso(-1); };
+    document.querySelector('[data-carr-next]').onclick = () => { on = false; btn.textContent = 'Reanudar'; paso(1); };
+    car.addEventListener('touchstart', () => { on = false; btn.textContent = 'Reanudar'; }, {passive: true});
+  }
 })();
 </script>
 </body>

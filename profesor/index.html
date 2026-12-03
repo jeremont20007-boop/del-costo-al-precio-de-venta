@@ -119,6 +119,22 @@ footer a{color:var(--ink2)}
 @media (max-width:1000px){nav.links{display:none}header.nav .btn{margin-left:auto}}
 @media (max-width:860px){.hero .grid{grid-template-columns:1fr}.barra{display:flex}header.nav .btn{display:none}.autor{grid-template-columns:1fr}}
 @media (max-width:520px){.vs{grid-template-columns:1fr}.vs div+div{border-left:0;border-top:1px solid var(--line)}}
+.carr{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;margin-top:22px}
+.carr figure{flex:0 0 72%;max-width:300px;scroll-snap-align:center;margin:0}
+.carr img{width:100%;height:auto;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.5);display:block}
+.carr figcaption{font:500 12px var(--m);color:var(--ink3);margin-top:6px}
+.carr-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:12px var(--m);color:var(--ink3)}
+.carr-ctl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 14px var(--s);cursor:pointer}
+.dolor{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--ink2)}
+.dolor li{padding-left:28px;position:relative}
+.dolor li::before{content:"✕";position:absolute;left:0;color:var(--coral);font-family:var(--m)}
+.deseo-l li::before{content:"✓";color:var(--amb)}
+mark{background:rgba(255,107,107,.18);color:var(--ink);padding:0 3px;border-radius:3px}
+.repaso .dos{align-items:stretch}.repaso .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.repaso .card h3{margin-bottom:8px}.repaso .antes{border-left:4px solid var(--coral)}.repaso .despues{border-left:4px solid var(--amb)}
+.repaso ul{margin:0;padding-left:18px;color:var(--ink2)}
+.sello{display:flex;gap:14px;align-items:center;justify-content:center;margin:16px auto 0;max-width:460px;text-align:left}
+.sello svg{flex:0 0 84px}.sello p{margin:0;font-size:14.5px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -144,6 +160,19 @@ footer a{color:var(--ink2)}
   <img class="tapa" src="tapa.jpg" width="640" height="1024" alt="Tapa del libro Profesor de Infoproductos: Vendiste el curso. ¿Y ahora?">
 </div></section>
 
+<section id="adentro"><div class="wrap">
+  <div class="eyebrow">Así es por dentro</div>
+  <h2 style="margin-top:10px">Talleres, plantillas <em>y casos reales.</em></h2>
+  <div class="carr" data-carr>
+    <figure><img src="pag-19.jpg" width="714" height="1010" alt="Página 19: diseño inverso, del resultado a la clase"><figcaption>Pág. 19 · diseño inverso: del resultado a la clase</figcaption></figure>
+    <figure><img src="pag-47.jpg" width="714" height="1010" loading="lazy" alt="Página 47: recuadro De mi cuaderno"><figcaption>Pág. 47 · un recuadro «De mi cuaderno»</figcaption></figure>
+    <figure><img src="pag-11.jpg" width="714" height="1010" loading="lazy" alt="Página 11: taller del capítulo 2"><figcaption>Pág. 11 · un taller para aplicar a tu curso</figcaption></figure>
+    <figure><img src="pag-27.jpg" width="714" height="1010" loading="lazy" alt="Página 27: cuadro de métodos de enseñanza"><figcaption>Pág. 27 · explicar, mostrar, hacer</figcaption></figure>
+    <figure><img src="pag-59.jpg" width="714" height="1010" loading="lazy" alt="Página 59: taller de revisión de la promesa"><figcaption>Pág. 59 · revisá tu promesa paso a paso</figcaption></figure>
+  </div>
+  <div class="carr-ctl"><button type="button" data-carr-prev aria-label="Anterior">←</button><button type="button" data-carr-play>Pausar</button><button type="button" data-carr-next aria-label="Siguiente">→</button><span>Páginas tal como están en el PDF.</span></div>
+</div></section>
+
 <section id="problema"><div class="wrap dos">
   <div>
     <div class="eyebrow">El problema que nadie te cuenta</div>
@@ -157,6 +186,11 @@ footer a{color:var(--ink2)}
   </div>
 </div></section>
 
+<section id="te-suena"><div class="wrap dos">
+  <div><div class="eyebrow">¿Te suena?</div><h2 style="margin-top:10px">Si te pasa alguna, <em>el problema no es el marketing</em></h2></div>
+  <ul class="dolor"><li><mark>Vendés el curso y la mayoría no pasa del módulo 2.</mark></li><li><mark>Tus alumnos no dejan testimonio porque no llegaron al final.</mark></li><li>Grabaste horas de clase y no sabés si alguien aprendió algo.</li><li>Te piden reembolso y no entendés en qué falló.</li><li>Lanzás un segundo producto y no lo compran los mismos alumnos.</li><li>Sabés mucho de tu tema, pero nunca estudiaste cómo se enseña.</li></ul>
+</div></section>
+
 <section id="aprender"><div class="wrap">
   <div class="eyebrow">Después de leerlo</div>
   <h2 style="margin-top:10px">Qué vas a poder hacer con <em>tu curso</em></h2>
@@ -168,6 +202,11 @@ footer a{color:var(--ink2)}
     <div><b>5</b><span>Evaluar sin examinar: rúbricas y devoluciones que ayudan a avanzar.</span></div>
     <div><b>6</b><span>Acompañar al alumno para que no abandone, y mejorar el curso con lo que aprendés.</span></div>
   </div>
+</div></section>
+
+<section id="deseo"><div class="wrap dos">
+  <div><div class="eyebrow">Cuando el curso está bien diseñado</div><h2 style="margin-top:10px">El alumno termina <em>y vuelve.</em></h2><p class="muted">Diseñás una vez y el curso trabaja para vos, alumno tras alumno.</p></div>
+  <ul class="dolor deseo-l"><li>Tus alumnos llegan a la última clase y lo pueden hacer solos.</li><li>Los testimonios aparecen sin que los pidas tres veces.</li><li>El segundo producto lo compran los mismos que terminaron el primero.</li><li>Sabés qué mejorar en cada clase porque lo medís.</li><li>Dejás de grabar de nuevo todo cada vez que algo no funciona.</li></ul>
 </div></section>
 
 <section id="indice"><div class="wrap">
@@ -219,6 +258,15 @@ footer a{color:var(--ink2)}
   </div>
 </div></section>
 
+<section id="repaso" class="repaso"><div class="wrap">
+  <div class="eyebrow">Antes de decidir</div>
+  <h2 style="margin-top:10px">Dos caminos para tu próximo curso</h2>
+  <div class="dos" style="margin-top:22px">
+    <div class="card antes"><h3>Si lo armás como hasta ahora</h3><ul><li>el marketing trae alumnos que abandonan;</li><li>sin alumnos que terminen, no hay testimonios ni recomendaciones;</li><li>cada reembolso te deja sin saber qué falló.</li></ul></div>
+    <div class="card despues"><h3>Con el método del libro</h3><ul><li>diseñás desde el resultado del alumno hacia cada clase;</li><li>acompañás para que no abandone;</li><li>el curso mejora con cada cohorte.</li></ul></div>
+  </div>
+</div></section>
+
 <section id="comprar"><div class="wrap">
   <div style="text-align:center"><div class="eyebrow">El libro completo</div><h2 style="margin-top:10px">Tu próximo curso, <em>diseñado para que lo terminen</em></h2></div>
   <div class="oferta">
@@ -227,7 +275,8 @@ footer a{color:var(--ink2)}
     <ul class="valor"><li>Libro PDF de 69 páginas, 16 capítulos <b>✓</b></li><li>Versión interactiva con panel "Mi curso" <b>✓</b></li><li>16 talleres con plantillas <b>✓</b></li><li>Plan de 30 días para tu primer curso <b>✓</b></li><li>Capítulos de consumidor e impuestos en Argentina <b>✓</b></li></ul>
     <div class="garantias"><span>Pago único</span><span>Acceso inmediato</span><span><span data-garantia>7</span> días de garantía</span></div>
     <p style="margin-top:20px"><a class="btn" data-buy href="#" target="_blank" rel="noopener"><span data-cta>Comprar ahora</span> →</a></p>
-    <p class="nota" style="margin-bottom:0" data-nota>Si en <span data-garantia>7</span> días no te sirve, te devolvemos el dinero. Precio final con impuestos incluidos.</p>
+    <div class="sello"><svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--amb)"/><circle cx="50" cy="50" r="38" fill="none" stroke="#1A1204" stroke-width="2" stroke-dasharray="3 3"/><text x="50" y="47" text-anchor="middle" fill="#1A1204" font-family="Georgia,serif" font-weight="900" font-size="30">7</text><text x="50" y="64" text-anchor="middle" fill="#1A1204" font-family="sans-serif" font-weight="700" font-size="11">DÍAS DE</text><text x="50" y="77" text-anchor="middle" fill="#1A1204" font-family="sans-serif" font-weight="700" font-size="11">GARANTÍA</text></svg><p>Si en <span data-garantia>7</span> días el libro no te sirve, escribinos y te devolvemos el dinero.</p></div>
+    <p class="nota" style="margin-bottom:0" data-nota>Precio final con impuestos incluidos.</p>
   </div>
 </div></section>
 
@@ -275,6 +324,17 @@ footer a{color:var(--ink2)}
     if (a.getAttribute('href') === '#comprar') { a.addEventListener('click', () => track('InitiateCheckout', {destino: 'seccion'})); return; }
     a.href = destino; a.addEventListener('click', () => track(ev));
   });
+  // carrusel de páginas (clase de Magalí): pasa solo cada 3,5 s; se puede pausar o pasar a mano
+  const car = document.querySelector('[data-carr]');
+  if (car) {
+    let on = true; const btn = document.querySelector('[data-carr-play]');
+    const paso = d => { const w = car.firstElementChild.getBoundingClientRect().width + 14; const fin = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4; car.scrollTo({left: d > 0 && fin ? 0 : car.scrollLeft + d * w, behavior: 'smooth'}); };
+    setInterval(() => { if (on) paso(1); }, 3500);
+    btn.onclick = () => { on = !on; btn.textContent = on ? 'Pausar' : 'Reanudar'; };
+    document.querySelector('[data-carr-prev]').onclick = () => { on = false; btn.textContent = 'Reanudar'; paso(-1); };
+    document.querySelector('[data-carr-next]').onclick = () => { on = false; btn.textContent = 'Reanudar'; paso(1); };
+    car.addEventListener('touchstart', () => { on = false; btn.textContent = 'Reanudar'; }, {passive: true});
+  }
 })();
 </script>
 </body>
