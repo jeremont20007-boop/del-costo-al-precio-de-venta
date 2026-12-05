@@ -179,7 +179,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </div>
 </div></section>
 
-<section data-app-block hidden style="background:var(--white)"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center">
+<section id="app" data-app-block hidden style="background:var(--white)"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center">
   <div>
     <div class="pill">Producto aparte · suscripción · <span data-app>$ 4.990</span> por mes</div>
     <h3 style="font-size:32px;margin:12px 0 8px">App Rutina de los baches</h3>
@@ -255,6 +255,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   $$('[data-buy-video]').forEach(a => { if (!C.videotecaUrl) { a.hidden = true; return; } a.href = C.videotecaUrl; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track('InitiateCheckout', {content_name: 'Videoteca de la rutina', value: Number(C.precioVideoteca.replace(/\./g, ''))})); });
   $$('[data-app]').forEach(e => e.textContent = '$ ' + (C.precioApp || ''));
   if (C.appUrl) $$('[data-app-block]').forEach(s => s.hidden = false);
+  if (C.appUrl && location.hash === '#app') { const ap = document.getElementById('app'); if (ap) setTimeout(() => ap.scrollIntoView(), 50); }
   $$('[data-buy-app]').forEach(a => { a.href = C.appUrl || '#'; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track('InitiateCheckout', {content_name: 'App Rutina de los baches', value: Number((C.precioApp || '0').replace(/\./g, ''))})); });
   $$('[data-buy]').forEach(a => { a.href = destino; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => track(ev)); });
 })();

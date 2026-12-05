@@ -47,6 +47,10 @@ footer a{color:inherit}
     <p>Comé y entrená en los baches de 10 minutos de tu home office.</p>
   </header>
   <div class="list">
+    <a class="card orange" id="app" href="../baches/?utm_source=instagram&utm_medium=bio&utm_campaign=jingle#app">
+      <div class="ico">APP</div>
+      <div><span class="pill">7 días gratis</span><b>App Rutina de los baches</b><small>Tu bache de 10 minutos guiado en el celular: el bloque del día, el cronómetro, un plan de 8 semanas y tu avance.</small><span class="p">Probala gratis →</span></div>
+    </a>
     <a class="card" href="../recetario/?utm_source=instagram&utm_medium=bio&utm_campaign=perfil">
       <img src="../recetario/tapa.jpg" alt="Tapa del Recetario de los baches" width="84" height="134">
       <div><b>Recetario de los baches</b><small>Cocinás 90 minutos el domingo y cada comida se arma en 10. 30 recetas con la proteína de cada una.</small><span class="p">Ver el recetario →</span></div>
@@ -59,10 +63,6 @@ footer a{color:inherit}
       <div class="ico" style="font-size:24px;text-align:center;line-height:1">2<br>LIBROS</div>
       <div><b>Los dos libros</b><small>Comé y entrená en los baches: el recetario y la rutina juntos.</small><span class="p">Ver el combo →</span></div>
     </a>
-    <a class="card soon" id="app" href="#">
-      <div class="ico">APP</div>
-      <div><span class="pill">Muy pronto</span><b>App de ejercicios</b><small>La rutina en tu celular: el bloque del día, el cronómetro y tu avance. Dejanos tu WhatsApp y te avisamos cuando salga.</small><span class="p">Avisame →</span></div>
-    </a>
   </div>
   <footer>Rutina de los baches · Neuquén, Argentina · <a href="../recetario/terminos.html">Términos</a> · <a href="../recetario/privacidad.html">Privacidad</a></footer>
 </div>
@@ -70,9 +70,7 @@ footer a{color:inherit}
 (function(){
   const C=window.CONFIG||{};
   const a=document.getElementById('app');
-  a.href='https://wa.me/'+C.leadWhatsApp+'?text='+encodeURIComponent('Hola, quiero que me avisen cuando salga la app de Rutina de los baches.');
-  a.target='_blank'; a.rel='noopener';
-  if(C.metaPixelId){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',C.metaPixelId);fbq('track','PageView');a.addEventListener('click',()=>fbq('track','Lead',{content_name:'App lista de espera'}));}
+  if(C.metaPixelId){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',C.metaPixelId);fbq('track','PageView');a.addEventListener('click',()=>fbq('track','ViewContent',{content_name:'App Rutina de los baches'}));}
 })();
 </script>
 </body>
