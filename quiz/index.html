@@ -244,8 +244,8 @@ main{padding-block:clamp(24px,5vw,56px)}
 (function(){
   const C = window.CONFIG || {};
   const $ = id => document.getElementById(id);
-  const pesos = n => '$00a0' + (Math.round(n * 10) / 10).toLocaleString('es-AR', {minimumFractionDigits: 0, maximumFractionDigits: 1});
-  const pct = n => (Math.round(n * 10) / 10).toLocaleString('es-AR', {maximumFractionDigits: 1}) + '00a0%';
+  const pesos = n => '$ ' + (Math.round(n * 10) / 10).toLocaleString('es-AR', {minimumFractionDigits: 0, maximumFractionDigits: 1});
+  const pct = n => (Math.round(n * 10) / 10).toLocaleString('es-AR', {maximumFractionDigits: 1}) + ' %';
   const ev = (n, d) => { try { if (window.fbq) fbq('trackCustom', n, Object.assign({pagina: '/quiz/'}, d || {})); } catch(_){} };
 
   // Orden de pantallas (SPIN: situación, problema, implicancia, necesidad)
