@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Tu precio te deja ganancia? · diagnóstico gratis en 2 minutos</title>
+<meta name="description" content="10 preguntas sobre cómo ponés tus precios. Al final, tu diagnóstico con tus propios números: cuánto margen te queda de verdad después de la comisión y del último aumento.">
+<meta property="og:title" content="¿Tu precio te deja ganancia?">
+<meta property="og:description" content="Si le sumás el 30 % al costo, no ganás el 30 %. Hacé el diagnóstico en 2 minutos y mirá cuánto te queda de verdad.">
+<meta property="og:image" content="https://jeremont20007-boop.github.io/del-costo-al-precio-de-venta/og.png">
+<meta name="theme-color" content="#0A1411">
+<link rel="canonical" href="https://jeremont20007-boop.github.io/del-costo-al-precio-de-venta/quiz/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1411'/%3E%3Cpath d='M8 52 L56 14' stroke='%235EFFB2' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M8 40 L56 24' stroke='%23FF5C7A' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='36' cy='30' r='6' fill='%23F5FF5C'/%3E%3C/svg%3E">
+<script src="../config.js"></script>
+<script src="../embudo.js" data-pixel="1944695516199310"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../base.css">
+<style>
+main{padding-block:clamp(24px,5vw,56px)}
+.barra{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.barra i{display:block;height:100%;width:0;background:var(--fluo);transition:width .3s}
+.paso-n{font-family:var(--m);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.pantalla{display:none}
+.pantalla.on{display:block;animation:entra .25s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pantalla h2{margin-top:14px;font-size:clamp(24px,4.4vw,34px)}
+.ops{display:grid;gap:10px;margin-top:18px}
+.ops button{font:inherit;font-size:16.5px;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.ops button:hover,.ops button:focus-visible{border-color:var(--fluo);background:#132a23}
+.ops button small{display:block;color:var(--ink3);font-size:13.5px;margin-top:2px}
+.ops.dos{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.otro{display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.otro input{font:inherit;font-family:var(--m);font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:120px}
+.atras{background:none;border:0;color:var(--ink3);font:inherit;font-size:14px;cursor:pointer;padding:6px 0;margin-top:16px}
+.atras:hover{color:var(--ink)}
+.cuenta{font-family:var(--m);font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:14px;color:var(--ink2)}
+.cuenta div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.cuenta div b{font-weight:600}
+.cuenta .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}
+.cuenta .tot b{color:var(--fluo)}.cuenta .mal b{color:var(--coral)}
+.grande{font-family:var(--f);font-weight:900;font-size:clamp(44px,10vw,72px);line-height:1;margin:14px 0 4px}
+.grande.r{color:var(--coral)}.grande.a{color:var(--amar)}.grande.v{color:var(--fluo)}
+.semaforo{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.luz{width:30px;height:30px;border-radius:50%;flex:none}
+.luz.v{background:var(--fluo);box-shadow:0 0 18px rgba(94,255,178,.6)}.luz.a{background:var(--amar);box-shadow:0 0 18px rgba(245,255,92,.5)}.luz.r{background:var(--coral);box-shadow:0 0 18px rgba(255,92,122,.5)}
+.hallazgos{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.hallazgos li{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:0 10px 10px 0;padding:12px 14px;max-width:none}
+.hallazgos li.okk{border-left-color:var(--fluo)}
+.oferta{border-color:rgba(94,255,178,.45)}
+.oferta ul{padding-left:20px;margin:10px 0}
+.precio{font-family:var(--f);font-weight:900;font-size:34px;color:var(--ink)}
+.garantia{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink2);margin-top:12px}
+@media (max-width:480px){
+  .acciones .btn{white-space:normal;text-align:center;flex:1 1 100%}
+  .ops.dos{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../">Montenegro &amp; Asociados<small>Del Costo al Precio de Venta</small></a>
+  <a class="btn sm ghost" href="../calculadora/" data-calc>Calculadora</a>
+</div></header>
+
+<main><div class="wrap">
+  <div id="progreso" hidden>
+    <div class="paso-n" id="pasoN"></div>
+    <div class="barra"><i id="barraI"></i></div>
+  </div>
+
+  <!-- 0 · Portada -->
+  <section class="pantalla on" data-p="inicio">
+    <div class="eyebrow">Diagnóstico gratis · 2 minutos · sin registro</div>
+    <h1 style="margin-top:12px">¿Tu precio te deja <em>ganancia</em>… o solo te deja vender?</h1>
+    <p style="font-size:19px">10 preguntas sobre cómo ponés tus precios. Al final te mostramos, con tus propios números, cuánto margen te queda de verdad después de la comisión del cobro y del último aumento del proveedor.</p>
+    <div class="acciones"><button class="btn" id="empezar">Empezar el diagnóstico →</button></div>
+    <p class="legal" style="margin-top:14px">No pedimos mail ni teléfono. Las respuestas quedan en tu celular. Es una guía orientativa, no reemplaza el asesoramiento de tu contador.</p>
+  </section>
+
+  <!-- S1 -->
+  <section class="pantalla" data-p="rubro" data-etapa="Tu negocio">
+    <h2>¿Qué tipo de negocio tenés?</h2>
+    <div class="ops" data-campo="rubro">
+      <button data-v="almacen">Almacén, kiosco o despensa</button>
+      <button data-v="gastro">Gastronomía o comida para vender</button>
+      <button data-v="ropa">Ropa, calzado o regalería</button>
+      <button data-v="ferreteria">Ferretería, corralón o repuestos</button>
+      <button data-v="otro">Otro comercio</button>
+    </div>
+  </section>
+
+  <!-- S2 -->
+  <section class="pantalla" data-p="iva" data-etapa="Tu negocio">
+    <h2>¿Cómo estás frente a ARCA?</h2>
+    <div class="ops" data-campo="iva">
+      <button data-v="mono">Monotributista</button>
+      <button data-v="ri">Responsable Inscripto<small>cobrás y pagás IVA</small></button>
+      <button data-v="nose">No estoy seguro</button>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section class="pantalla" data-p="metodo" data-etapa="Cómo ponés el precio">
+    <h2>¿Cómo ponés el precio de un producto?</h2>
+    <div class="ops" data-campo="metodo">
+      <button data-v="suma">Le sumo un porcentaje al costo</button>
+      <button data-v="compe">Miro lo que cobra la competencia</button>
+      <button data-v="sugerido">Uso el precio sugerido del proveedor</button>
+      <button data-v="margen">Calculo el margen sobre el precio de venta</button>
+    </div>
+  </section>
+
+  <!-- S4 -->
+  <section class="pantalla" data-p="pct" data-etapa="Cómo ponés el precio">
+    <h2 id="pctT">¿Qué porcentaje le sumás al costo?</h2>
+    <div class="ops dos" data-campo="pct">
+      <button data-v="15">15 %</button><button data-v="20">20 %</button><button data-v="25">25 %</button>
+      <button data-v="30">30 %</button><button data-v="40">40 %</button><button data-v="50">50 %</button>
+    </div>
+    <div class="otro"><input id="pctOtro" inputmode="decimal" placeholder="otro %" aria-label="Otro porcentaje"><button class="btn sm ghost" id="pctOk">Seguir</button></div>
+  </section>
+
+  <!-- P5 -->
+  <section class="pantalla" data-p="cobro" data-etapa="Lo que se come el margen">
+    <h2>¿Cómo te paga la mayoría de tus clientes?</h2>
+    <div class="ops" data-campo="cobro" id="opsCobro"></div>
+  </section>
+
+  <!-- P6 -->
+  <section class="pantalla" data-p="actualiza" data-etapa="Lo que se come el margen">
+    <h2>¿Cada cuánto actualizás tus precios?</h2>
+    <div class="ops" data-campo="actualiza">
+      <button data-v="factura">Cada vez que llega una factura con aumento</button>
+      <button data-v="mes">Una vez por mes, más o menos</button>
+      <button data-v="acuerdo">Cuando me acuerdo o cuando veo que no me alcanza</button>
+      <button data-v="nunca">Casi nunca, me da miedo perder clientes</button>
+    </div>
+  </section>
+
+  <!-- PARADA 1 -->
+  <section class="pantalla" data-p="parada1" data-etapa="Primera cuenta">
+    <div class="eyebrow">Hagamos la primera cuenta con lo que contaste</div>
+    <h2 id="p1T"></h2>
+    <div class="cuenta" id="p1C"></div>
+    <p id="p1P"></p>
+    <div class="acciones"><button class="btn" data-sig>Seguir →</button></div>
+  </section>
+
+  <!-- P7 -->
+  <section class="pantalla" data-p="aumento" data-etapa="El último aumento">
+    <h2>¿Cuánto te aumentó tu proveedor principal la última vez?</h2>
+    <div class="ops dos" data-campo="aumento">
+      <button data-v="3">Hasta 3 %</button><button data-v="6">Alrededor de 6 %</button>
+      <button data-v="10">Alrededor de 10 %</button><button data-v="15">15 % o más</button>
+      <button data-v="0">No me aumentó</button><button data-v="nose">No sé</button>
+    </div>
+  </section>
+
+  <!-- I8 -->
+  <section class="pantalla" data-p="finmes" data-etapa="Qué te pasa a fin de mes">
+    <h2>A fin de mes, después de pagar todo, ¿te queda plata?</h2>
+    <div class="ops" data-campo="finmes">
+      <button data-v="si">Sí, casi siempre</button>
+      <button data-v="aveces">Algunos meses sí, otros no</button>
+      <button data-v="no">No, y no entiendo por qué si vendo bien</button>
+      <button data-v="nose">No sé, no lo separo de mi plata</button>
+    </div>
+  </section>
+
+  <!-- I9 -->
+  <section class="pantalla" data-p="equilibrio" data-etapa="Qué te pasa a fin de mes">
+    <h2>¿Sabés cuánto tenés que vender por día para cubrir alquiler, luz y sueldos?</h2>
+    <div class="ops" data-campo="equilibrio">
+      <button data-v="si">Sí, tengo el número</button>
+      <button data-v="masomenos">Más o menos, a ojo</button>
+      <button data-v="no">No, nunca lo calculé</button>
+    </div>
+  </section>
+
+  <!-- PARADA 2 -->
+  <section class="pantalla" data-p="parada2" data-etapa="Segunda cuenta">
+    <div class="eyebrow">Ahora sumemos el aumento</div>
+    <h2 id="p2T"></h2>
+    <div class="cuenta" id="p2C"></div>
+    <p id="p2P"></p>
+    <div class="acciones"><button class="btn" data-sig>Seguir →</button></div>
+  </section>
+
+  <!-- N10 -->
+  <section class="pantalla" data-p="necesidad" data-etapa="Lo que necesitás">
+    <h2>Si mañana tuvieras una sola herramienta, ¿cuál te serviría más?</h2>
+    <div class="ops" data-campo="necesidad">
+      <button data-v="formula">Una fórmula clara para poner el precio de góndola</button>
+      <button data-v="aumento">Saber qué hacer cada vez que me aumentan</button>
+      <button data-v="equilibrio">Saber cuánto vender por día para no perder</button>
+      <button data-v="todo">Las tres cosas, en orden</button>
+    </div>
+  </section>
+
+  <!-- DIAGNÓSTICO -->
+  <section class="pantalla" data-p="diagnostico">
+    <div class="eyebrow">Tu diagnóstico</div>
+    <h1 style="margin-top:10px" id="dT"></h1>
+    <div class="semaforo"><span class="luz" id="dLuz"></span><div><b id="dEstado"></b><div class="legal" id="dEstadoS"></div></div></div>
+    <p class="paso-n" style="margin-top:22px">De cada $ 100 que cobrás, te quedan de margen</p>
+    <div class="grande" id="dMargen"></div>
+    <p id="dMargenS" class="legal"></p>
+    <h2>Lo que encontramos</h2>
+    <ul class="hallazgos" id="dHall"></ul>
+
+    <div class="card oferta">
+      <div class="eyebrow">El paso siguiente</div>
+      <h2 style="margin-top:8px">Del Costo al Precio de Venta</h2>
+      <p id="dPor"></p>
+      <ul>
+        <li>La fórmula del precio de góndola con IVA, comisión e Ingresos Brutos, con ejemplos de almacén.</li>
+        <li>Qué hacer el día que te llega la factura con aumento (y cuánto perdés cada semana que esperás).</li>
+        <li>El punto de equilibrio: cuánto vender por día para cubrir los gastos fijos.</li>
+      </ul>
+      <div class="precio" id="dPrecio"></div>
+      <p class="legal" id="dBump"></p>
+      <div class="acciones">
+        <a class="btn" id="dComprar" href="../#comprar">Quiero el libro →</a>
+        <a class="btn ghost" href="../calculadora/" data-calc>Probar la calculadora gratis</a>
+      </div>
+      <div class="garantia"><span aria-hidden="true">🛡️</span><span><b>Garantía de <span id="dDias">7</span> días.</b> Si no era lo que esperabas, pedís el reembolso desde la misma plataforma y se te devuelve el total. También podés usar el <a href="../arrepentimiento.html">botón de arrepentimiento</a>.</span></div>
+    </div>
+    <div class="acciones no-print">
+      <a class="btn wa sm" id="dWa" href="#" target="_blank" rel="noopener" hidden>Consultar por WhatsApp</a>
+      <button class="atras" id="rehacer">↺ Hacer de nuevo el diagnóstico</button>
+    </div>
+    <p class="legal" style="margin-top:18px">Las cuentas salen de tus respuestas y son orientativas: no incluyen gastos fijos ni impuestos que no nos contaste. Para tu caso puntual, consultá con tu contador.</p>
+  </section>
+
+  <button class="atras" id="atras" hidden>← Volver</button>
+</div></main>
+
+<footer><div class="wrap">
+  <span>Montenegro &amp; Asociados · Neuquén, Argentina</span>
+  <span><a href="../">El libro</a> · <a href="../arrepentimiento.html">Botón de arrepentimiento</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos</a></span>
+</div></footer>
+
+<script>
+(function(){
+  const C = window.CONFIG || {};
+  const $ = id => document.getElementById(id);
+  const pesos = n => '$00a0' + (Math.round(n * 10) / 10).toLocaleString('es-AR', {minimumFractionDigits: 0, maximumFractionDigits: 1});
+  const pct = n => (Math.round(n * 10) / 10).toLocaleString('es-AR', {maximumFractionDigits: 1}) + '00a0%';
+  const ev = (n, d) => { try { if (window.fbq) fbq('trackCustom', n, Object.assign({pagina: '/quiz/'}, d || {})); } catch(_){} };
+
+  // Orden de pantallas (SPIN: situación, problema, implicancia, necesidad)
+  const ORDEN = ['inicio','rubro','iva','metodo','pct','cobro','actualiza','parada1','aumento','finmes','equilibrio','parada2','necesidad','diagnostico'];
+  const PREG = ORDEN.filter(p => !/inicio|parada|diagnostico/.test(p)).length; // 10
+  const pant = {}; document.querySelectorAll('.pantalla').forEach(s => pant[s.dataset.p] = s);
+  const R = {}; let i = 0; const hist = [];
+
+  // Medios de cobro desde CONFIG (mismas comisiones que la calculadora)
+  const COM = (C.comisiones && C.comisiones.length) ? C.comisiones : [{id:'efectivo',nombre:'Efectivo o transferencia',pct:0},{id:'credito',nombre:'Tarjeta de crédito',pct:3.5}];
+  $('opsCobro').innerHTML = COM.map(c => `<button data-v="${c.id}">${c.nombre}<small>${c.pct ? 'comisión orientativa ' + pct(c.pct) : 'sin comisión'}</small></button>`).join('');
+
+  function ir(n, atras){
+    if (!atras) hist.push(i);
+    i = n;
+    const p = ORDEN[i];
+    Object.values(pant).forEach(s => s.classList.remove('on'));
+    if (p === 'parada1') parada1();
+    if (p === 'parada2') parada2();
+    if (p === 'diagnostico') diagnostico();
+    if (p === 'pct') $('pctT').textContent = R.metodo === 'suma' ? '¿Qué porcentaje le sumás al costo?' : '¿Qué porcentaje creés que ganás sobre el costo?';
+    pant[p].classList.add('on');
+    const hechas = ORDEN.slice(0, i).filter(x => !/inicio|parada|diagnostico/.test(x)).length;
+    $('progreso').hidden = p === 'inicio' || p === 'diagnostico';
+    $('pasoN').textContent = (pant[p].dataset.etapa || '') + ' · ' + Math.min(hechas + (/parada/.test(p) ? 0 : 1), PREG) + ' de ' + PREG;
+    $('barraI').style.width = (hechas / PREG * 100) + '%';
+    $('atras').hidden = p === 'inicio' || p === 'diagnostico';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    const f = pant[p].querySelector('button'); if (f && p !== 'inicio') try { f.focus({preventScroll: true}); } catch(_){}
+  }
+  const sig = () => ir(i + 1);
+
+  $('empezar').addEventListener('click', () => { ev('QuizInicio'); sig(); });
+  $('atras').addEventListener('click', () => { if (hist.length) ir(hist.pop(), true); });
+  document.querySelectorAll('[data-sig]').forEach(b => b.addEventListener('click', sig));
+  document.querySelectorAll('.ops[data-campo]').forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    R[g.dataset.campo] = b.dataset.v;
+    ev('QuizRespuesta', {pregunta: g.dataset.campo, respuesta: b.dataset.v});
+    sig();
+  }));
+  $('pctOk').addEventListener('click', () => {
+    const v = Number(String($('pctOtro').value).replace(/[%\s]/g,'').replace(',', '.'));
+    if (!isFinite(v) || v <= 0 || v > 500) { $('pctOtro').focus(); return; }
+    R.pct = String(v); ev('QuizRespuesta', {pregunta: 'pct', respuesta: R.pct}); sig();
+  });
+
+  // ===== Cuentas =====
+  // Precio = costo × (1 + recargo). La comisión se cobra sobre el precio final.
+  // Margen real sobre el precio = 1 − comisión − costo/precio.
+  const recargo = () => Number(R.pct || 30) / 100;
+  const comision = () => { const c = COM.find(x => x.id === R.cobro); return c ? c.pct / 100 : 0; };
+  const margen = (aum) => 1 - comision() - (1 + (aum || 0)) / (1 + recargo());
+  const aumento = () => (R.aumento && R.aumento !== 'nose') ? Number(R.aumento) / 100 : 0.06;
+
+  function parada1(){
+    const m = recargo(), c = comision(), precio = 100, costo = precio / (1 + m), com = precio * c, queda = precio - costo - com;
+    $('p1T').innerHTML = R.metodo === 'suma'
+      ? `Le sumás el ${pct(m*100)} al costo… pero no ganás el ${pct(m*100)}.`
+      : `Si tu precio está un ${pct(m*100)} arriba del costo, esto es lo que te queda.`;
+    $('p1C').innerHTML =
+      `<div><span>Cobrás</span><b>${pesos(precio)}</b></div>` +
+      `<div class="mal"><span>Mercadería (costo)</span><b>− ${pesos(costo)}</b></div>` +
+      (c ? `<div class="mal"><span>Comisión del cobro (${pct(c*100)})</span><b>− ${pesos(com)}</b></div>` : '') +
+      `<div class="tot"><span>Te queda de margen</span><b>${pesos(queda)}</b></div>`;
+    $('p1P').innerHTML = `El porcentaje que le sumás se calcula sobre el <b>costo</b>, pero lo que importa es cuánto te queda sobre lo que <b>cobrás</b>. ` +
+      (c ? 'Y la comisión se lleva su parte antes de que la plata llegue a tu cuenta.' : 'Cobrar en efectivo o transferencia te ahorra la comisión, pero el margen igual es menor de lo que parece.') +
+      (R.iva === 'ri' ? ' Como sos Responsable Inscripto, esta cuenta va sin IVA: el IVA no es tuyo.' : '');
+  }
+
+  function parada2(){
+    const a = aumento(), antes = margen(0), despues = margen(a);
+    const costo = 100 / (1 + recargo());
+    $('p2T').innerHTML = R.aumento === '0'
+      ? 'No te aumentaron… esta vez. Mirá qué pasa con el próximo 6 %.'
+      : `Si te aumentan ${pct(a*100)} y seguís vendiendo al mismo precio…`;
+    $('p2C').innerHTML =
+      `<div><span>Margen antes del aumento</span><b>${pesos(antes*100)}</b></div>` +
+      `<div class="mal"><span>La mercadería pasa a costar</span><b>${pesos(costo*(1+a))}</b></div>` +
+      `<div class="tot ${despues < antes*0.75 ? 'mal' : ''}"><span>Margen con el precio viejo</span><b>${pesos(despues*100)}</b></div>`;
+    const cae = antes > 0 ? (1 - despues / antes) * 100 : 0;
+    $('p2P').innerHTML = `Tu ganancia por cada venta cae un <b>${pct(cae)}</b>. ` +
+      ({factura: 'Vos actualizás cuando llega la factura: bien. El riesgo está en lo que ya tenías en la góndola.',
+        mes: 'Si actualizás una vez por mes, vendés varias semanas con este margen achicado.',
+        acuerdo: 'Si actualizás cuando te acordás, esta cuenta se repite en cada producto que se te pasa.',
+        nunca: 'Si casi nunca actualizás, cada aumento te come margen y no lo ves hasta fin de mes.'}[R.actualiza] || '');
+  }
+
+  function diagnostico(){
+    const m0 = margen(0), m1 = margen(aumento()), m = recargo();
+    let pts = 0;
+    if (R.metodo === 'margen') pts += 2; else if (R.metodo === 'suma') pts += 1;
+    if (R.actualiza === 'factura') pts += 2; else if (R.actualiza === 'mes') pts += 1;
+    if (R.finmes === 'si') pts += 2; else if (R.finmes === 'aveces') pts += 1;
+    if (R.equilibrio === 'si') pts += 2; else if (R.equilibrio === 'masomenos') pts += 1;
+    if (m0 >= 0.2) pts += 1;
+    const est = pts >= 7 ? 'v' : pts >= 4 ? 'a' : 'r';
+    $('dLuz').className = 'luz ' + est;
+    $('dEstado').textContent = {v: 'Verde: tenés el precio bastante controlado', a: 'Amarillo: vendés, pero el margen se te escapa por algún lado', r: 'Rojo: tu precio no está cuidando tu ganancia'}[est];
+    $('dEstadoS').textContent = {v: 'Hay detalles para ajustar, pero vas bien.', a: 'Con dos o tres cambios de método lo podés corregir.', r: 'No es culpa tuya: nadie te enseñó a hacer la cuenta completa.'}[est];
+    $('dT').innerHTML = est === 'v' ? 'Tu precio <em>te deja ganancia</em>. Ahora, a cuidarla.' : 'Tu precio deja <em>menos ganancia</em> de la que creés.';
+    $('dMargen').textContent = pesos(Math.max(m0, 0) * 100);
+    $('dMargen').className = 'grande ' + (m0 >= 0.2 ? 'v' : m0 >= 0.12 ? 'a' : 'r');
+    $('dMargenS').textContent = `Con un recargo del ${pct(m*100)} sobre el costo${comision() ? ' y ' + pct(comision()*100) + ' de comisión' : ''}. Después de un aumento del ${pct(aumento()*100)} sin actualizar: ${pesos(Math.max(m1,0)*100)}. De ese margen todavía salen alquiler, luz, sueldos e impuestos.`;
+
+    const h = [];
+    if (R.metodo === 'suma') h.push(['', `Sumar un ${pct(m*100)} al costo te deja un ${pct(m/(1+m)*100)} sobre el precio, antes de comisiones. La diferencia entre «recargo» y «margen» es el error más común en el mostrador.`]);
+    if (R.metodo === 'compe') h.push(['', 'Copiar el precio de la competencia te deja con el margen de otro, que puede tener otro costo, otro alquiler y otra condición frente al IVA.']);
+    if (R.metodo === 'sugerido') h.push(['', 'El precio sugerido lo arma el proveedor pensando en su producto, no en tu comisión ni en tus gastos fijos.']);
+    if (R.metodo === 'margen') h.push(['okk', 'Calculás el margen sobre el precio de venta: es la forma correcta. Falta que la comisión y el IVA estén adentro de la fórmula.']);
+    if (comision() >= 0.03) h.push(['', `La comisión del cobro (${pct(comision()*100)}) se come ${pct(comision()/Math.max(m/(1+m),0.0001)*100)} de tu margen bruto. Conviene un precio distinto por medio de pago o cargarla en la fórmula.`]);
+    if (R.iva === 'ri') h.push(['', 'Como Responsable Inscripto, el precio de góndola tiene que salir del costo sin IVA y sumar el IVA al final. Si lo mezclás, el margen que ves no es el real.']);
+    if (R.iva === 'nose') h.push(['', 'No tener clara tu condición frente al IVA cambia toda la cuenta del precio. Es lo primero que conviene confirmar con tu contador.']);
+    if (R.actualiza === 'acuerdo' || R.actualiza === 'nunca') h.push(['', 'Actualizar «cuando te acordás» hace que vendas con el margen achicado justo en los meses de más aumentos.']);
+    if (R.actualiza === 'factura') h.push(['okk', 'Actualizar con cada factura es la mejor práctica. El libro te da la cuenta rápida para hacerlo en un minuto.']);
+    if (R.finmes === 'no' || R.finmes === 'nose') h.push(['', 'Vender bien y que no sobre plata es la señal típica de un margen mal calculado o de gastos fijos que el precio no cubre.']);
+    if (R.equilibrio !== 'si') h.push(['', 'Sin el punto de equilibrio no sabés si un día flojo te hace perder plata. Es un número que se saca en cinco minutos.']);
+    $('dHall').innerHTML = h.slice(0, 4).map(x => `<li class="${x[0]}">${x[1]}</li>`).join('');
+
+    $('dPor').textContent = ({formula: 'Pediste una fórmula clara para el precio de góndola: es el capítulo central del libro.',
+      aumento: 'Pediste saber qué hacer cuando te aumentan: el libro tiene el paso a paso del día que llega la factura.',
+      equilibrio: 'Pediste saber cuánto vender por día: el libro te lleva de tus gastos fijos al número diario.',
+      todo: 'Pediste las tres cosas: el libro las tiene en ese orden, con ejemplos de comercio argentino.'})[R.necesidad] || '';
+    $('dPrecio').textContent = C.precioPesos ? '$ ' + C.precioPesos : (C.precio ? 'USD ' + C.precio : '');
+    $('dBump').textContent = C.precioPlanilla ? `En el pago podés sumar la planilla de Excel que hace las cuentas por vos (+ $ ${C.precioPlanilla}).` : '';
+    $('dDias').textContent = C.diasGarantia || '7';
+    ev('QuizFin', {estado: est, rubro: R.rubro || '', necesidad: R.necesidad || ''});
+    try { localStorage.setItem('mya_quiz', JSON.stringify({t: Date.now(), r: R, estado: est})); } catch(_){}
+  }
+
+  // Enlaces de salida con UTM del quiz (embudo.js suma los del anuncio)
+  const utmQuiz = 'utm_source=' + encodeURIComponent((window.MYA_UTM && window.MYA_UTM.utm_source) || 'quiz') + '&utm_medium=quiz&utm_campaign=' + encodeURIComponent((window.MYA_UTM && window.MYA_UTM.utm_campaign) || 'quiz-precio');
+  const compra = C.impultiendaUrl ? C.impultiendaUrl + (C.impultiendaUrl.includes('?') ? '&' : '?') + utmQuiz : (C.hotmartUrl || '../#comprar');
+  $('dComprar').href = compra;
+  $('dComprar').addEventListener('click', () => ev('QuizClickLibro', {estado: $('dLuz').className.slice(4)}));
+  document.querySelectorAll('[data-calc]').forEach(a => a.href = '../calculadora/?' + utmQuiz);
+  if (C.leadWhatsApp) $('dWa').addEventListener('click', () => {
+    $('dWa').href = 'https://wa.me/' + C.leadWhatsApp + '?text=' + encodeURIComponent('Hola, hice el diagnóstico «¿Tu precio te deja ganancia?» y me dio ' + $('dMargen').textContent + ' de margen cada $ 100. Quiero consultar.');
+  });
+  if (C.leadWhatsApp) $('dWa').hidden = false;
+  $('rehacer').addEventListener('click', () => { Object.keys(R).forEach(k => delete R[k]); hist.length = 0; $('pctOtro').value = ''; ir(0, true); });
+})();
+</script>
+</body>
+</html>
