@@ -234,6 +234,22 @@ mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
   </div>
 </div></section>
 
+<!-- KIT (plan acelerado 08/12): formato «kit para un oficio» del Protocolo. Todo lo listado está DENTRO del libro
+     (no se suman piezas gravadas: el kit editable y el diagnóstico siguen como bump/upsell aparte). -->
+<section id="kit" class="deseo"><div class="wrap">
+  <p class="k">Resolvelo vos, antes de pagar un estudio</p>
+  <h2>Lo que recibís hoy: <em>el kit para cerrar el juicio</em></h2>
+  <div class="tiles">
+    <div class="card tile"><span class="v">1</span><b>El libro completo</b> (93 páginas): de la boleta al archivo, con cada norma enlazada.</div>
+    <div class="card tile"><span class="v">2</span><b>Lista de control de los primeros días</b> (pág. 85): qué hacer y en qué orden desde que te enterás.</div>
+    <div class="card tile"><span class="v">3</span><b>Modelos para comunicar el pago</b> (pág. 81): los textos para que el agente fiscal archive y levante.</div>
+    <div class="card tile"><span class="v">4</span><b>Escala de honorarios explicada</b>: cuánto corresponde en tu caso y qué preguntar antes de pagar.</div>
+    <div class="card tile"><span class="v">5</span><b>Seis casos reales</b> con sus números, de ARCA y de Rentas.</div>
+    <div class="card tile"><span class="v">6</span><b>Diagnóstico online gratis</b>: 8 preguntas para saber qué plazo te corre hoy.</div>
+  </div>
+  <p class="nota">Si después querés que un contador matriculado mire tu expediente, en el checkout está el diagnóstico en 48 horas, aparte.</p>
+</div></section>
+
 <!-- TESTIMONIOS (Magalí: después de la oferta, capturas de chat reales, que pasen solos y se puedan pausar).
      Vacío a propósito: hay compradores en noviembre, pero ninguna opinión pedida todavía. Solo capturas reales con permiso. -->
 <section id="comprar"><div class="wrap dos" style="align-items:center">
@@ -302,7 +318,9 @@ mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
     '04': {k: 'La ventana de los 5 días', h1: 'Tenés 5 días. <em>Casi nadie los usa a tiempo.</em>',
            sub: 'Si cancelás dentro del plazo para oponer excepciones, los honorarios del fisco van al mínimo legal (Ley 11.683, art. 98). Qué hacer en esos 5 días.'},
     '05': {k: 'Caso real de Rentas de Neuquén', h1: '$ 50.669 de deuda. <em>$ 592.050 de costas.</em>',
-           sub: 'Un apremio real por Impuesto Inmobiliario. Por qué una deuda chica no se deja llegar a juicio, y cómo ordenarla si ya llegó.'}
+           sub: 'Un apremio real por Impuesto Inmobiliario. Por qué una deuda chica no se deja llegar a juicio, y cómo ordenarla si ya llegó.'},
+    '06': {k: 'Antes de pagar un estudio', h1: 'Te llegó un juicio de ARCA. <em>Resolvelo vos, en orden.</em>',
+           sub: 'El kit que usa un estudio contable para cerrar juicios fiscales: qué pagar primero, cómo comunicarlo y cómo pedir que levanten el embargo. Con modelos y lista de control.'}
   };
   const hk = (q.get('utm_content') || '').replace(/\D/g, '').padStart(2, '0').slice(-2);
   const H = HOOKS[hk];
@@ -310,7 +328,7 @@ mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
     const set = (sel, html) => { const e = document.querySelector(sel); if (e) e.innerHTML = html; };
     set('[data-hook-k]', H.k); set('[data-hook-h1]', H.h1); set('[data-hook-sub]', H.sub);
     const v = document.querySelector('[data-hook-video]'), t = document.querySelector('[data-hook-tapa]');
-    if (v) { v.poster = 'video/gancho-' + hk + '.jpg'; v.src = 'video/gancho-' + hk + '.mp4'; v.hidden = false; v.autoplay = true; v.play && v.play().catch(() => {}); if (t) t.hidden = true; }
+    if (v && +hk <= 5) { v.poster = 'video/gancho-' + hk + '.jpg'; v.src = 'video/gancho-' + hk + '.mp4'; v.hidden = false; v.autoplay = true; v.play && v.play().catch(() => {}); if (t) t.hidden = true; }
     track('ViewContent', {content_category: 'gancho-' + hk});
   }
   // conservar las UTM al ir al diagnóstico

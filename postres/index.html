@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu negocio de postres con ganancia · El kit de un contador para cobrar bien cada torta</title>
+<meta name="description" content="La cuenta completa para saber cuánto te cuesta cada torta y cuánto cobrarla, hecha por un contador matriculado para quien vende repostería desde su casa.">
+<meta property="og:type" content="book">
+<meta property="og:title" content="Cuánto cobrar tus tortas">
+<meta property="og:description" content="«Le saco el triple a los ingredientes.» ¿Y cuánto te queda por hora?">
+<meta property="og:image" content="https://jeremont20007-boop.github.io/del-costo-al-precio-de-venta/tortas/og.jpg">
+<meta property="og:url" content="https://jeremont20007-boop.github.io/del-costo-al-precio-de-venta/postres/">
+<link rel="canonical" href="https://jeremont20007-boop.github.io/del-costo-al-precio-de-venta/postres/">
+<meta property="og:locale" content="es_AR">
+<meta name="theme-color" content="#3B1F14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<script>
+/* ============ CONFIGURACIÓN DE ESTA PÁGINA ============
+   Cambiar acá precio, checkout, contacto o píxel; después commit + push. */
+window.CONFIG = {
+  precioPesos: "12.990",
+  diasGarantia: "7",
+  checkoutUrl: "https://del-costo-al-precio.impultienda.ar/checkout/cuanto-cobrar-tus-tortas",   // vacío = pedir por WhatsApp
+  leadWhatsApp: "5492995285513",
+  metaPixelId: "1944695516199310"
+};
+</script>
+<style>
+:root{--ink:#3B1F14;--paper:#F6EAD9;--white:#FFFBF5;--stamp:#B23A48;--ochre:#C98B4F;--muted:#6B4A3A;--line:#E3CDAA;
+  --d:"Bricolage Grotesque",Impact,sans-serif;--s:"Instrument Sans",system-ui,"Segoe UI",sans-serif;--m:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--s)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:58px;gap:10px}
+.brand{font:500 12px var(--m);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.btn{display:inline-block;background:var(--stamp);color:#fff;text-decoration:none;font:700 17px var(--s);padding:15px 22px;border-radius:12px;border:0;cursor:pointer}
+.btn.sm{font-size:14px;padding:10px 14px}
+.btn.alt{background:var(--ink)}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.k{font:500 13px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--stamp);margin:0 0 10px}
+h1{font:800 clamp(38px,6.4vw,66px)/1 var(--d);letter-spacing:-.025em;margin:0 0 16px}
+h1 em,h2 em{font-style:normal;color:var(--stamp)}
+h2{font:800 clamp(28px,4.2vw,42px)/1.05 var(--d);letter-spacing:-.02em;margin:0 0 16px}
+h3{font:700 20px var(--d);margin:0 0 6px}
+.hero .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+.hero img{width:100%;height:auto;max-width:340px;border-radius:6px;box-shadow:0 18px 40px rgba(23,34,25,.25);justify-self:center}
+.sub{font-size:20px;color:var(--muted);margin:0 0 22px}
+.nota{font-size:14px;color:var(--muted);margin-top:10px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.check li{list-style:none;margin:0 0 10px;padding-left:34px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border:2px solid var(--ink);border-radius:4px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card.stamp{border:3px solid var(--stamp)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.tile .v{font:800 34px var(--d);color:var(--stamp);display:block}
+.diag{background:var(--ink);color:var(--paper)}
+.diag p{color:#E8D5BC}
+.mono{font:500 13px var(--m);color:var(--muted)}
+.pags{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.pags figure{margin:0}
+.pags img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
+.pags figcaption{font:500 13px var(--m);color:var(--muted);margin-top:6px}
+.indice{margin:0;padding-left:0;list-style:none;counter-reset:cap}
+.indice li{margin:0 0 4px}
+.indice li:not(.pt){counter-increment:cap}
+.indice li:not(.pt)::before{content:counter(cap) ". ";font-weight:700}
+.indice .pt{margin:12px 0 4px;font:500 13px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--stamp)}
+details{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 10px}
+summary{font-weight:700;cursor:pointer}
+.precio{font:800 56px var(--d);margin:6px 0}
+footer{padding:28px 0 90px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;z-index:6}
+.barra .p{font:800 22px var(--d)}
+@media (max-width:760px){.hero .grid,.dos,.tiles,.pags{grid-template-columns:1fr}.hero img{max-width:170px}.nav .btn{display:none}.hero .btn.ghost{margin:10px 0 0!important}section{padding:40px 0}h1{font-size:36px}}
+</style>
+<script src="../embudo.js" data-pixel="1944695516199310"></script>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./">Ebook en Acción · Cuánto cobrar tus tortas</a>
+  <a class="btn sm" data-buy href="#comprar"><span data-cta>Quiero el libro</span> · <span data-precio>$ 12.990</span></a>
+</div></header>
+
+<!-- BORRADOR plan acelerado 08/12: reposicionamiento de Tortas según la Biblioteca de anuncios
+     (lo que se pauta es «negocio de postres», no «calcular el precio»). Modelos: Mi negocio en vasitos, Postres que Venden. -->
+<section class="hero"><div class="wrap grid">
+  <div>
+    <p class="k">Para quien vende postres desde su casa</p>
+    <h1>Tu negocio de postres <em>tiene que dejarte ganancia.</em></h1>
+    <p class="sub">El kit de un contador matriculado para que cada torta, budín o box que vendés pague tus ingredientes, tu hora y te deje plata. Con la ficha de 10 minutos.</p>
+    <a class="btn" href="#quiz">¿Cuánto te queda por torta? Calculalo →</a>
+    <p class="nota">PDF de 39 páginas, entrega inmediata · garantía de <span data-garantia>7</span> días · <a href="../tortas/arrepentimiento.html">botón de arrepentimiento</a></p>
+  </div>
+  <img src="../tortas/tapa.jpg" alt="Tapa del libro Cuánto cobrar tus tortas" width="640" height="1024">
+</div></section>
+
+<section id="quiz" class="diag"><div class="wrap">
+  <p class="k" style="color:#F2C9A0">Cuenta rápida · 1 minuto</p>
+  <h2 style="color:#fff">¿Cuánto te queda de verdad <em>por cada torta?</em></h2>
+  <form id="qz" class="dos" style="align-items:end" onsubmit="return false">
+    <label>Lo que gastás en ingredientes para tu torta más vendida ($)<br><input name="ing" type="number" min="0" inputmode="numeric" placeholder="22920" style="width:100%;padding:12px;border-radius:10px;border:0;font:17px var(--s)"></label>
+    <label>A cuánto la cobrás ($)<br><input name="pre" type="number" min="0" inputmode="numeric" placeholder="68760" style="width:100%;padding:12px;border-radius:10px;border:0;font:17px var(--s)"></label>
+    <label>Horas que te lleva, de la compra a la entrega<br><input name="hs" type="number" min="0" step="0.5" inputmode="decimal" placeholder="5" style="width:100%;padding:12px;border-radius:10px;border:0;font:17px var(--s)"></label>
+    <label>Cuánto querés ganar por hora de trabajo ($)<br><input name="vh" type="number" min="0" inputmode="numeric" placeholder="6000" style="width:100%;padding:12px;border-radius:10px;border:0;font:17px var(--s)"></label>
+    <p><button class="btn" id="qzb" type="button">Ver mi resultado →</button></p>
+  </form>
+  <div id="qzr" class="card" hidden style="margin-top:18px;color:var(--ink)"></div>
+  <p class="nota" style="color:#E8D5BC">Estimación rápida: suma un 10 % sobre los ingredientes por merma, caja y gas. El libro hace la cuenta completa con tus gastos fijos, la comisión de cobro y el monotributo. No guardamos lo que escribís.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+  <p class="k">Lo que recibís hoy</p>
+  <h2>El kit para que tu negocio de postres <em>deje plata</em></h2>
+  <div class="tiles">
+    <div class="card tile"><span class="v">1</span><b>El libro</b> (39 páginas): la cuenta completa, de la receta en gramos al precio por porción.</div>
+    <div class="card tile"><span class="v">2</span><b>La ficha de 10 minutos</b>, lista para completar con cada producto que vendés.</div>
+    <div class="card tile"><span class="v">3</span><b>Cuántos pedidos necesitás</b> por mes para llegar al sueldo que querés.</div>
+    <div class="card tile"><span class="v">4</span><b>El mensaje de presupuesto</b> con seña y condiciones, para pasar por WhatsApp.</div>
+    <div class="card tile"><span class="v">5</span><b>Monotributo y habilitación</b>: cuánto pesa en cada torta y qué necesitás para vender en regla.</div>
+    <div class="card tile"><span class="v">6</span><b>Ficha resuelta de un budín</b> para copiar el método en cualquier producto.</div>
+  </div>
+</div></section>
+
+<section id="problema"><div class="wrap dos">
+  <div>
+    <p class="k">¿Te suena?</p>
+    <h2>Trabajás todo el fin de semana y no sabés si ganaste</h2>
+    <p>No te pasa por cobrar poco a propósito. Te pasa porque el precio sale de mirar a otra, de «lo que me parece» o de multiplicar los ingredientes por tres.</p>
+  </div>
+  <ul class="check">
+    <li>Pongo el precio mirando cuánto cobran otras.</li>
+    <li>Multiplico los ingredientes por dos o por tres.</li>
+    <li>No cuento la caja, el gas ni la comisión de cobro.</li>
+    <li>Mis horas no están en ningún lado.</li>
+    <li>Suben los insumos y no sé cuánto subir yo.</li>
+    <li>Me piden descuento y no sé cuánto pierdo si lo doy.</li>
+    <li>No sé cuántos pedidos necesito por mes.</li>
+    <li>Pago el monotributo «de mi bolsillo».</li>
+  </ul>
+</div></section>
+
+<section id="costo"><div class="wrap">
+  <p class="k">El ejemplo del libro</p>
+  <h2>La torta de Carla: <em>la misma torta, dos precios.</em></h2>
+  <p>Carla hace una torta de 2 kilos con $ 22.920 de ingredientes. Multiplica por tres y cobra $ 68.760.</p>
+  <div class="tiles">
+    <div class="card tile"><span class="v">$ 2.892</span>le quedan al negocio por torta cobrando «el triple», después de pagar su hora, caja, gas, comisión y gastos fijos.</div>
+    <div class="card tile"><span class="v">$ 11.762</span>le quedan con la cuenta completa. Son $ 8.870 más en cada torta, con la misma receta y las mismas horas.</div>
+    <div class="card tile"><span class="v">$ 78.000</span>es el precio que le paga su hora y deja 15 % de ganancia. Sale de una ficha, no de una regla.</div>
+  </div>
+  <p style="margin-top:18px"><b>¿Y a vos, cuánto te queda por torta?</b> Esa cuenta sale de tus compras, tus horas y tus gastos; nadie más la puede hacer por vos. El libro te lleva paso a paso hasta ese número.</p>
+  <p class="mono" style="margin-top:14px">Ejemplo con precios de almacén de noviembre de 2026. Tu resultado depende de tus costos.</p>
+</div></section>
+
+<section id="metodo"><div class="wrap">
+  <p class="k">El método</p>
+  <h2>Una ficha por producto, <em>seis renglones.</em></h2>
+  <div class="dos">
+    <div class="card stamp"><h3>La ficha de costo</h3><p>Ingredientes al precio de hoy · merma · gastos del pedido (caja, gas) · tu trabajo · gastos fijos · precio. Al final, un control para ver que la cuenta cierra.</p></div>
+    <div class="card"><h3>La fórmula del precio</h3><p>Precio = costo completo ÷ (1 − comisión − ganancia). Se divide, no se suma un porcentaje. El libro te muestra por qué la diferencia importa y cómo pasarla a precio por porción y por kilo.</p></div>
+  </div>
+</div></section>
+
+<section id="contenido"><div class="wrap dos">
+  <div>
+    <p class="k">Qué vas a poder hacer</p>
+    <h2>Del ticket del súper al precio que pasás por mensaje</h2>
+    <p>Once capítulos cortos, con un taller al final de cada uno. Se lee en una tarde y se aplica con una balanza, tus tickets de compra y una calculadora.</p>
+  </div>
+  <ul class="check">
+    <li>Pasar tu receta a una ficha en gramos que se puede costear.</li>
+    <li>Calcular el costo de ingredientes al precio de hoy, con la merma.</li>
+    <li>Sumar los gastos que no se ven: caja, gas, envío, comisión.</li>
+    <li>Ponerle valor a tu hora y meterla en el precio.</li>
+    <li>Despejar el precio por torta, por porción y por kilo.</li>
+    <li>Saber cuántos pedidos necesitás por mes para llegar a tu sueldo.</li>
+    <li>Ver cuánta ganancia se lleva un descuento antes de darlo.</li>
+    <li>Ubicarte en el monotributo y saber cuánto pesa en cada torta.</li>
+    <li>Armar tu mensaje de presupuesto, con seña y condiciones.</li>
+  </ul>
+</div></section>
+
+<section id="por-dentro"><div class="wrap">
+  <p class="k">El libro por dentro</p>
+  <h2>39 páginas, <em>sin relleno.</em></h2>
+  <div class="dos">
+    <div>
+      <p>Este es el índice completo. Cada capítulo abre con la idea en una línea, sigue con el ejemplo resuelto y cierra con los errores frecuentes y un taller para hacer con tus números.</p>
+      <p>No trae recetas. El método sirve para cualquier producto que hagas por encargo: el libro incluye una ficha resuelta de budín de limón.</p>
+    </div>
+    <ol class="indice">
+      <li class="pt">Parte 1. Saber cuánto te cuesta</li>
+      <li>Por qué cobrás menos de lo que vale</li>
+      <li>La receta en gramos</li>
+      <li>El costo de los ingredientes</li>
+      <li>Los gastos que no se ven</li>
+      <li>Tu hora de trabajo</li>
+      <li class="pt">Parte 2. Poner el precio y cobrarlo</li>
+      <li>Del costo al precio</li>
+      <li>Cuántos pedidos necesitás</li>
+      <li>Pedidos, seña y cobro</li>
+      <li class="pt">Parte 3. Vender en regla</li>
+      <li>Monotributo y factura</li>
+      <li>Habilitación y rotulado</li>
+      <li class="pt">Parte 4. Tus fichas</li>
+      <li>La ficha de costo, lista para completar</li>
+    </ol>
+  </div>
+  <div class="pags">
+    <figure><a href="../tortas/pag-03.jpg" target="_blank" rel="noopener"><img src="../tortas/pag-03.jpg" width="714" height="1012" loading="lazy" alt="Página 3 del libro: el índice"></a><figcaption>Página 3 · el índice</figcaption></figure>
+    <figure><a href="../tortas/pag-07.jpg" target="_blank" rel="noopener"><img src="../tortas/pag-07.jpg" width="714" height="1012" loading="lazy" alt="Página 7 del libro: la cuenta de la torta de Carla"></a><figcaption>Página 7 · la cuenta de Carla</figcaption></figure>
+    <figure><a href="../tortas/pag-35.jpg" target="_blank" rel="noopener"><img src="../tortas/pag-35.jpg" width="714" height="1012" loading="lazy" alt="Página 35 del libro: ficha resuelta de un budín de limón"></a><figcaption>Página 35 · ficha de un budín</figcaption></figure>
+  </div>
+  <p class="mono" style="margin-top:10px">Páginas tal como están en el PDF. Tocá una para verla grande.</p>
+</div></section>
+
+<section class="diag"><div class="wrap dos" style="align-items:center">
+  <div><h2 style="color:#fff">Aparte del libro, una planilla para hacer la cuenta</h2><p>Al comprar vas a poder sumar, como producto aparte, la <b>planilla de costos y precios</b>: cargás tus precios y calcula costo, precio y margen. Es opcional: el libro se puede aplicar con calculadora.</p></div>
+  <p><a class="btn" data-buy href="#comprar">Ver el libro →</a></p>
+</div></section>
+
+<section id="para-quien"><div class="wrap dos">
+  <div class="card"><h3>Es para vos si…</h3><ul><li>ya vendés tortas, budines, tortas saladas o boxes por encargo;</li><li>ponés el precio a ojo, copiando o «por tres»;</li><li>querés saber, antes de aceptar un pedido, si te deja plata.</li></ul></div>
+  <div class="card"><h3>No es para vos si…</h3><ul><li>buscás recetas: este libro no trae ninguna;</li><li>esperás una promesa de cuánto vas a ganar o cuántos pedidos vas a tener: eso depende de tu trabajo y de tu zona.</li></ul></div>
+</div></section>
+
+<section id="autor"><div class="wrap dos" style="align-items:center">
+  <div><p class="k">Quién lo escribió</p><h2>Jeremías Emanuel Montenegro</h2><p>Contador Público Nacional (UNCo), matrícula C.P.C.E.N. T° XII F° 069, titular del Estudio Montenegro &amp; Asociados, en Neuquén. Trabaja con comercios y emprendimientos chicos y es autor de «Del Costo al Precio de Venta».</p></div>
+  <div class="card"><p class="mono">"La receta ya la tenés. Falta la cuenta."</p></div>
+</div></section>
+
+<section id="comprar"><div class="wrap dos" style="align-items:center">
+  <div>
+    <p class="k">El libro</p>
+    <h2>Cuánto cobrar tus tortas</h2>
+    <p class="precio" data-precio>$ 12.990</p>
+    <p>Edición 2026, 39 páginas. Lo recibís <b>en el momento</b>, apenas se acredita el pago, en un PDF de uso personal. Garantía de <span data-garantia>7</span> días.</p>
+    <p><a class="btn" data-buy href="#" target="_blank" rel="noopener"><span data-cta>Comprar ahora</span> →</a></p>
+    <p class="nota" data-nota>Pagás en pesos con Mercado Pago.</p>
+  </div>
+  <div class="card">
+    <h3>En el checkout vas a ver una opción aparte</h3>
+    <p>Es una compra separada del libro, con su propio precio y factura:</p>
+    <ul><li><b>Planilla de costos y precios</b>: la cuenta del libro en un archivo de Excel.</li></ul>
+    <p class="nota">Tenés la garantía de <span data-garantia>7</span> días y el <a href="../tortas/arrepentimiento.html">botón de arrepentimiento</a>.</p>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Trae recetas?</summary><p>No. Trae la cuenta para ponerle precio a las tuyas.</p></details>
+  <details><summary>¿Sirve si no hago tortas?</summary><p>Sí. La ficha es la misma para budines, alfajores, masas o boxes de desayuno: cambian los ingredientes y las horas. El libro trae una ficha resuelta de budín de limón.</p></details>
+  <details><summary>¿No está todo esto gratis en internet?</summary><p>Hay videos gratis y buenos sobre costos. El libro te da la cuenta completa en orden, con un ejemplo resuelto de punta a punta y las fichas para completar con tus números.</p></details>
+  <details><summary>¿Cuánto tiempo me lleva?</summary><p>Se lee en una tarde. La primera ficha es la que más lleva, porque hay que pesar la receta y buscar los tickets; las siguientes usan los mismos precios. Si no querés hacer la cuenta a mano, en el checkout podés sumar la planilla.</p></details>
+  <details><summary>¿Sirve si recién empiezo?</summary><p>Sí, pero está pensado para quien ya vende. Si todavía no vendés, te sirve para arrancar con el precio bien puesto.</p></details>
+  <details><summary>¿Los precios del libro están actualizados?</summary><p>Los del ejemplo son precios de almacén de noviembre de 2026. El método no vence: cambiás el precio del insumo y recalculás.</p></details>
+  <details><summary>Yo no sé de números. ¿Lo voy a entender?</summary><p>Se hace con una ficha y una calculadora. Cada paso tiene el ejemplo resuelto.</p></details>
+  <details><summary>¿Sirve fuera de Argentina?</summary><p>La parte de costos y precio, sí. El capítulo de monotributo es argentino.</p></details>
+  <details><summary>¿Cómo lo recibo y cómo lo leo?</summary><p>Apenas se acredita el pago, recibís en tu correo el enlace al PDF. Se lee en la compu o en el celular. Es de uso personal.</p></details>
+  <details><summary>¿Me dan factura?</summary><p>Sí, por cada compra.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Jeremías Emanuel Montenegro · CUIT 20-31203392-6 · IVA Responsable Inscripto · Neuquén, Argentina</span>
+  <span><a href="../tortas/arrepentimiento.html">Botón de arrepentimiento</a> · <a href="../tortas/terminos.html">Términos</a> · <a href="../tortas/privacidad.html">Privacidad</a></span>
+</div></footer>
+
+<div class="barra" role="region" aria-label="Comprar"><div class="p" data-precio>$ 12.990</div><a class="btn sm" data-buy href="#" target="_blank" rel="noopener"><span data-cta>Comprar ahora</span> →</a></div>
+
+<script>
+(function(){
+  const C = window.CONFIG, $$ = s => document.querySelectorAll(s);
+  $$('[data-precio]').forEach(e => e.textContent = '$ ' + C.precioPesos);
+  $$('[data-garantia]').forEach(e => e.textContent = C.diasGarantia);
+  if (C.metaPixelId && !window.fbq) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', C.metaPixelId); fbq('track', 'PageView'); }
+  const track = (ev, extra) => { try { if (window.fbq) fbq('track', ev, Object.assign({content_name: 'Cuánto cobrar tus tortas', value: Number(C.precioPesos.replace(/\./g, '')), currency: 'ARS'}, extra || {})); } catch (e) {} };
+  track('ViewContent');
+  const q = new URLSearchParams(location.search);
+  let destino = '', ev = 'InitiateCheckout';
+  if (C.checkoutUrl) { try { const u = new URL(C.checkoutUrl); ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','sck','src'].forEach(k => { if (q.get(k)) u.searchParams.set(k, q.get(k)); }); destino = u.toString(); } catch (e) { destino = C.checkoutUrl; } }
+  else if (C.leadWhatsApp) {
+    destino = 'https://wa.me/' + C.leadWhatsApp + '?text=' + encodeURIComponent('Hola, quiero el libro "Cuánto cobrar tus tortas".'); ev = 'Lead';
+    $$('[data-cta]').forEach(e => e.textContent = 'Pedirlo por WhatsApp');
+    $$('[data-nota]').forEach(e => e.textContent = 'Estamos habilitando el pago en línea. Escribinos y te mandamos el enlace, al mismo precio.');
+  }
+  $$('[data-buy]').forEach(a => {
+    if (a.getAttribute('href') === '#comprar') { a.addEventListener('click', () => track('InitiateCheckout', {destino: 'seccion'})); return; }
+    a.href = destino; a.addEventListener('click', () => track(ev));
+  });
+  // cuenta rápida (ponytail: estimación con +10 % fijo sobre ingredientes; la cuenta fina es la del libro)
+  const f = document.getElementById('qz'), out = document.getElementById('qzr');
+  const fmt = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+  document.getElementById('qzb').onclick = () => {
+    const n = k => Number(f[k].value || f[k].placeholder);
+    const ing = n('ing'), pre = n('pre'), hs = n('hs'), vh = n('vh');
+    const costo = ing * 1.10, queda = pre - costo, porHora = hs ? queda / hs : 0, justo = costo + hs * vh;
+    out.innerHTML = '<h3>Tu resultado</h3><p>Después de ingredientes, caja y gas te quedan <b>' + fmt(queda) + '</b> por torta: <b>' + fmt(porHora) + ' por hora</b> de trabajo.</p>' +
+      (pre < justo ? '<p>Para pagarte ' + fmt(vh) + ' la hora, la torta tendría que salir al menos <b>' + fmt(justo) + '</b>, y todavía sin gastos fijos ni ganancia del negocio. Estás dejando <b>' + fmt(justo - pre) + '</b> en cada una.</p>'
+                   : '<p>Tu precio cubre tu hora. El paso siguiente es sumar los gastos fijos y la ganancia del negocio, que es lo que hace la ficha del libro.</p>') +
+      '<p><a class="btn" href="#comprar">Quiero el kit →</a></p>';
+    out.hidden = false; track('Lead', {content_category: 'cuenta-rapida'});
+  };
+})();
+</script>
+</body>
+</html>
