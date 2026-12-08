@@ -28,6 +28,11 @@ window.CONFIG = {
   banner: "Si te notificaron el juicio: tenés 5 días para pagar con los honorarios del fisco al mínimo"
 };
 </script>
+<script>
+/* Píxel en el head (08/12/2026): Meta cuenta la «visita a la página» recién cuando el píxel carga.
+   Al final del body, con el video y las fuentes antes, se perdían visitas (73 % de clics → visitas). */
+(function(C){ if (!C.metaPixelId) return; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', C.metaPixelId); fbq('track', 'PageView'); })(window.CONFIG);
+</script>
 <style>
 :root{--ink:#172219;--paper:#EDF2E8;--white:#FAFCF8;--stamp:#B5312F;--ochre:#B27612;--muted:#4F5F53;--line:#C6D3C0;
   --d:"Bricolage Grotesque",Impact,sans-serif;--s:"Instrument Sans",system-ui,"Segoe UI",sans-serif;--m:"IBM Plex Mono",Consolas,monospace}
@@ -93,6 +98,7 @@ mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
 .barra{transform:translateY(110%);transition:transform .25s}
 .barra.on{transform:none}
 @media (max-width:760px){.hero .grid{grid-template-areas:"a" "v" "b";row-gap:18px}.hero .h-v{max-width:300px}.hero .grid,.dos,.tiles{grid-template-columns:1fr}.hero img{max-width:170px}.nav .btn{display:none}.hero .btn.ghost{margin:10px 0 0!important}section{padding:40px 0}h1{font-size:36px}}
+.repaso .card h3{margin-top:0}.repaso .antes{border-left:4px solid var(--stamp)}.repaso .despues{border-left:4px solid var(--ochre)}
 </style>
 </head>
 <body>
@@ -109,7 +115,7 @@ mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
     <h1 data-hook-h1>Te embargaron la cuenta. <em>La deuda con ARCA sigue creciendo.</em></h1>
   </div>
   <div class="vid h-v">
-    <video id="v06" data-hook-video src="video/v06-llamada-banco.mp4" poster="video/v06-llamada-banco.jpg" muted playsinline loop autoplay preload="metadata" width="720" height="1280" aria-label="Video: un comerciante recibe la llamada del banco por un embargo de ARCA"></video>
+    <video id="v06" data-hook-video src="video/v06-llamada-banco.mp4" poster="video/v06-llamada-banco.jpg" muted playsinline loop preload="none" width="720" height="1280" aria-label="Video: un comerciante recibe la llamada del banco por un embargo de ARCA"></video>
     <button type="button" class="sonido" data-sonido>🔊 Tocá para escuchar</button>
   </div>
   <div class="h-b">
@@ -124,7 +130,7 @@ mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
   <p class="k">Así es por dentro</p>
   <h2>Casos reales, modelos para copiar <em>y listas de control.</em></h2>
   <div class="carr" data-carr>
-    <figure><img src="pag-79.jpg" width="714" height="1012" alt="Página 79: caso real de $ 50.669 de deuda y $ 592.050 de costas"><figcaption>Pág. 79 · $ 50.669 de deuda, $ 592.050 de costas</figcaption></figure>
+    <figure><img src="pag-79.jpg" width="714" height="1012" loading="lazy" alt="Página 79: caso real de $ 50.669 de deuda y $ 592.050 de costas"><figcaption>Pág. 79 · $ 50.669 de deuda, $ 592.050 de costas</figcaption></figure>
     <figure><img src="pag-85.jpg" width="714" height="1012" loading="lazy" alt="Página 85: lista de control al recibir un juicio de ARCA"><figcaption>Pág. 85 · lista de control al recibir el juicio</figcaption></figure>
     <figure><img src="pag-81.jpg" width="714" height="1012" loading="lazy" alt="Página 81: modelos de comunicaciones al agente fiscal"><figcaption>Pág. 81 · modelos para comunicar el pago</figcaption></figure>
     <figure><img src="pag-12.jpg" width="714" height="1012" loading="lazy" alt="Página 12: ARCA y Rentas comparados"><figcaption>Pág. 12 · ARCA y Rentas, lado a lado</figcaption></figure>
@@ -218,6 +224,15 @@ mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
   <div class="card"><p class="mono">"Casi nunca hay nada que discutir sobre la deuda. Lo que convierte un problema de cien mil pesos en uno de setecientos mil es un VEP que nadie pagó, un pago que nadie comunicó, una inhibición que nadie pidió levantar."</p></div>
 </div></section>
 
+<section id="repaso" class="repaso"><div class="wrap">
+  <p class="k">Antes de decidir</p>
+  <h2>Dos caminos desde hoy</h2>
+  <div class="dos">
+    <div class="card antes"><h3>Si lo dejás correr</h3><ul><li>los 5 días vencen y los honorarios del fisco dejan de ser el mínimo;</li><li>el interés punitorio suma 3,5 % por mes;</li><li>la cuenta sigue embargada y los sueldos, en el aire.</li></ul></div>
+    <div class="card despues"><h3>Si lo hacés en orden</h3><ul><li>sabés qué pagar primero y a quién avisar;</li><li>pedís que levanten el embargo con el modelo del libro;</li><li>el juicio se archiva y lo tenés por escrito.</li></ul></div>
+  </div>
+</div></section>
+
 <!-- TESTIMONIOS (Magalí: después de la oferta, capturas de chat reales, que pasen solos y se puedan pausar).
      Vacío a propósito: hay compradores en noviembre, pero ninguna opinión pedida todavía. Solo capturas reales con permiso. -->
 <section id="comprar"><div class="wrap dos" style="align-items:center">
@@ -259,9 +274,10 @@ mark{background:#F3D3CF;color:inherit;padding:0 3px;border-radius:3px}
   const C = window.CONFIG, $$ = s => document.querySelectorAll(s);
   $$('[data-precio]').forEach(e => e.textContent = '$ ' + C.precioPesos);
   $$('[data-garantia]').forEach(e => e.textContent = C.diasGarantia);
-  if (C.metaPixelId) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', C.metaPixelId); fbq('track', 'PageView'); }
+  if (C.metaPixelId && !window.fbq) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', C.metaPixelId); fbq('track', 'PageView'); }
   const track = (ev, extra) => { try { if (window.fbq) fbq('track', ev, Object.assign({content_name: 'Me llegó un juicio de ARCA', value: Number(C.precioPesos.replace(/\./g, '')), currency: 'ARS'}, extra || {})); } catch (e) {} };
   track('ViewContent');
+  window.addEventListener('load', () => { const v = document.getElementById('v06'); if (v) { v.preload = 'auto'; v.autoplay = true; v.play().catch(() => {}); } });
   const q = new URLSearchParams(location.search);
   let destino = '', ev = 'InitiateCheckout';
   if (C.checkoutUrl) { try { const u = new URL(C.checkoutUrl); ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','sck','src'].forEach(k => { if (q.get(k)) u.searchParams.set(k, q.get(k)); }); destino = u.toString(); } catch (e) { destino = C.checkoutUrl; } }
