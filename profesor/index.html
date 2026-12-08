@@ -136,6 +136,7 @@ mark{background:rgba(255,107,107,.18);color:var(--ink);padding:0 3px;border-radi
 .sello{display:flex;gap:14px;align-items:center;justify-content:center;margin:16px auto 0;max-width:460px;text-align:left}
 .sello svg{flex:0 0 84px}.sello p{margin:0;font-size:14.5px;color:var(--ink2)}
 </style>
+<script src="../embudo.js" data-pixel="1944695516199310"></script>
 </head>
 <body>
 
@@ -308,7 +309,7 @@ mark{background:rgba(255,107,107,.18);color:var(--ink);padding:0 3px;border-radi
   $$('[data-garantia]').forEach(e => e.textContent = C.diasGarantia);
   if (C.precioPesosTachado) { $$('[data-tachado]').forEach(e => e.textContent = '$ ' + C.precioPesosTachado); $$('[data-antes]').forEach(e => e.hidden = false); }
   // píxel de Meta (solo si hay ID)
-  if (C.metaPixelId) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', C.metaPixelId); fbq('track', 'PageView'); }
+  if (C.metaPixelId && !window.fbq) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', C.metaPixelId); fbq('track', 'PageView'); }
   const track = (ev, extra) => { try { if (window.fbq) fbq('track', ev, Object.assign({content_name: 'Profesor de Infoproductos', value: Number(C.precioPesos.replace(/\./g, '')), currency: 'ARS'}, extra || {})); } catch (e) {} };
   track('ViewContent');
   // UTM hacia el checkout; sin checkout, los botones piden aviso por WhatsApp

@@ -38,6 +38,7 @@ a.card img{width:84px;height:auto;border-radius:6px;display:block}
 footer{margin-top:30px;text-align:center;color:var(--sub);font-size:12px}
 footer a{color:inherit}
 </style>
+<script src="../embudo.js" data-pixel="1848395193071729"></script>
 </head>
 <body>
 <div class="wrap">
@@ -70,7 +71,7 @@ footer a{color:inherit}
 (function(){
   const C=window.CONFIG||{};
   const a=document.getElementById('app');
-  if(C.metaPixelId){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',C.metaPixelId);fbq('track','PageView');a.addEventListener('click',()=>fbq('track','ViewContent',{content_name:'App Rutina de los baches'}));}
+  if(C.metaPixelId&&!window.fbq){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',C.metaPixelId);fbq('track','PageView');a.addEventListener('click',()=>fbq('track','ViewContent',{content_name:'App Rutina de los baches'}));}
 })();
 </script>
 </body>

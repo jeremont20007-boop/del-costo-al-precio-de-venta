@@ -79,6 +79,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .barra .p{font:800 22px var(--d)}
 @media (max-width:760px){.hero .grid,.dos,.tiles,.pags{grid-template-columns:1fr}.hero img{max-width:170px}.nav .btn{display:none}.hero .btn.ghost{margin:10px 0 0!important}section{padding:40px 0}h1{font-size:36px}}
 </style>
+<script src="../embudo.js" data-pixel="1944695516199310"></script>
 </head>
 <body>
 
@@ -249,7 +250,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   const C = window.CONFIG, $$ = s => document.querySelectorAll(s);
   $$('[data-precio]').forEach(e => e.textContent = '$ ' + C.precioPesos);
   $$('[data-garantia]').forEach(e => e.textContent = C.diasGarantia);
-  if (C.metaPixelId) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', C.metaPixelId); fbq('track', 'PageView'); }
+  if (C.metaPixelId && !window.fbq) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', C.metaPixelId); fbq('track', 'PageView'); }
   const track = (ev, extra) => { try { if (window.fbq) fbq('track', ev, Object.assign({content_name: 'Cuánto cobrar tus tortas', value: Number(C.precioPesos.replace(/\./g, '')), currency: 'ARS'}, extra || {})); } catch (e) {} };
   track('ViewContent');
   const q = new URLSearchParams(location.search);
